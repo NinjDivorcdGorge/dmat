@@ -290,6 +290,8 @@ private fun JourneyPath(
             DisclosureArrow(sections, palette.onPrimary)
         }
         BoxWithConstraints(Modifier.fillMaxSize()) {
+          val amplitude = minOf(76.dp, (maxWidth - 90.dp).coerceAtLeast(0.dp) / 2)
+          val popupWidth = (maxWidth - 24.dp).coerceIn(1.dp, 338.dp)
           val lessonHeight = 88.dp
           val endPadding = (maxHeight - lessonHeight * lessonsPerSection).coerceAtLeast(96.dp)
           LazyColumn(state = state, modifier = Modifier.fillMaxSize().semantics { if (sections) hideFromAccessibility() },
@@ -311,11 +313,11 @@ private fun JourneyPath(
                     val current = index == completed
                     val done = index < completed
                     val checkpoint = JourneyPlan.isCheckpoint(index)
-                    BoxWithConstraints(Modifier.fillMaxWidth().height(lessonHeight), contentAlignment = Alignment.Center) {
-                        val amplitude = minOf(76.dp, (maxWidth - 90.dp).coerceAtLeast(0.dp) / 2)
+                    Box(Modifier.fillMaxWidth().height(lessonHeight), contentAlignment = Alignment.Center) {
+
                         val swing = if (section % 2 == 0) -amplitude else amplitude
                         val dx = swing * (step / 2f)
-                        val popupWidth = (maxWidth - 24.dp).coerceIn(1.dp, 338.dp)
+
                         JourneyConnector(dx, swing / 2, step > 0, !checkpoint, index, completed)
                         Box(Modifier.offset(x = dx).size(90.dp, 88.dp), Alignment.Center) {
                             val interaction = if (current) remember { MutableInteractionSource() } else null
