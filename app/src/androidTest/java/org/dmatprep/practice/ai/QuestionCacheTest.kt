@@ -81,6 +81,36 @@ class QuestionCacheTest {
         }
     }
 
+    @Test fun aDifferentOpenFieldGetsItsOwnExcerptsAndSharesTheSearchBudget() {
+        val preferences = context.getSharedPreferences("open-field-search-test", Context.MODE_PRIVATE)
+        val isolatedContext = object : ContextWrapper(context) {
+            override fun getSharedPreferences(name: String, mode: Int): SharedPreferences = preferences
+        }
+        preferences.edit().clear().commit()
+        try {
+            withCache { db ->
+                val queries = mutableListOf<String>()
+                val search = SearchGrounding(isolatedContext, db.store()) { _, query ->
+                    queries += query
+                    JSONArray().put(JSONObject().put("title", query)
+                        .put("url", "https://example.org/handbook").put("content", "A handbook excerpt."))
+                }
+                val config = SearchCredentials(SearchProvider.TAVILY, "test-key")
+                val bookbinding = "Bookbinding folding signatures"
+                val sailing = "Sailing crew signals"
+                assertEquals(bookbinding, search.find(config, GeneralTopic.OTHER, bookbinding).single().source.title)
+                assertEquals(bookbinding, search.find(config, GeneralTopic.OTHER, bookbinding).single().source.title)
+                assertEquals(sailing, search.find(config, GeneralTopic.OTHER, sailing).single().source.title)
+                search.find(config, GeneralTopic.MATHEMATICS)
+                assertTrue(search.find(config, GeneralTopic.OTHER, "Weaving heddle placement").isEmpty())
+                assertEquals(sailing, search.find(config, GeneralTopic.OTHER, sailing).single().source.title)
+                assertEquals(listOf(bookbinding, sailing, GeneralTopic.MATHEMATICS.searchTerms), queries)
+            }
+        } finally {
+            preferences.edit().clear().commit()
+        }
+    }
+
     @Test fun cachedLessonsMixTopicsAndReusePreviouslyServedQuestions() = runBlocking {
         withCache { db ->
             val cache = listOf(
