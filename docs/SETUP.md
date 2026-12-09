@@ -95,7 +95,7 @@ The runtime prompt and output schema are documented in [AI generation](AI.md).
 
 ## Bundled PDF
 
-The APK uses the local `app/src/main/assets/dmat-prep.pdf` for passages, questions, and answers. The repository's question index and figure crops are derived from the booklet. The PDF and its figures and text are copyrighted by g.a.s.t. as identified in the booklet. The MIT license covers the original app code and assets. [Booklet imprint](https://www.d-mat.de/wp-content/uploads/2026/09/260902_dMAT_General-Academic-Module_Preparatoy-Materials_EN.pdf#page=2)
+The signed APK includes the full dMAT booklet. The source checkout includes the booklet-derived question index and figure crops. The booklet and its text and figures are copyrighted by g.a.s.t. The MIT license covers the app's original code and assets. [Booklet imprint](https://www.d-mat.de/wp-content/uploads/2026/09/260902_dMAT_General-Academic-Module_Preparatoy-Materials_EN.pdf#page=2)
 
 Draft uses 20 tasks per Core section and all 27 General Academic questions from the booklet. The section timers follow the app's full Draft format.
 

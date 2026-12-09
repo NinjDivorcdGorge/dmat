@@ -1,14 +1,15 @@
 # dMAT Prep
 
-An Android study app for the Digital Master Test, inspired by Duolingo.
+An independent Android study app for the Digital Master Test, inspired by Duolingo.
 
-[Download APK](./dmat-prep.apk?raw=true) · [Setup guide](docs/SETUP.md)
+[Download signed APK](https://github.com/NinjDivorcdGorge/dmat/releases/latest) · [Setup guide](docs/SETUP.md)
 
 ## Features
 
 - Separate lesson paths, revision checkpoints, and progress for Figure Sequences, Latin Squares, Math Equations, and General.
 - Offline Core practice with procedurally generated questions, adaptive difficulty, and worked explanations.
 - 50 offline dMAT booklet questions and worked examples.
+- Optional AI-generated General questions using your own Gemini, OpenRouter, or NVIDIA NIM key.
 - Timed Draft exams with official PDF questions, a question navigator, automatic section submission, and per-question review.
 - Answer combos, XP, levels, streaks, streak freezes, and accuracy and study-time stats.
 - A home-screen widget, configurable practice reminders, and weekly summaries.

@@ -11,6 +11,8 @@ local.properties
 release.properties
 *.keystore
 *.jks
+*.p12
+*.pfx
 *.apk
 !/dmat-prep.apk
 *.apkm
@@ -24,6 +26,5 @@ release.properties
 /duolingo-decompiled/
 /launch-analysis-lab.ps1
 /context.md
-/260902_dMAT_General-Academic-Module_Preparatoy-Materials_EN.pdf
-/app/src/main/assets/dmat-prep.pdf
+*.pdf
 /.gitignore.local
