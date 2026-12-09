@@ -102,6 +102,7 @@ import kotlinx.coroutines.launch
 import org.dmatprep.practice.PrepViewModel
 import org.dmatprep.practice.Screen
 import org.dmatprep.practice.domain.Course
+import org.dmatprep.practice.domain.JourneyPlan
 import kotlin.coroutines.coroutineContext
 
 internal val SlideEase = CubicBezierEasing(.22f, .75f, .25f, 1f)
@@ -243,14 +244,17 @@ private fun JourneyPath(
 ) {
     val still = LocalPrepSettings.current.reducedMotion
     val scope = rememberCoroutineScope()
-    val state = rememberLazyListState(initialFirstVisibleItemIndex = completed / 3 * 4)
+    val lessonsPerSection = JourneyPlan.LESSONS_PER_SECTION
+    val rowsPerSection = lessonsPerSection + 1
+    val completedSections = JourneyPlan.sectionIndex(completed)
+    val state = rememberLazyListState(initialFirstVisibleItemIndex = completedSections * rowsPerSection)
     var lastCompleted by rememberSaveable { mutableIntStateOf(completed) }
     var selection by remember { mutableStateOf<Int?>(null) }
     var sections by remember { mutableStateOf(false) }
-    val visibleSection by remember { derivedStateOf { state.firstVisibleItemIndex / 4 } }
+    val visibleSection by remember { derivedStateOf { state.firstVisibleItemIndex / rowsPerSection } }
     val palette = MaterialTheme.colorScheme
-    val sectionCount = completed / 3 + 3
-    val activeItem = completed + completed / 3 + 1
+    val sectionCount = JourneyPlan.visibleSections(completed)
+    val activeItem = completed + completedSections + 1
     val activeOffscreen by remember(activeItem) {
         derivedStateOf {
             val layout = state.layoutInfo
@@ -280,33 +284,36 @@ private fun JourneyPath(
             Column(Modifier.weight(1f)) {
                 Text("SECTION ${visibleSection + 1}", color = palette.onPrimary.copy(alpha = .85f),
                     style = MaterialTheme.typography.labelLarge)
-                Text(course.section(visibleSection * 3), color = palette.onPrimary, style = MaterialTheme.typography.titleLarge)
+                Text(JourneyPlan.sectionTitle(course, visibleSection), color = palette.onPrimary,
+                    style = MaterialTheme.typography.titleLarge)
             }
             DisclosureArrow(sections, palette.onPrimary)
         }
-        Box(Modifier.fillMaxSize()) {
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+          val lessonHeight = 88.dp
+          val endPadding = (maxHeight - lessonHeight * lessonsPerSection).coerceAtLeast(96.dp)
           LazyColumn(state = state, modifier = Modifier.fillMaxSize().semantics { if (sections) hideFromAccessibility() },
-              userScrollEnabled = !sections && !covered, contentPadding = PaddingValues(bottom = 96.dp)) {
-            items(sectionCount * 4, key = { it }) { item ->
-                val section = item / 4
+              userScrollEnabled = !sections && !covered, contentPadding = PaddingValues(bottom = endPadding)) {
+            items(sectionCount * rowsPerSection, key = { it }) { item ->
+                val section = item / rowsPerSection
+                val step = item % rowsPerSection - 1
                 if (item == 0) {
                     Spacer(Modifier.height(5.dp))
-                } else if (item % 4 == 0) {
+                } else if (step < 0) {
                     Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp),
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         HorizontalDivider(Modifier.weight(1f))
-                        Text(course.section(section * 3), style = MaterialTheme.typography.labelLarge)
+                        Text(JourneyPlan.sectionTitle(course, section), style = MaterialTheme.typography.labelLarge)
                         HorizontalDivider(Modifier.weight(1f))
                     }
                 } else {
-                    val index = section * 3 + item % 4 - 1
+                    val index = section * lessonsPerSection + step
                     val current = index == completed
                     val done = index < completed
-                    val checkpoint = item % 4 == 3
-                    BoxWithConstraints(Modifier.fillMaxWidth().height(88.dp), contentAlignment = Alignment.Center) {
+                    val checkpoint = JourneyPlan.isCheckpoint(index)
+                    BoxWithConstraints(Modifier.fillMaxWidth().height(lessonHeight), contentAlignment = Alignment.Center) {
                         val amplitude = minOf(76.dp, (maxWidth - 90.dp).coerceAtLeast(0.dp) / 2)
                         val swing = if (section % 2 == 0) -amplitude else amplitude
-                        val step = index % 3
                         val dx = swing * (step / 2f)
                         val popupWidth = (maxWidth - 24.dp).coerceIn(1.dp, 338.dp)
                         JourneyConnector(dx, swing / 2, step > 0, !checkpoint, index, completed)
@@ -329,7 +336,7 @@ private fun JourneyPath(
                                 androidx.compose.ui.graphics.lerp(face, Color.Black, .27f)
                             } else palette.outlineVariant
                             RaisedControl({ selection = index }, Modifier.size(72.dp, 64.dp).semantics {
-                                contentDescription = "${if (checkpoint) "Checkpoint" else "Lesson"} ${index + 1}, $status"
+                                contentDescription = "${if (checkpoint) "Revision checkpoint" else "Lesson"} ${index + 1}, $status"
                             }, !busy && !covered && !sections && (current || done), face, depthColor,
                                 RoundedCornerShape(if (checkpoint) 20.dp else 29.dp), 8.dp, interaction = interaction) {
                                 val glyphMotion = if (idle == null) Modifier else Modifier.graphicsLayer {
@@ -351,10 +358,18 @@ private fun JourneyPath(
                             }
                             if (selection == index) {
                                 LessonPopup(popupWidth, palette.primaryContainer, { selection = null }) {
-                                    Text("${course.section(index)} · ${if (checkpoint) "Checkpoint" else "Lesson ${index % 3 + 1}"}",
+                                    val title = JourneyPlan.sectionTitle(course, section)
+                                    val label = if (checkpoint) "Revision checkpoint" else "Lesson ${step + 1}"
+                                    Text("$title · $label",
                                         style = MaterialTheme.typography.titleMedium, color = palette.onPrimaryContainer)
                                     Box(contentAlignment = Alignment.Center) {
-                                        Primary(if (done) "Practice again" else "Start lesson", {
+                                        val action = when {
+                                            checkpoint && done -> "Revise again"
+                                            checkpoint -> "Start revision"
+                                            done -> "Practice again"
+                                            else -> "Start lesson"
+                                        }
+                                        Primary(action, {
                                             selection = null
                                             start(index)
                                         }, Modifier.fillMaxWidth(), !busy)
@@ -384,13 +399,14 @@ private fun JourneyPath(
                       Panel { ActionRow("PDF bank", onClick = openBank) }
                   }
                   items(sectionCount) { section ->
-                      val done = (completed - section * 3).coerceIn(0, 3)
+                          val done = (completed - section * lessonsPerSection).coerceIn(0, lessonsPerSection)
                       Panel {
-                          ActionRow("Section ${section + 1} · ${course.section(section * 3)}", "$done/3") {
+                          ActionRow("Section ${section + 1} · ${JourneyPlan.sectionTitle(course, section)}",
+                              "$done/$lessonsPerSection") {
                               sections = false
-                              scope.launch { scroll(section * 4) }
+                              scope.launch { scroll(section * rowsPerSection) }
                           }
-                          LinearProgressIndicator(progress = { done / 3f }, Modifier.fillMaxWidth().height(6.dp),
+                          LinearProgressIndicator(progress = { done.toFloat() / lessonsPerSection }, Modifier.fillMaxWidth().height(6.dp),
                               trackColor = palette.surfaceVariant, gapSize = 0.dp, drawStopIndicator = {})
                       }
                   }

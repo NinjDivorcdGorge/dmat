@@ -6,7 +6,7 @@ An Android study app for the Digital Master Test, inspired by Duolingo.
 
 ## Features
 
-- Separate lesson paths, checkpoints, and progress for Figure Sequences, Latin Squares, Math Equations, and General.
+- Separate lesson paths, revision checkpoints, and progress for Figure Sequences, Latin Squares, Math Equations, and General.
 - Offline Core practice with procedurally generated questions, adaptive difficulty, and worked explanations.
 - 50 offline dMAT booklet questions and worked examples.
 - Timed Draft exams with official PDF questions, a question navigator, automatic section submission, and per-question review.

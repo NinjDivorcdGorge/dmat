@@ -7,17 +7,7 @@ enum class Course(val title: String, val shortTitle: String, val mark: String) {
     GENERAL("General", "General", "✦");
 
     companion object {
-        fun latinSize(lesson: Int) = 3 + (lesson / 3).coerceIn(0, 2)
-    }
-
-    fun section(level: Int): String {
-        val index = (level / 3).coerceAtMost(3)
-        return when (this) {
-            FIGURES -> listOf("Position", "Orientation", "Combined rules", "Mixed patterns")[index]
-            LATIN -> latinSize(level).let { "$it × $it grids" }
-            MATH -> listOf("Substitution", "Elimination", "Multiple variables", "Mixed systems")[index]
-            GENERAL -> listOf("Academic reasoning", "Technical reasoning", "Applied problems", "Mixed topics")[index]
-        }
+        fun latinSize(lesson: Int) = 3 + JourneyPlan.sectionIndex(lesson).coerceIn(0, 2)
     }
 }
 

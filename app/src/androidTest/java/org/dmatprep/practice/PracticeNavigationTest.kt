@@ -6,7 +6,9 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.isFocused
@@ -17,6 +19,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ActivityScenario
@@ -121,6 +124,17 @@ class PracticeNavigationTest {
 
         ui.onNodeWithContentDescription("Jump to current lesson").performClick()
         ui.onNode(hasContentDescription("Up next", substring = true)).assertIsDisplayed()
+    }
+
+    @Test fun canPreviewLaterSectionsAndReturnToTheCurrentLesson() {
+        launch(reducedMotion = true)
+        ui.onNodeWithContentDescription("Revision checkpoint 3, Locked").assertExists()
+        ui.onNodeWithText("SECTION 1").performClick()
+        ui.onNode(hasScrollToIndexAction() and hasAnyDescendant(hasText("PDF bank"))).performScrollToIndex(8)
+        ui.onNodeWithText("Section 8 · Mixed revision").assertIsDisplayed().performClick()
+        ui.onNodeWithText("SECTION 8").assertIsDisplayed()
+        ui.onNodeWithContentDescription("Jump to current lesson").performClick()
+        ui.onNodeWithContentDescription("Lesson 1, Up next").assertIsDisplayed()
     }
 
     @Test fun numericAnswerAndFocusSurviveKeyboardRoundTrip() {

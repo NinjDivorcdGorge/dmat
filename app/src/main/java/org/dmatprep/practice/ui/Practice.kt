@@ -72,6 +72,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import org.dmatprep.practice.PrepViewModel
 import org.dmatprep.practice.domain.Body
+import org.dmatprep.practice.domain.JourneyPlan
 import org.dmatprep.practice.domain.PdfInput
 import org.dmatprep.practice.domain.PracticeSession
 import kotlin.math.PI
@@ -283,7 +284,7 @@ private fun LessonComplete(model: PrepViewModel, lesson: PracticeSession) {
     val progress = model.snapshot.progress(lesson.course)
     val levelUp = !lesson.fromBank && progress.level > lesson.previousLevel
     val checkpoint = lesson.pathIndex == lesson.previousLessons &&
-        lesson.pathIndex % 3 == 2 && progress.lessons > lesson.previousLessons
+        JourneyPlan.isCheckpoint(lesson.pathIndex) && progress.lessons > lesson.previousLessons
     FeedbackEffect(if (checkpoint) Cue.CHECKPOINT else Cue.COMPLETE, lesson.id)
     val streak = model.snapshot.streak
     val milestone = streak > lesson.previousStreak && (streak == 3 || streak % 7 == 0)

@@ -27,6 +27,7 @@ import org.dmatprep.practice.domain.Exam
 import org.dmatprep.practice.domain.ExamItem
 import org.dmatprep.practice.domain.ExamSection
 import org.dmatprep.practice.domain.Generators
+import org.dmatprep.practice.domain.JourneyPlan
 import org.dmatprep.practice.domain.PracticeSession
 import org.dmatprep.practice.domain.Question
 import org.dmatprep.practice.domain.Response
@@ -230,9 +231,14 @@ class PrepViewModel(application: Application) : AndroidViewModel(application) {
                         val source = if (aiQuestions.isEmpty()) "Using the PDF bank." else "Using cached questions and the PDF bank."
                         fallback = listOfNotNull(unavailable, source).joinToString(" ")
                     }
-                    List(6 - aiQuestions.size) { pdf[(index * 4 + it) % pdf.size] } + aiQuestions
+                    JourneyPlan.generalBookletQuestions(index, pdf, JourneyPlan.QUESTIONS_PER_LESSON - aiQuestions.size) +
+                        aiQuestions
                 } else {
-                    withContext(Dispatchers.Default) { List(6) { Generators.question(course, difficulty, Random.nextLong(), index) } }
+                    withContext(Dispatchers.Default) {
+                        JourneyPlan.coreQuestions(course, index, difficulty).map { question ->
+                            Generators.question(course, question.difficulty, Random.nextLong(), question.lessonIndex)
+                        }
+                    }
                 }
                 if (navigationVersion != origin) return@launch
                 if (screen != Screen.PRACTICE) practiceOrigin = screen

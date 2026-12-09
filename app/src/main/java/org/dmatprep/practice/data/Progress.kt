@@ -3,6 +3,7 @@ package org.dmatprep.practice.data
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.dmatprep.practice.domain.Course
+import org.dmatprep.practice.domain.JourneyPlan
 import org.dmatprep.practice.domain.Question
 import java.time.LocalDate
 import kotlin.math.roundToInt
@@ -13,7 +14,7 @@ data class TopicStats(val title: String, val answered: Int, val correct: Int) {
 
 data class CourseProgress(val lessons: Int = 0, val xp: Int = 0) {
     val level get() = xp / 100 + 1
-    val section get() = lessons / 3 + 1
+    val section get() = JourneyPlan.sectionIndex(lessons) + 1
 }
 
 enum class StreakDayStatus { MISSED, PRACTICED, FROZEN }
@@ -83,7 +84,7 @@ class Progress(private val db: PrepDatabase) {
             Course.MATH -> 25_000
             Course.GENERAL -> 40_000
         }
-        val mastered = store.lessons().count { it.course == course.name && it.pathIndex >= 0 }
+        val mastered = (store.lessons().filter { it.course == course.name }.maxOfOrNull { it.pathIndex } ?: -1) + 1
         val base = (mastered / 2).coerceAtMost(7)
         (base + when {
             accuracy >= 0.85 && median <= fastThreshold -> 2
