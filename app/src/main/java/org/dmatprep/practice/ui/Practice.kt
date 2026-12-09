@@ -31,6 +31,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -50,6 +51,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -136,11 +138,20 @@ internal fun PracticeScreen(model: PrepViewModel) {
     BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         val feedbackHeight = maxHeight * .43f
         Column(Modifier.widthIn(max = 650.dp).fillMaxWidth().fillMaxSize()) {
-            Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 16.dp, top = 5.dp),
+            Row(Modifier.fillMaxWidth().padding(start = 6.dp, end = 16.dp, top = 5.dp),
                 verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = model::exitPractice, enabled = !model.busy,
-                    modifier = Modifier.semantics { contentDescription = "Close lesson" }) { Text("×", fontSize = 25.sp) }
-                PracticeProgress(fraction, { progress }, Modifier.weight(1f).height(12.dp))
+                IconButton(onClick = model::exitPractice, enabled = !model.busy,
+                    modifier = Modifier.semantics { contentDescription = "Close lesson" }) {
+                    Canvas(Modifier.size(18.dp)) {
+                        val ink = palette.onSurfaceVariant.copy(alpha = if (model.busy) .38f else .85f)
+                        val inset = 2.dp.toPx()
+                        val start = Offset(inset, inset)
+                        val end = Offset(size.width - inset, size.height - inset)
+                        drawLine(ink, start, end, 2.4.dp.toPx(), StrokeCap.Round)
+                        drawLine(ink, Offset(start.x, end.y), Offset(end.x, start.y), 2.4.dp.toPx(), StrokeCap.Round)
+                    }
+                }
+                PracticeProgress(fraction, { progress }, Modifier.weight(1f).padding(start = 5.dp).height(13.dp))
                 Text("${session.index + 1}/${session.questions.size}", Modifier.padding(start = 9.dp),
                     style = MaterialTheme.typography.labelMedium, color = palette.onSurfaceVariant)
                 Box(Modifier.width(42.dp), Alignment.CenterEnd) {
@@ -250,7 +261,7 @@ private fun PracticeProgress(target: Float, progress: () -> Float, modifier: Mod
                 cornerRadius = CornerRadius(minOf(fill, size.height) / 2f))
             if (fill > size.height) {
                 val inset = size.height * .26f
-                drawRoundRect(palette.onPrimary.copy(alpha = .16f), Offset(inset, inset),
+                drawRoundRect(Color.White.copy(alpha = .28f), Offset(inset, inset),
                     Size(fill - inset * 2f, size.height * .24f), CornerRadius(size.height * .12f))
             }
         }

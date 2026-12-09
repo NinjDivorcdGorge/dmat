@@ -9,15 +9,14 @@ An Android study app for the Digital Master Test, inspired by Duolingo.
 - Separate lesson paths, checkpoints, and progress for Figure Sequences, Latin Squares, Math Equations, and General.
 - Offline Core practice with procedurally generated questions, adaptive difficulty, and worked explanations.
 - 50 offline dMAT booklet questions and worked examples.
-- General practice with Gemini, OpenRouter, or NVIDIA NIM and optional Tavily or SerpApi search.
 - Timed Draft exams with official PDF questions, a question navigator, automatic section submission, and per-question review.
 - Answer combos, XP, levels, streaks, streak freezes, and accuracy and study-time stats.
 - A home-screen widget, configurable practice reminders, and weekly summaries.
-- Light and dark themes, reduced motion, and separate sound and haptic controls.
+- Light, dark, and pitch black themes, reduced motion, and separate sound and haptic controls.
 
 ## Screenshots
 
-<img src="docs/screenshots/practice.png" width="240" alt="Figure Sequences lesson path"> <img src="docs/screenshots/pdf-bank.png" width="240" alt="Bundled dMAT PDF bank"> <img src="docs/screenshots/draft.png" width="240" alt="Timed Latin Squares section in Draft">
+<img src="docs/screenshots/practice.png" width="240" alt="Figure Sequences lesson path"> <img src="docs/screenshots/pdf-bank.png" width="240" alt="Bundled dMAT PDF bank"> <img src="docs/screenshots/draft.png" width="240" alt="Timed Latin Squares section in Draft with the pitch black theme">
 
 ## Build it yourself
 

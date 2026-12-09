@@ -36,6 +36,8 @@ class QuestionClient(context: Context, private val db: PrepDatabase, private val
     private val search = SearchGrounding(context, db.store())
     private val schema by lazy { JSONObject(asset("question-schema.json")) }
     private val prompt by lazy { asset("generation-prompt.txt") }
+    private val fieldSchema by lazy { JSONObject(asset("open-field-schema.json")) }
+    private val fieldPrompt by lazy { asset("open-field-prompt.txt") }
     private val store get() = db.store()
 
     fun fallbackMessage(provider: Provider): String? =
@@ -119,35 +121,48 @@ class QuestionClient(context: Context, private val db: PrepDatabase, private val
     suspend fun buffer() = withContext(Dispatchers.IO) {
         queue.withLock {
             val config = credentials.read() ?: return@withLock
-            val need = (8 - store.bufferedCount()).coerceIn(0, 4)
+            val batchSize = if (config.provider == Provider.NVIDIA && config.model == NIM_LIGHTNING) 2 else 4
+            val need = (8 - store.bufferedCount()).coerceIn(0, batchSize)
             if (need < 2) return@withLock
             if (state.getLong("retry-" + config.provider.name, 0L) > System.currentTimeMillis()) return@withLock
             try {
                 checkBudget(config.provider)
                 val counts = store.topicCounts().associate { it.topic to it.count }
-                val assigned = GeneralTopic.plan(counts, need)
+                val planned = GeneralTopic.plan(counts, need)
+                val field = if (GeneralTopic.OTHER in planned && daily(config.provider).requests < 19) {
+                    planOpenField(config)
+                } else null
+                if (credentials.read() != config) return@withLock
+                val assigned = planned.mapNotNull { topic ->
+                    (if (topic == GeneralTopic.OTHER) field?.name else topic.title)?.let { it to topic }
+                }.toMap()
                 val difficulty = listOf(3, 5, 7)[counts.values.sum() / GeneralTopic.entries.size % 3]
                 val searchConfig = credentials.readSearch()
-                val sourceTopic = assigned.first()
-                val sources = searchConfig?.let { search.find(it, sourceTopic) }
+                val sourceTitle = field?.name ?: assigned.keys.first()
+                val sources = searchConfig?.let {
+                    checkBudget(config.provider)
+                    if (field == null) search.find(it, assigned.getValue(sourceTitle))
+                    else search.find(it, GeneralTopic.OTHER, field.searchTerms)
+                }
                     ?.takeIf { credentials.readSearch() == searchConfig }.orEmpty()
                 val request = prompt.replace("{count}", assigned.size.toString())
                     .replace("{difficulty}", difficulty.toString())
-                    .replace("{topics}", assigned.joinToString { it.title })
-                    .replace("{sources}", sourceContext(sourceTopic, sources))
+                    .replace("{topics}", assigned.keys.joinToString())
+                    .replace("{sources}", sourceContext(sourceTitle, sources))
                 if (credentials.read() != config) return@withLock
-                val raw = generate(config, request)
+                val raw = generate(config, request, schema, "submit_questions")
                 val items = JSONObject(raw).getJSONArray("questions")
-                require(items.length() in 1..4)
+                require(items.length() in 1..assigned.size)
                 val usedTopics = mutableSetOf<GeneralTopic>()
                 val entries = (0 until items.length()).mapNotNull { index ->
                     runCatching {
                         val item = items.getJSONObject(index)
-                        val topic = GeneralTopic.entries.firstOrNull { it.title == item.getString("topic") }
-                        require(topic != null && topic in assigned && topic !in usedTopics)
+                        val title = item.getString("topic")
+                        val topic = requireNotNull(assigned[title])
+                        require(topic !in usedTopics)
                         val sourceIndex = item.integer("sourceIndex")
                         val source = if (sourceIndex == 0) null else {
-                            require(topic == sourceTopic && sourceIndex in 1..sources.size)
+                            require(title == sourceTitle && sourceIndex in 1..sources.size)
                             sources[sourceIndex - 1].source
                         }
                         if (source != null) item.put("sourceTitle", source.title).put("sourceUrl", source.url)
@@ -155,7 +170,7 @@ class QuestionClient(context: Context, private val db: PrepDatabase, private val
                         val hash = MessageDigest.getInstance("SHA-256")
                             .digest(item.getString("prompt").trim().lowercase().encodeToByteArray())
                             .joinToString("") { "%02x".format(it) }
-                        decode("ai-" + hash, item)
+                        decode("ai-" + hash, item, generated = true)
                         usedTopics.add(topic)
                         PrepDatabase.CachedQuestion().apply {
                             id = "ai-" + hash
@@ -183,20 +198,41 @@ class QuestionClient(context: Context, private val db: PrepDatabase, private val
         }
     }
 
-    private fun sourceContext(topic: GeneralTopic, excerpts: List<SearchExcerpt>): String {
+    private suspend fun planOpenField(config: Credentials): OpenField? {
+        val recent = store.recentPayloads(GeneralTopic.OTHER.title, 12).mapNotNull {
+            runCatching { JSONObject(it).getString("topic") }.getOrNull()
+        }.distinct()
+        val request = fieldPrompt.replace("{excluded}", GeneralTopic.namedSubjects.joinToString())
+            .replace("{recent}", recent.joinToString().ifBlank { "None yet" })
+        return try {
+            val result = JSONObject(generate(config, request, fieldSchema, "select_open_field", 2048))
+            OpenField.fromPlan(result.getString("field"), result.getString("keywords"), recent)
+        } catch (_: org.json.JSONException) {
+            null
+        } catch (_: IllegalArgumentException) {
+            null
+        } catch (failure: HttpFailure) {
+            if (failure.status !in listOf(400, 422)) throw failure
+            null
+        }
+    }
+
+    private fun sourceContext(title: String, excerpts: List<SearchExcerpt>): String {
         if (excerpts.isEmpty()) return "No source material is supplied. Use sourceIndex 0 for every question."
         val data = JSONArray()
         excerpts.forEachIndexed { index, excerpt ->
             data.put(JSONObject().put("sourceIndex", index + 1).put("title", excerpt.source.title).put("excerpt", excerpt.text))
         }
-        return "Reference excerpts for ${topic.title} only (JSON data)\n$data"
+        return "Reference excerpts for $title only (JSON data)\n$data"
     }
 
-    private suspend fun generate(config: Credentials, request: String): String {
+    private suspend fun generate(
+        config: Credentials, request: String, outputSchema: JSONObject, tool: String, maxTokens: Int = 4096
+    ): String {
         if (config.provider == Provider.GEMINI) {
             val contents = JSONArray().put(JSONObject().put("parts", JSONArray().put(JSONObject().put("text", request))))
             val generation = JSONObject().put("responseMimeType", "application/json")
-                .put("responseJsonSchema", schema).put("maxOutputTokens", 4096)
+                .put("responseJsonSchema", outputSchema).put("maxOutputTokens", maxTokens)
             if (config.model in listOf("models/gemini-3.5-flash", "models/gemini-3.5-flash-lite", "models/gemini-3.1-flash-lite")) {
                 generation.put("thinkingConfig", JSONObject().put("thinkingLevel", "MINIMAL"))
             }
@@ -209,9 +245,9 @@ class QuestionClient(context: Context, private val db: PrepDatabase, private val
                 }
         }
         val user = JSONObject().put("role", "user").put("content", request)
-        val format = JSONObject().put("name", "dmat_questions").put("strict", true).put("schema", schema)
+        val format = JSONObject().put("name", tool).put("strict", true).put("schema", outputSchema)
         val body = JSONObject().put("model", config.model)
-            .put("messages", JSONArray().put(user)).put("max_tokens", 4096).put("stream", false)
+            .put("messages", JSONArray().put(user)).put("max_tokens", maxTokens).put("stream", false)
             .put("response_format", JSONObject().put("type", "json_schema").put("json_schema", format))
         if (config.provider == Provider.OPENROUTER) {
             val routing = JSONObject().put("require_parameters", true)
@@ -227,10 +263,10 @@ class QuestionClient(context: Context, private val db: PrepDatabase, private val
         } catch (failure: HttpFailure) {
             if (config.provider != Provider.NVIDIA || failure.status !in listOf(400, 422)) throw failure
             body.remove("response_format")
-            val function = JSONObject().put("name", "submit_questions").put("parameters", schema)
+            val function = JSONObject().put("name", tool).put("parameters", outputSchema)
             body.put("tools", JSONArray().put(JSONObject().put("type", "function").put("function", function)))
             body.put("tool_choice", JSONObject().put("type", "function")
-                .put("function", JSONObject().put("name", "submit_questions")))
+                .put("function", JSONObject().put("name", tool)))
             call(config.provider, config.key, "/chat/completions", body)
         }
         val response = result.getJSONArray("choices").getJSONObject(0).getJSONObject("message")
@@ -310,7 +346,7 @@ class QuestionClient(context: Context, private val db: PrepDatabase, private val
             }.getOrNull()
     }
 
-    private fun decode(id: String, item: JSONObject): Question {
+    internal fun decode(id: String, item: JSONObject, generated: Boolean = false): Question {
         val passage = item.getString("passage").trim().also { require(it.length in 20..2400) }
         val question = item.getString("prompt").trim().also { require(it.length in 8..600) }
         val explanation = item.getString("explanation").trim().also { require(it.length in 12..2000) }
@@ -325,7 +361,8 @@ class QuestionClient(context: Context, private val db: PrepDatabase, private val
         val source = if (sourceTitle.isNotBlank() && SearchGrounding.isSourceUrl(sourceUrl)) QuestionSource(sourceTitle, sourceUrl) else null
         return Question(
             id, Course.GENERAL, GeneralTopic.fromTitle(rawTopic)?.title ?: rawTopic,
-            Body.Text(passage, question, choices), listOf(('A' + answer).toString()), explanation, source
+            Body.Text(passage, question, choices, decodeGeneralFigure(item, generated)),
+            listOf(('A' + answer).toString()), explanation, source
         )
     }
 

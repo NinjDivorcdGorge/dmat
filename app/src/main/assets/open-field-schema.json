@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["field", "keywords"],
+  "properties": {
+    "field": { "type": "string" },
+    "keywords": { "type": "string" }
+  }
+}

@@ -25,13 +25,14 @@ internal class SearchGrounding(
 ) {
     private val state = context.getSharedPreferences("search-grounding", Context.MODE_PRIVATE)
 
-    fun find(config: SearchCredentials, topic: GeneralTopic): List<SearchExcerpt> {
+    fun find(config: SearchCredentials, topic: GeneralTopic, query: String = topic.searchTerms): List<SearchExcerpt> {
         val now = System.currentTimeMillis()
         val cacheKey = "${config.provider.name}-${topic.name}"
         val retryKey = "retry-${config.provider.name}"
         val usageKey = "search-${config.provider.name}"
         val cached = state.getString(cacheKey, null)
-        if (cached != null && now - state.getLong("$cacheKey-time", 0L) in 0 until CACHE_MILLIS) {
+        val queryMatches = topic != GeneralTopic.OTHER || state.getString("$cacheKey-query", null) == query
+        if (cached != null && queryMatches && now - state.getLong("$cacheKey-time", 0L) in 0 until CACHE_MILLIS) {
             val excerpts = runCatching { parse(JSONArray(cached), config.provider) }.getOrDefault(emptyList())
             if (excerpts.isNotEmpty()) return excerpts
         }
@@ -45,7 +46,7 @@ internal class SearchGrounding(
             day = today.toEpochDay()
         })
         return runCatching {
-            val items = request(config, topic.searchTerms)
+            val items = request(config, query)
             parse(items, config.provider).also { excerpts ->
                 if (excerpts.isNotEmpty()) {
                     val compact = JSONArray()
@@ -54,7 +55,8 @@ internal class SearchGrounding(
                             .put(linkField(config.provider), excerpt.source.url)
                             .put(textField(config.provider), excerpt.text))
                     }
-                    state.edit().putString(cacheKey, compact.toString()).putLong("$cacheKey-time", now).apply()
+                    state.edit().putString(cacheKey, compact.toString()).putLong("$cacheKey-time", now)
+                        .putString("$cacheKey-query", query).apply()
                 }
             }
         }.getOrElse { failure ->

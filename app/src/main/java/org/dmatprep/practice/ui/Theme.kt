@@ -1,5 +1,6 @@
 package org.dmatprep.practice.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -44,24 +45,45 @@ import org.dmatprep.practice.data.ColorMode
 import org.dmatprep.practice.data.Settings
 import org.dmatprep.practice.domain.Course
 
-private val Ink = Color(0xFF182543)
+private val Ink = Color(0xFF17252E)
 private val Amber = Color(0xFFFFC76C)
 private val Light = lightColorScheme(
     primary = Color(0xFF264DBC), onPrimary = Color.White, primaryContainer = Color(0xFFE1E9FF), onPrimaryContainer = Color(0xFF172E72),
     secondary = Color(0xFF705020), secondaryContainer = Color(0xFFFFE5B7), onSecondaryContainer = Color(0xFF523600),
-    background = Color(0xFFF4F6FC), onBackground = Ink, surface = Color(0xFFFFFFFF), onSurface = Ink,
-    surfaceVariant = Color(0xFFE9EDF8), onSurfaceVariant = Color(0xFF4E5A74), outline = Color(0xFF77829D),
-    outlineVariant = Color(0xFFD9E0F0), error = Color(0xFF952F3E), errorContainer = Color(0xFFFFE4E8),
+    background = Color(0xFFFCFDFE), onBackground = Ink, surface = Color.White, onSurface = Ink,
+    surfaceVariant = Color(0xFFEDF2F5), onSurfaceVariant = Color(0xFF4B5C68), outline = Color(0xFF677C8A),
+    outlineVariant = Color(0xFFD9E3E8), error = Color(0xFF952F3E), errorContainer = Color(0xFFFFE4E8),
     onErrorContainer = Color(0xFF6A192B), tertiaryContainer = Color(0xFFD8F2E9), onTertiaryContainer = Color(0xFF0C5648),
-    surfaceContainer = Color(0xFFECF0FA)
+    surfaceContainer = Color(0xFFF0F4F7)
 )
 private val Dark = darkColorScheme(
     primary = Color(0xFFAFC4FF), onPrimary = Color(0xFF142B70), primaryContainer = Color(0xFF283F87), onPrimaryContainer = Color(0xFFE0E9FF),
     secondary = Amber, secondaryContainer = Color(0xFF59411E), onSecondaryContainer = Color(0xFFFFDF9D),
-    background = Color(0xFF111827), onBackground = Color(0xFFEAF0FF), surface = Color(0xFF1A2436), onSurface = Color(0xFFEAF0FF),
-    surfaceVariant = Color(0xFF252F44), onSurfaceVariant = Color(0xFFBCC7DF), outline = Color(0xFF9AA7BF), outlineVariant = Color(0xFF39455C),
+    background = Color(0xFF152127), onBackground = Color(0xFFF0F5F7), surface = Color(0xFF1C2A31), onSurface = Color(0xFFF0F5F7),
+    surfaceVariant = Color(0xFF263840), onSurfaceVariant = Color(0xFFBECFD8), outline = Color(0xFF9EAFB8), outlineVariant = Color(0xFF3C515B),
     error = Color(0xFFFFB3BF), errorContainer = Color(0xFF542330), onErrorContainer = Color(0xFFFFD8DF),
-    tertiaryContainer = Color(0xFF164B3F), onTertiaryContainer = Color(0xFFBCEADC), surfaceContainer = Color(0xFF202B40)
+    tertiaryContainer = Color(0xFF164B3F), onTertiaryContainer = Color(0xFFBCEADC), surfaceContainer = Color(0xFF23343C)
+)
+
+private val LightDraft = Light.copy(
+    primary = Color(0xFF86145D), onPrimary = Color.White, primaryContainer = Color(0xFFF6E1EF),
+    background = Color(0xFFFAF8FA), surface = Color.White, surfaceContainer = Color(0xFFE4EAF0)
+)
+private val DarkDraft = Dark.copy(
+    primary = Color(0xFFF2ADD2), onPrimary = Color(0xFF4C0B38), primaryContainer = Color(0xFF65234D),
+    background = Color(0xFF141B24), surface = Color(0xFF1D2732), surfaceContainer = Color(0xFF263443)
+)
+private val PitchBlack = Dark.copy(
+    background = Color.Black, surface = Color.Black, surfaceDim = Color.Black, surfaceContainerLowest = Color.Black,
+    onBackground = Color(0xFFF3F4F6), onSurface = Color(0xFFF3F4F6), onSurfaceVariant = Color(0xFFBFC3C8),
+    surfaceContainerLow = Color(0xFF111213), surfaceContainer = Color(0xFF1A1B1D),
+    surfaceContainerHigh = Color(0xFF232527), surfaceContainerHighest = Color(0xFF2C2E31),
+    surfaceBright = Color(0xFF303235), surfaceVariant = Color(0xFF222426),
+    outline = Color(0xFF8A8F94), outlineVariant = Color(0xFF414448)
+)
+private val PitchBlackDraft = PitchBlack.copy(
+    primary = DarkDraft.primary, onPrimary = DarkDraft.onPrimary, primaryContainer = DarkDraft.primaryContainer,
+    onPrimaryContainer = Color(0xFFFFD8ED)
 )
 
 internal val LocalPrepSettings = staticCompositionLocalOf { Settings() }
@@ -72,20 +94,12 @@ internal val LocalDraft = staticCompositionLocalOf { false }
 
 @Composable
 fun PrepTheme(settings: Settings, draft: Boolean, content: @Composable () -> Unit) {
-    val systemDark = isSystemInDarkTheme()
-    val dark = when (settings.color) {
-        ColorMode.SYSTEM -> systemDark
-        ColorMode.DARK -> true
-        ColorMode.LIGHT -> false
+    val dark = settings.color.isDark(isSystemInDarkTheme())
+    val palette = when {
+        settings.color == ColorMode.PITCH_BLACK -> if (draft) PitchBlackDraft else PitchBlack
+        dark -> if (draft) DarkDraft else Dark
+        else -> if (draft) LightDraft else Light
     }
-    val practice = if (dark) Dark else Light
-    val palette = if (!draft) practice else if (dark) practice.copy(
-        primary = Color(0xFFF2ADD2), onPrimary = Color(0xFF4C0B38), primaryContainer = Color(0xFF65234D),
-        background = Color(0xFF141B24), surface = Color(0xFF1D2732), surfaceContainer = Color(0xFF263443)
-    ) else practice.copy(
-        primary = Color(0xFF86145D), onPrimary = Color.White, primaryContainer = Color(0xFFF6E1EF),
-        background = Color(0xFFFAF8FA), surface = Color.White, surfaceContainer = Color(0xFFE4EAF0)
-    )
     val family = FontFamily.SansSerif
     val fonts = Typography(
         displaySmall = TextStyle(fontFamily = family, fontWeight = FontWeight.ExtraBold, fontSize = 42.sp, lineHeight = 45.sp, letterSpacing = (-1.6).sp),
@@ -142,7 +156,9 @@ internal fun Primary(text: String, onClick: () -> Unit, modifier: Modifier = Mod
 
 @Composable
 internal fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    Surface(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surface) {
+    val palette = MaterialTheme.colorScheme
+    val border = if (LocalPrepSettings.current.color == ColorMode.PITCH_BLACK) BorderStroke(1.dp, palette.outlineVariant) else null
+    Surface(modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, color = palette.surface, border = border) {
         Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(9.dp), content = content)
     }
 }

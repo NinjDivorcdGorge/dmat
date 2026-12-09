@@ -10,10 +10,36 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["topic", "passage", "prompt", "choices", "answerIndex", "explanation", "sourceIndex"],
+        "required": ["topic", "passage", "figures", "prompt", "choices", "answerIndex", "explanation", "sourceIndex"],
         "properties": {
-          "topic": { "type": "string", "enum": ["Mathematics", "Computer Science", "Natural Sciences", "Chemistry", "Business", "Economics", "Social Sciences", "Humanities"] },
+          "topic": { "type": "string" },
           "passage": { "type": "string" },
+          "figures": {
+            "type": "array",
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "caption", "labelHeader", "valueHeader", "rows"],
+              "properties": {
+                "kind": { "type": "string", "enum": ["table", "bar_chart"] },
+                "caption": { "type": "string" },
+                "labelHeader": { "type": "string" },
+                "valueHeader": { "type": "string" },
+                "rows": {
+                  "type": "array", "minItems": 2, "maxItems": 6,
+                  "items": {
+                    "type": "object", "additionalProperties": false,
+                    "required": ["label", "value"],
+                    "properties": {
+                      "label": { "type": "string" },
+                      "value": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          },
           "prompt": { "type": "string" },
           "choices": {
             "type": "array",

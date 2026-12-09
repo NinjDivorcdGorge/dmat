@@ -96,6 +96,8 @@ public abstract class PrepDatabase extends RoomDatabase {
         List<Long> frozenDays();
         @Query("SELECT * FROM cached_questions WHERE topic = :topic ORDER BY lastUsedAt, generatedAt, id LIMIT :count")
         List<CachedQuestion> questionsForTopic(String topic, int count);
+        @Query("SELECT payload FROM cached_questions WHERE topic = :topic ORDER BY generatedAt DESC, id LIMIT :count")
+        List<String> recentPayloads(String topic, int count);
         @Query("SELECT topic, count(*) AS count FROM cached_questions GROUP BY topic")
         List<TopicCount> topicCounts();
         @Query("SELECT count(*) FROM cached_questions WHERE lastUsedAt = 0")

@@ -162,6 +162,7 @@ internal fun QuestionCard(
             }
             is Body.Text -> {
                 Panel { Text(body.passage, style = MaterialTheme.typography.bodyLarge) }
+                body.figure?.let { GeneralQuestionFigure(it) }
                 Prompt(body.prompt)
                 body.choices.forEachIndexed { index, choice ->
                     val letter = ('A' + index).toString()

@@ -27,8 +27,16 @@ data class Figure(val shape: Shape, val row: Int, val column: Int, val turn: Int
 data class Matrix(val size: Int, val figures: List<Figure>)
 data class Clip(val page: Int, val left: Double, val top: Double, val right: Double, val bottom: Double, val text: String)
 
+enum class FigureKind { TABLE, BAR_CHART }
+data class FigureRow(val label: String, val value: String)
+data class GeneralFigure(
+    val kind: FigureKind, val caption: String, val labelHeader: String, val valueHeader: String, val rows: List<FigureRow>
+)
+
 sealed interface Body {
-    data class Text(val passage: String, val prompt: String, val choices: List<String>) : Body
+    data class Text(
+        val passage: String, val prompt: String, val choices: List<String>, val figure: GeneralFigure? = null
+    ) : Body
     data class Grid(val cells: List<List<Char?>>, val row: Int, val column: Int) : Body
     data class Sequence(val frames: List<Matrix>, val options: List<List<Matrix>>) : Body
     data class Equations(val lines: List<String>, val variables: List<String>) : Body

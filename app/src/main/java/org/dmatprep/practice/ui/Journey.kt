@@ -214,15 +214,14 @@ internal fun JourneyHome(model: PrepViewModel, states: SaveableStateHolder, swit
                                 val current = item == course
                                 val shape = RoundedCornerShape(14.dp)
                                 Column(Modifier.width(tileWidth).clip(shape)
-                                    .background(if (current) MaterialTheme.colorScheme.surfaceContainer else Color.Transparent)
-                                    .border(2.dp,
-                                    if (current) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant, shape)
                                     .semantics { selected = current }.clickable(role = Role.Tab) {
                                         setSwitcher(false)
                                         model.chooseCourse(item)
                                     }.padding(horizontal = 2.dp, vertical = 10.dp),
                                     horizontalAlignment = Alignment.CenterHorizontally) {
-                                    CourseMark(item)
+                                    Box(Modifier.size(52.dp)
+                                        .border(2.dp, if (current) palette.primary else Color.Transparent, shape),
+                                        Alignment.Center) { CourseMark(item) }
                                     Text(item.title, style = MaterialTheme.typography.labelMedium,
                                         textAlign = TextAlign.Center, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                     Text(if (item == Course.GENERAL && model.credential == null) "Locked" else "Level ${model.snapshot.progress(item).level}",
@@ -309,7 +308,7 @@ private fun JourneyPath(
                         val swing = if (section % 2 == 0) -amplitude else amplitude
                         val step = index % 3
                         val dx = swing * (step / 2f)
-                        val popupWidth = minOf(300.dp, maxWidth - 24.dp)
+                        val popupWidth = (maxWidth - 24.dp).coerceIn(1.dp, 338.dp)
                         JourneyConnector(dx, swing / 2, step > 0, !checkpoint, index, completed)
                         Box(Modifier.offset(x = dx).size(90.dp, 88.dp), Alignment.Center) {
                             val interaction = if (current) remember { MutableInteractionSource() } else null
@@ -326,10 +325,13 @@ private fun JourneyPath(
                                 done -> palette.tertiaryContainer
                                 else -> palette.surfaceVariant
                             }
-                            RaisedControl({ selection = index }, Modifier.size(66.dp, 60.dp).semantics {
+                            val depthColor = if (current || done) {
+                                androidx.compose.ui.graphics.lerp(face, Color.Black, .27f)
+                            } else palette.outlineVariant
+                            RaisedControl({ selection = index }, Modifier.size(72.dp, 64.dp).semantics {
                                 contentDescription = "${if (checkpoint) "Checkpoint" else "Lesson"} ${index + 1}, $status"
-                            }, !busy && !covered && !sections && (current || done), face, palette.outlineVariant,
-                                RoundedCornerShape(if (checkpoint) 18.dp else 24.dp), 6.dp, interaction = interaction) {
+                            }, !busy && !covered && !sections && (current || done), face, depthColor,
+                                RoundedCornerShape(if (checkpoint) 20.dp else 29.dp), 8.dp, interaction = interaction) {
                                 val glyphMotion = if (idle == null) Modifier else Modifier.graphicsLayer {
                                     translationY = -2.dp.toPx() * idle.value
                                 }
@@ -348,9 +350,9 @@ private fun JourneyPath(
                                 }
                             }
                             if (selection == index) {
-                                LessonPopup(popupWidth, { selection = null }) {
+                                LessonPopup(popupWidth, palette.primaryContainer, { selection = null }) {
                                     Text("${course.section(index)} · ${if (checkpoint) "Checkpoint" else "Lesson ${index % 3 + 1}"}",
-                                        style = MaterialTheme.typography.titleMedium)
+                                        style = MaterialTheme.typography.titleMedium, color = palette.onPrimaryContainer)
                                     Box(contentAlignment = Alignment.Center) {
                                         Primary(if (done) "Practice again" else "Start lesson", {
                                             selection = null
@@ -418,18 +420,18 @@ internal fun rememberLessonIdle(enabled: Boolean): State<Float> {
 @Composable
 private fun ActiveLessonRing(idle: State<Float>) {
     val palette = MaterialTheme.colorScheme
-    Canvas(Modifier.size(82.dp, 76.dp).padding(2.dp)) {
-        val radius = CornerRadius(27.dp.toPx())
+    Canvas(Modifier.size(86.dp, 78.dp).padding(2.dp)) {
+        val radius = CornerRadius(31.dp.toPx())
         drawRoundRect(palette.background, cornerRadius = radius)
         drawRoundRect(palette.primary.copy(alpha = .42f), cornerRadius = radius, style = Stroke(3.dp.toPx()))
     }
-    Canvas(Modifier.size(82.dp, 76.dp).graphicsLayer {
+    Canvas(Modifier.size(86.dp, 78.dp).graphicsLayer {
         val lift = idle.value
         scaleX = 1f + .055f * lift
         scaleY = scaleX
         alpha = .52f * lift
     }.padding(2.dp)) {
-        drawRoundRect(palette.primary, cornerRadius = CornerRadius(27.dp.toPx()), style = Stroke(2.dp.toPx()))
+        drawRoundRect(palette.primary, cornerRadius = CornerRadius(31.dp.toPx()), style = Stroke(2.dp.toPx()))
     }
 }
 
@@ -475,8 +477,8 @@ private fun JourneyConnector(x: Dp, step: Dp, hasPrevious: Boolean, hasNext: Boo
 }
 
 @Composable
-private fun LessonPopup(width: Dp, dismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
-    val gap = with(LocalDensity.current) { 8.dp.roundToPx() }
+private fun LessonPopup(width: Dp, face: Color, dismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+    val gap = with(LocalDensity.current) { 4.dp.roundToPx() }
     var pivot by remember { mutableStateOf(TransformOrigin(.5f, 0f)) }
     val position = remember(gap) {
         object : PopupPositionProvider {
@@ -484,12 +486,13 @@ private fun LessonPopup(width: Dp, dismiss: () -> Unit, content: @Composable Col
                 layoutDirection: LayoutDirection, popupContentSize: IntSize): IntOffset {
                 val maxX = (windowSize.width - popupContentSize.width - gap).coerceAtLeast(gap)
                 val x = (anchorBounds.center.x - popupContentSize.width / 2).coerceIn(gap, maxX)
-                val below = anchorBounds.bottom + gap
-                val above = anchorBounds.top - popupContentSize.height - gap
+                val below = anchorBounds.bottom - gap
+                val above = anchorBounds.top - popupContentSize.height + gap
                 val showBelow = below + popupContentSize.height + gap <= windowSize.height
                 val y = (if (showBelow) below else above).coerceAtLeast(gap)
                 val anchorX = (anchorBounds.center.x - x).toFloat() / popupContentSize.width.coerceAtLeast(1)
-                pivot = TransformOrigin(anchorX.coerceIn(0f, 1f), if (showBelow) 0f else 1f)
+                val corner = (6f * gap / popupContentSize.width.coerceAtLeast(1)).coerceAtMost(.5f)
+                pivot = TransformOrigin(anchorX.coerceIn(corner, 1f - corner), if (showBelow) 0f else 1f)
                 return IntOffset(x, y)
             }
         }
@@ -500,13 +503,28 @@ private fun LessonPopup(width: Dp, dismiss: () -> Unit, content: @Composable Col
         if (still) enter.snapTo(1f) else enter.animateTo(1f, tween(160, easing = SlideEase))
     }
     Popup(position, dismiss, PopupProperties(focusable = true)) {
-        Surface(Modifier.width(width).graphicsLayer {
+        Box(Modifier.width(width).graphicsLayer {
             alpha = enter.value
             transformOrigin = pivot
             scaleX = .96f + .04f * enter.value
             scaleY = scaleX
-        }, color = MaterialTheme.colorScheme.surfaceContainer, shape = RoundedCornerShape(16.dp), shadowElevation = 8.dp) {
-            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
+        }) {
+            val below = pivot.pivotFractionY == 0f
+            Surface(Modifier.fillMaxWidth().padding(top = if (below) 9.dp else 0.dp, bottom = if (below) 0.dp else 9.dp),
+                color = face, shape = RoundedCornerShape(16.dp), shadowElevation = 5.dp) {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
+            }
+            Canvas(Modifier.matchParentSize()) {
+                val x = size.width * pivot.pivotFractionX
+                val y = if (below) 9.dp.toPx() else size.height - 9.dp.toPx()
+                val tip = if (below) 0f else size.height
+                drawPath(Path().apply {
+                    moveTo(x - 10.dp.toPx(), y)
+                    lineTo(x, tip)
+                    lineTo(x + 10.dp.toPx(), y)
+                    close()
+                }, face)
+            }
         }
     }
 }

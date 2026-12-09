@@ -1,7 +1,9 @@
 package org.dmatprep.practice
 
 import android.os.Bundle
+import android.os.Build
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -16,15 +18,17 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(navigationBarStyle = SystemBarStyle.auto(
+            android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT
+        ))
         setContent {
             val systemDark = isSystemInDarkTheme()
-            val dark = when (model.settings.color) {
-                ColorMode.SYSTEM -> systemDark
-                ColorMode.DARK -> true
-                ColorMode.LIGHT -> false
-            }
+            val color = model.settings.color
+            val dark = color.isDark(systemDark)
             SideEffect {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    window.isNavigationBarContrastEnforced = color != ColorMode.PITCH_BLACK
+                }
                 val bars = WindowCompat.getInsetsController(window, window.decorView)
                 bars.isAppearanceLightStatusBars = !dark
                 bars.isAppearanceLightNavigationBars = !dark

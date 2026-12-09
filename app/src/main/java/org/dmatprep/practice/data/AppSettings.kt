@@ -4,7 +4,15 @@ import android.content.Context
 import org.dmatprep.practice.domain.Course
 import java.time.LocalTime
 
-enum class ColorMode(val title: String) { SYSTEM("System"), LIGHT("Light"), DARK("Dark") }
+enum class ColorMode(val title: String) {
+    SYSTEM("System"), LIGHT("Light"), DARK("Dark"), PITCH_BLACK("Pitch black");
+
+    fun isDark(systemDark: Boolean) = when (this) {
+        SYSTEM -> systemDark
+        LIGHT -> false
+        DARK, PITCH_BLACK -> true
+    }
+}
 
 data class Settings(
     val name: String = "",

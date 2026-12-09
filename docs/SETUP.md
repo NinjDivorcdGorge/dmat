@@ -10,6 +10,8 @@ Core practice, the bundled PDF bank, and Draft work without a key. Choose one pr
 
 Open the section list on a lesson path to reach the **PDF bank**. It is also linked from the locked General screen.
 
+Choose **Settings → Appearance → Pitch black** to use a black background in Practice and Draft.
+
 Gradle and the app never read `.env`. [.env.example](../.env.example) is a blank template for local notes. Android Keystore protects keys entered on the device. Android backup and device-transfer rules exclude settings, keys, saved Drafts, and study history.
 
 ## Get API keys

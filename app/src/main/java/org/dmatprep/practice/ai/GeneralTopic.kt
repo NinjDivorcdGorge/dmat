@@ -10,9 +10,12 @@ internal enum class GeneralTopic(val title: String, val searchTerms: String) {
     BUSINESS("Business", "open textbook introductory business operations management accounting"),
     ECONOMICS("Economics", "open textbook supply demand opportunity cost microeconomics"),
     SOCIAL_SCIENCES("Social Sciences", "open textbook social science research methods sampling surveys"),
-    HUMANITIES("Humanities", "open textbook humanities primary sources art history interpretation");
+    HUMANITIES("Humanities", "open textbook humanities primary sources art history interpretation"),
+    OTHER("Other fields", "");
 
     companion object {
+        val namedSubjects = entries.filterNot { it == OTHER }.map { it.title }
+
         fun fromTitle(title: String): GeneralTopic? = when (title.trim().lowercase()) {
             "computational science" -> COMPUTER_SCIENCE
             "natural science" -> NATURAL_SCIENCES

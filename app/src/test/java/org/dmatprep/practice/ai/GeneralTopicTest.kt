@@ -7,7 +7,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GeneralTopicTest {
-    @Test fun requestedBatchesStayBalancedAcrossAllEightTopics() {
+    @Test fun requestedBatchesStayBalancedAcrossNamedSubjectsAndTheOpenField() {
         val archive = mutableMapOf<String, Int>()
         val random = Random(12)
         repeat(12) { batch ->
@@ -17,6 +17,7 @@ class GeneralTopicTest {
             assigned.forEach { topic -> archive.merge(topic.title, 1, Int::plus) }
         }
         assertEquals(GeneralTopic.entries.map { it.title }.toSet(), archive.keys)
+        assertEquals(9, archive.size)
         assertTrue(archive.values.max() - archive.values.min() <= 1)
     }
 

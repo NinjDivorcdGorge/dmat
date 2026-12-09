@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -125,23 +126,26 @@ internal fun Screen.hasBottomBar() = when (this) {
 @Composable
 private fun BottomBar(model: PrepViewModel, covered: Boolean) {
     val destinations = listOf(Screen.HOME to "Practice", Screen.DRAFT to "Draft", Screen.STATS to "Stats")
-    Surface(color = MaterialTheme.colorScheme.surface, shadowElevation = 5.dp) {
-        Row(Modifier.fillMaxWidth().semantics { if (covered) hideFromAccessibility() }
-            .padding(horizontal = 10.dp, vertical = 5.dp)) {
-            destinations.forEach { (screen, label) ->
-                val selected = screen == model.screen
-                val ink = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                Column(
-                    Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).semantics { this.selected = selected }
-                        .clickable(role = Role.Tab) { model.show(screen) }.padding(vertical = 7.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)
-                ) {
-                    Box(
-                        Modifier.size(46.dp, 26.dp).clip(CircleShape)
-                            .background(if (selected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent),
-                        contentAlignment = Alignment.Center
-                    ) { NavIcon(screen, ink) }
-                    Text(label, style = MaterialTheme.typography.labelMedium, color = ink)
+    Surface(color = MaterialTheme.colorScheme.surface) {
+        Column {
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            Row(Modifier.fillMaxWidth().semantics { if (covered) hideFromAccessibility() }
+                .padding(horizontal = 10.dp, vertical = 5.dp)) {
+                destinations.forEach { (screen, label) ->
+                    val selected = screen == model.screen
+                    val ink = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                    Column(
+                        Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).semantics { this.selected = selected }
+                            .clickable(role = Role.Tab) { model.show(screen) }.padding(vertical = 7.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)
+                    ) {
+                        Box(
+                            Modifier.size(46.dp, 26.dp).clip(CircleShape)
+                                .background(if (selected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent),
+                            contentAlignment = Alignment.Center
+                        ) { NavIcon(screen, ink) }
+                        Text(label, style = MaterialTheme.typography.labelMedium, color = ink)
+                    }
                 }
             }
         }
@@ -201,7 +205,7 @@ internal fun StreakFlame(modifier: Modifier = Modifier) {
             cubicTo(.53f * x, .37f * y, .58f * x, .21f * y, .54f * x, .04f * y)
             close()
         }
-        drawPath(outline, Brush.verticalGradient(listOf(Color(0xFFFFCB5F), Color(0xFFCD551F))))
+        drawPath(outline, Brush.verticalGradient(listOf(Color(0xFFFFBC5B), Color(0xFFEB6D25))))
         val inner = Path().apply {
             moveTo(.54f * x, .52f * y)
             quadraticTo(.75f * x, .70f * y, .65f * x, .85f * y)
@@ -324,6 +328,9 @@ private fun StreakWeek(days: List<StreakDay>) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
         days.forEachIndexed { index, day ->
             val today = index == days.lastIndex
+            val linked = day.status != StreakDayStatus.MISSED
+            val previous = linked && index > 0 && days[index - 1].status != StreakDayStatus.MISSED
+            val next = linked && index < days.lastIndex && days[index + 1].status != StreakDayStatus.MISSED
             val face = when (day.status) {
                 StreakDayStatus.PRACTICED -> colors.onSecondaryContainer
                 StreakDayStatus.FROZEN -> colors.primaryContainer
@@ -345,9 +352,18 @@ private fun StreakWeek(days: List<StreakDay>) {
                 Text(day.date.dayOfWeek.getDisplayName(DateTextStyle.NARROW, locale),
                     style = MaterialTheme.typography.labelMedium)
                 val outline = if (today) colors.onSecondaryContainer else Color.Transparent
-                Box(Modifier.widthIn(max = 30.dp).fillMaxWidth().aspectRatio(1f)
-                    .clip(CircleShape).background(face).border(1.dp, outline, CircleShape), Alignment.Center) {
-                    Text(day.date.dayOfMonth.toString(), color = ink, style = MaterialTheme.typography.labelMedium)
+                Box(Modifier.fillMaxWidth(), Alignment.Center) {
+                    if (previous || next) Canvas(Modifier.matchParentSize()) {
+                        val half = size.width / 2
+                        val overhang = 2.dp.toPx()
+                        drawLine(colors.onSecondaryContainer.copy(alpha = .34f),
+                            Offset(if (previous) -overhang else half, center.y),
+                            Offset(if (next) size.width + overhang else half, center.y), 7.dp.toPx())
+                    }
+                    Box(Modifier.widthIn(max = 30.dp).fillMaxWidth().aspectRatio(1f)
+                        .clip(CircleShape).background(face).border(1.dp, outline, CircleShape), Alignment.Center) {
+                        Text(day.date.dayOfMonth.toString(), color = ink, style = MaterialTheme.typography.labelMedium)
+                    }
                 }
             }
         }

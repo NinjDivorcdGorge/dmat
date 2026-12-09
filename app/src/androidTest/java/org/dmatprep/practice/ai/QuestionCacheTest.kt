@@ -8,10 +8,13 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import kotlinx.coroutines.runBlocking
 import org.dmatprep.practice.data.PrepDatabase
+import org.dmatprep.practice.domain.Body
+import org.dmatprep.practice.domain.FigureKind
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertThrows
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -93,6 +96,31 @@ class QuestionCacheTest {
             val replay = client.takeCached(2)
             assertEquals(listOf("math-two", "chemistry"), replay.map { it.id })
             assertEquals(3, db.store().topicCounts().sumOf { it.count })
+        }
+    }
+
+    @Test fun openFieldKeepsItsLabelFigureAndAnswerInTheArchive() = runBlocking {
+        withCache { db ->
+            val entry = question("open-field", GeneralTopic.OTHER, 1)
+            val payload = JSONObject(entry.payload).put("topic", "Bookbinding")
+            val figure = JSONObject().put("kind", "bar_chart").put("caption", "Signature sizes")
+                .put("labelHeader", "Signature").put("valueHeader", "Pages")
+                .put("rows", JSONArray().put(JSONObject().put("label", "A").put("value", "8"))
+                    .put(JSONObject().put("label", "B").put("value", "16")))
+            payload.put("figures", JSONArray().put(figure))
+            entry.payload = payload.toString()
+            db.store().addQuestions(listOf(entry))
+            val client = QuestionClient(context, db, CredentialStore(context))
+            val question = client.takeCached(1).single()
+            assertEquals("Bookbinding", question.topic)
+            val cachedFigure = (question.body as Body.Text).figure
+            assertEquals(FigureKind.BAR_CHART, cachedFigure?.kind)
+            assertEquals(listOf("8", "16"), cachedFigure?.rows?.map { it.value })
+            assertTrue(question.accepts(listOf("B")))
+            assertEquals(GeneralTopic.OTHER.title, db.store().topicCounts().single().topic)
+
+            figure.getJSONArray("rows").getJSONObject(0).put("value", "NaN")
+            assertThrows(IllegalArgumentException::class.java) { client.decode(entry.id, payload, generated = true) }
         }
     }
 
