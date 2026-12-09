@@ -1,0 +1,17 @@
+name: Publish signed APK
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish tagged APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum dmat-prep.apk > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" dmat-prep.apk SHA256SUMS --verify-tag --title "dMAT Prep $GITHUB_REF_NAME" --notes "Android release signed by @SamuelR. The SHA256SUMS asset contains the APK checksum."
