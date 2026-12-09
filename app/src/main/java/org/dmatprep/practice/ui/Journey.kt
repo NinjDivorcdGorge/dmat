@@ -135,17 +135,21 @@ internal fun RaisedControl(
     shape: Shape, depth: Dp, role: Role = Role.Button, interaction: MutableInteractionSource? = null,
     content: @Composable BoxScope.() -> Unit
 ) {
-    val source = interaction ?: remember { MutableInteractionSource() }
-    val pressed by source.collectIsPressedAsState()
+    val source = if (enabled) interaction ?: remember { MutableInteractionSource() } else null
     val still = LocalPrepSettings.current.reducedMotion
-    val travel by animateFloatAsState(if (pressed && enabled) 1f else 0f,
-        if (still) snap() else if (pressed) tween(100, easing = SlideEase) else spring(dampingRatio = .82f, stiffness = 850f), label = "Press depth")
+    val travel = if (source != null && !still) {
+        val pressed by source.collectIsPressedAsState()
+        animateFloatAsState(if (pressed) 1f else 0f,
+            if (pressed) tween(100, easing = SlideEase) else spring(dampingRatio = .82f, stiffness = 850f),
+            label = "Press depth")
+    } else null
     Box(modifier.clip(shape).background(lip).clickable(source, indication = null, enabled = enabled, role = role, onClick = onClick)) {
-        Box(Modifier.matchParentSize().padding(bottom = depth).graphicsLayer {
-            translationY = travel * depth.toPx()
-        }.background(face, shape))
-        Box(Modifier.align(Alignment.Center).graphicsLayer { translationY = (travel - .5f) * depth.toPx() },
-            contentAlignment = Alignment.Center, content = content)
+        val faceMotion = if (travel == null) Modifier else Modifier.graphicsLayer { translationY = travel.value * depth.toPx() }
+        val labelMotion = if (travel == null) Modifier.offset(y = -depth / 2) else Modifier.graphicsLayer {
+            translationY = (travel.value - .5f) * depth.toPx()
+        }
+        Box(Modifier.matchParentSize().padding(bottom = depth).then(faceMotion).background(face, shape))
+        Box(Modifier.align(Alignment.Center).then(labelMotion), contentAlignment = Alignment.Center, content = content)
     }
 }
 
@@ -210,23 +214,37 @@ internal fun JourneyHome(model: PrepViewModel, states: SaveableStateHolder, swit
                             ((maxWidth - 24.dp) / 4).coerceIn(68.dp, 120.dp),
                             68.dp * LocalDensity.current.fontScale
                         )
-                        Row(Modifier.align(Alignment.Center).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Course.entries.forEach { item ->
-                                val current = item == course
-                                val shape = RoundedCornerShape(14.dp)
-                                Column(Modifier.width(tileWidth).clip(shape)
-                                    .semantics { selected = current }.clickable(role = Role.Tab) {
-                                        setSwitcher(false)
-                                        model.chooseCourse(item)
-                                    }.padding(horizontal = 2.dp, vertical = 10.dp),
-                                    horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Box(Modifier.size(52.dp)
-                                        .border(2.dp, if (current) palette.primary else Color.Transparent, shape),
-                                        Alignment.Center) { CourseMark(item) }
-                                    Text(item.title, style = MaterialTheme.typography.labelMedium,
-                                        textAlign = TextAlign.Center, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                                    Text(if (item == Course.GENERAL && model.credential == null) "Locked" else "Level ${model.snapshot.progress(item).level}",
-                                        style = MaterialTheme.typography.labelMedium)
+                        Column(Modifier.align(Alignment.Center).widthIn(max = 504.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Course.entries.forEach { item ->
+                                    val current = item == course
+                                    val shape = RoundedCornerShape(14.dp)
+                                    Column(Modifier.width(tileWidth).clip(shape)
+                                        .semantics { selected = current }.clickable(role = Role.Tab) {
+                                            setSwitcher(false)
+                                            model.chooseCourse(item)
+                                        }.padding(horizontal = 2.dp, vertical = 10.dp),
+                                        horizontalAlignment = Alignment.CenterHorizontally) {
+                                        Box(Modifier.size(52.dp)
+                                            .border(2.dp, if (current) palette.primary else Color.Transparent, shape),
+                                            Alignment.Center) { CourseMark(item) }
+                                        Text(item.title, style = MaterialTheme.typography.labelMedium,
+                                            textAlign = TextAlign.Center, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                        Text(if (item == Course.GENERAL && model.credential == null) "Locked" else "Level ${model.snapshot.progress(item).level}",
+                                            style = MaterialTheme.typography.labelMedium)
+                                    }
+                                }
+                            }
+                            if (course != Course.GENERAL || model.credential != null) {
+                                val completed = model.snapshot.progress(course).lessons
+                                val section = JourneyPlan.sectionIndex(completed)
+                                val count = completed % JourneyPlan.LESSONS_PER_SECTION
+                                Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp),
+                                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    Text("Section ${section + 1}", style = MaterialTheme.typography.labelMedium)
+                                    LinearProgressIndicator(progress = { count.toFloat() / JourneyPlan.LESSONS_PER_SECTION },
+                                        modifier = Modifier.weight(1f))
+                                    Text("$count/${JourneyPlan.LESSONS_PER_SECTION}", style = MaterialTheme.typography.labelMedium)
                                 }
                             }
                         }
@@ -315,10 +333,8 @@ private fun JourneyPath(
                     val checkpoint = JourneyPlan.isCheckpoint(index)
                     Box(Modifier.fillMaxWidth().height(lessonHeight), contentAlignment = Alignment.Center) {
 
-                        val swing = if (section % 2 == 0) -amplitude else amplitude
-                        val dx = swing * (step / 2f)
-
-                        JourneyConnector(dx, swing / 2, step > 0, !checkpoint, index, completed)
+                        val dx = amplitude * journeyOffset(index.toDouble())
+                        JourneyConnector(amplitude, step > 0, !checkpoint, index, completed)
                         Box(Modifier.offset(x = dx).size(90.dp, 88.dp), Alignment.Center) {
                             val interaction = if (current) remember { MutableInteractionSource() } else null
                             val idle = if (interaction != null) {
@@ -468,25 +484,32 @@ private fun DisclosureArrow(expanded: Boolean, color: Color) {
     }
 }
 
+private const val JOURNEY_PHASE = kotlin.math.PI / 4
+private fun journeyOffset(position: Double) = -kotlin.math.sin((position % 8) * JOURNEY_PHASE).toFloat()
+
 @Composable
-private fun JourneyConnector(x: Dp, step: Dp, hasPrevious: Boolean, hasNext: Boolean, index: Int, completed: Int) {
+private fun JourneyConnector(amplitude: Dp, hasPrevious: Boolean, hasNext: Boolean, index: Int, completed: Int) {
     val palette = MaterialTheme.colorScheme
     val pending = palette.outline.copy(alpha = .5f)
     val reached = palette.primary.copy(alpha = .66f)
     Spacer(Modifier.fillMaxSize().drawWithCache {
         val sign = if (layoutDirection == LayoutDirection.Ltr) 1f else -1f
-        val here = size.width / 2 + sign * x.toPx()
+        val scale = sign * amplitude.toPx()
         val half = size.height / 2
-        val travel = sign * step.toPx()
         val line = Stroke(2.5.dp.toPx())
-        val incoming = if (hasPrevious) Path().apply {
-            moveTo(here - travel / 2, 0f)
-            cubicTo(here - travel / 4, half * .34f, here, half * .68f, here, half)
-        } else null
-        val outgoing = if (hasNext) Path().apply {
-            moveTo(here, half)
-            cubicTo(here, half * 1.32f, here + travel / 4, half * 1.66f, here + travel / 2, size.height)
-        } else null
+        fun segment(start: Double, top: Float): Path {
+            val end = start + .5
+            fun x(position: Double) = size.width / 2 + scale * journeyOffset(position)
+            fun handle(position: Double) = (-scale * JOURNEY_PHASE *
+                kotlin.math.cos((position % 8) * JOURNEY_PHASE) / 6).toFloat()
+            return Path().apply {
+                moveTo(x(start), top)
+                cubicTo(x(start) + handle(start), top + half / 3,
+                    x(end) - handle(end), top + 2 * half / 3, x(end), top + half)
+            }
+        }
+        val incoming = if (hasPrevious) segment(index - .5, 0f) else null
+        val outgoing = if (hasNext) segment(index.toDouble(), half) else null
         onDrawBehind {
             incoming?.let { drawPath(it, if (index <= completed) reached else pending, style = line) }
             outgoing?.let { drawPath(it, if (index < completed) reached else pending, style = line) }
