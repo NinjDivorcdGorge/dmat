@@ -2,19 +2,18 @@
 
 An Android study app for the Digital Master Test, inspired by Duolingo.
 
-[Setup guide](docs/SETUP.md)
+[Download APK](./dmat-prep.apk?raw=true) · [Setup guide](docs/SETUP.md)
 
 ## Features
 
 - Separate lesson paths, checkpoints, and progress for Figure Sequences, Latin Squares, Math Equations, and General.
 - Offline Core practice with procedurally generated questions, adaptive difficulty, and worked explanations.
-- Offline dMAT PDF practice with 50 questions and worked examples. Builds package your local copy of the booklet.
-- General practice with Gemini, OpenRouter, or NVIDIA NIM, an on-device question bank balanced across eight topics, and optional Tavily or SerpApi grounding.
+- 50 offline dMAT booklet questions and worked examples.
+- General practice with Gemini, OpenRouter, or NVIDIA NIM and optional Tavily or SerpApi search.
 - Timed Draft exams with official PDF questions, a question navigator, automatic section submission, and per-question review.
 - Answer combos, XP, levels, streaks, streak freezes, and accuracy and study-time stats.
 - A home-screen widget, configurable practice reminders, and weekly summaries.
 - Light and dark themes, reduced motion, and separate sound and haptic controls.
-- Two-screen onboarding with optional key setup, plus account-free, ad-free study.
 
 ## Screenshots
 

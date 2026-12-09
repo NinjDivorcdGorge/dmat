@@ -12,6 +12,7 @@ release.properties
 *.keystore
 *.jks
 *.apk
+!/dmat-prep.apk
 *.apkm
 *.xapk
 *.aab
