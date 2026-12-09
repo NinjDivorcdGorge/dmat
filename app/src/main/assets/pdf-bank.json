@@ -1,0 +1,2027 @@
+{
+  "sha256": "eaaedd2353a9ba9a215d7c107b1fceac154b0e3ecdbbe0372a648adbaca4890a",
+  "questions": [
+    {
+      "id": "pdf-general-1",
+      "course": "GENERAL",
+      "topic": "Vectors",
+      "set": "Exercise 1",
+      "correct": [
+        "A"
+      ],
+      "prompt": [
+        [
+          35,
+          0.09,
+          0.1045,
+          0.912,
+          0.5139,
+          "Question 1 Which vector results when the operation \ud835\udc60\u20d7 = \ud835\udc4e\u20d7 + \ud835\udc4f\u20d7\u20d7 \u2212 \ud835\udc50\u20d7 is performed? 5 a) \ud835\udc60\u20d7 = ( ) 6 7 b) \ud835\udc60\u20d7 = ( ) 2 5 c) \ud835\udc60\u20d7 = ( ) 2 7 d) \ud835\udc60\u20d7 = ( ) 6"
+        ]
+      ],
+      "solution": [
+        [
+          38,
+          0.09,
+          0.1727,
+          0.912,
+          0.2929,
+          "Question 1 Solution: A The vectors are added or subtracted component by component. From the diagram, a = (1,3), b = (5,1), and c = (1, \u22122), so a + b \u2212 \ud835\udc1c = (1 + 5 \u2212 1, 3 + 1 \u2212 (\u22122)) = (5,6)"
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          34,
+          0.09,
+          0.1555,
+          0.912,
+          0.9584,
+          "Exercise 1 Vector Calculations While so-called scalar values consist of a single number (for example a = 2), vectors are formed from several numbers. Vectors can define a point in an n-dimensional vector space using n numbers (components). This document will focus on vectors in two- and three- dimensional vector spaces, hence consisting of up to three components (see Figure 1 as an example for the two-dimensional case). Figure 1. Example of a two-dimensional vector (including calculation of the vector's length) When adding two vectors, the individual components are added. This also applies to the subtraction of vectors. When a vector is multiplied by a scalar, all its components are multiplied by this scalar. If the scalar is greater than 1, the length of the vector is accordingly extended. If the scalar is greater than 0 but less than 1, the length of the vector is shortened. For vector representations in the Cartesian coordinate system, the length of a vector (magnitude of the vector) can be calculated using the Pythagorean theorem or its generalisation to several components (see Figure 1 as an example for the two-dimensional case). Among the most important operations in vector calculations are the scalar product and the vector product, also known as the cross product. Additionally, a so-called triple product has been defined, which represents a combination of scalar and vector products. The following table provides an overview, where the angle \u03c6 describes the angle between the two vectors. Name Notation Calculation Rule Further Relationships \ud835\udc4e\u20d7 \u22c5 \ud835\udc4f\u20d7\u20d7 \ud835\udc4f \ud835\udc65 \ud835\udc4e \ud835\udc65 Scalar \ud835\udc4e\u20d7 \u22c5 \ud835\udc4f\u20d7\u20d7 = ( \ud835\udc4e \ud835\udc66 ) \u00b7 ( \ud835\udc4f \ud835\udc66 )= \ud835\udc4e \ud835\udc65 \ud835\udc4f \ud835\udc65 + \ud835\udc4e \ud835\udc66 \ud835\udc4f \ud835\udc66 + \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc67 \ud835\udc4e\u20d7 \u22c5 \ud835\udc4f\u20d7\u20d7 = |\ud835\udc4e\u20d7| |\ud835\udc4f\u20d7\u20d7|cos(\ud835\udf11) product \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc67 \ud835\udc4e \ud835\udc66 \ud835\udc4f \ud835\udc67 \u2212 \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc66 \ud835\udc4e\u20d7 \u00d7 \ud835\udc4f\u20d7\u20d7 |\ud835\udc4e\u20d7 \u00d7 \ud835\udc4f\u20d7\u20d7| = \ud835\udc4f \ud835\udc65 \ud835\udc4e \ud835\udc65 Vector \ud835\udc4e\u20d7 \u00d7 \ud835\udc4f\u20d7\u20d7 = ( \ud835\udc4e \ud835\udc66 ) \u00d7 ( \ud835\udc4f \ud835\udc66 ) = ( \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc65 \u2212 \ud835\udc4e \ud835\udc65 \ud835\udc4f \ud835\udc67 ) product |\ud835\udc4e\u20d7| |\ud835\udc4f\u20d7\u20d7|sin(\ud835\udf11) \ud835\udc64\ud835\udc56\ud835\udc61\u210e \ud835\udc4e \ud835\udc67 \ud835\udc4e \ud835\udc65 \ud835\udc4f \ud835\udc66 \u2212 \ud835\udc4e \ud835\udc66 \ud835\udc4f \ud835\udc65 \ud835\udc4f \ud835\udc67 0\u2264\ud835\udf11\u2264\ud835\udf0b [\ud835\udc4e\u20d7 \ud835\udc4f\u20d7\u20d7 \ud835\udc50\u20d7] [\ud835\udc4e\u20d7 \ud835\udc4f\u20d7\u20d7 \ud835\udc50\u20d7] = \ud835\udc4e\u20d7 \u22c5 (\ud835\udc4f\u20d7\u20d7 \u00d7 \ud835\udc50\u20d7) Triple product Table 1. Overview of vector calculations for vectors in a three-dimensional Cartesian coordinate system"
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-2",
+      "course": "GENERAL",
+      "topic": "Vectors",
+      "set": "Exercise 1",
+      "correct": [
+        "C"
+      ],
+      "prompt": [
+        [
+          35,
+          0.09,
+          0.5159,
+          0.912,
+          0.6654,
+          "Question 2 What statement is true when a vector is multiplied by the number \"-2\"? a) The length of the vector doubles. The direction of the vector remains the same. b) The length of the vector halves. The direction of the vector is reversed. c) The length of the vector doubles. The direction of the vector is reversed. d) The length of the vector halves. The direction of the vector remains the same."
+        ]
+      ],
+      "solution": [
+        [
+          38,
+          0.09,
+          0.2949,
+          0.912,
+          0.4119,
+          "Question 2 Solution: C Multiplication by -2 doubles the magnitude of the vector because the absolute value of the scalar is 2. The negative sign reverses the direction of the vector."
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          34,
+          0.09,
+          0.1555,
+          0.912,
+          0.9584,
+          "Exercise 1 Vector Calculations While so-called scalar values consist of a single number (for example a = 2), vectors are formed from several numbers. Vectors can define a point in an n-dimensional vector space using n numbers (components). This document will focus on vectors in two- and three- dimensional vector spaces, hence consisting of up to three components (see Figure 1 as an example for the two-dimensional case). Figure 1. Example of a two-dimensional vector (including calculation of the vector's length) When adding two vectors, the individual components are added. This also applies to the subtraction of vectors. When a vector is multiplied by a scalar, all its components are multiplied by this scalar. If the scalar is greater than 1, the length of the vector is accordingly extended. If the scalar is greater than 0 but less than 1, the length of the vector is shortened. For vector representations in the Cartesian coordinate system, the length of a vector (magnitude of the vector) can be calculated using the Pythagorean theorem or its generalisation to several components (see Figure 1 as an example for the two-dimensional case). Among the most important operations in vector calculations are the scalar product and the vector product, also known as the cross product. Additionally, a so-called triple product has been defined, which represents a combination of scalar and vector products. The following table provides an overview, where the angle \u03c6 describes the angle between the two vectors. Name Notation Calculation Rule Further Relationships \ud835\udc4e\u20d7 \u22c5 \ud835\udc4f\u20d7\u20d7 \ud835\udc4f \ud835\udc65 \ud835\udc4e \ud835\udc65 Scalar \ud835\udc4e\u20d7 \u22c5 \ud835\udc4f\u20d7\u20d7 = ( \ud835\udc4e \ud835\udc66 ) \u00b7 ( \ud835\udc4f \ud835\udc66 )= \ud835\udc4e \ud835\udc65 \ud835\udc4f \ud835\udc65 + \ud835\udc4e \ud835\udc66 \ud835\udc4f \ud835\udc66 + \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc67 \ud835\udc4e\u20d7 \u22c5 \ud835\udc4f\u20d7\u20d7 = |\ud835\udc4e\u20d7| |\ud835\udc4f\u20d7\u20d7|cos(\ud835\udf11) product \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc67 \ud835\udc4e \ud835\udc66 \ud835\udc4f \ud835\udc67 \u2212 \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc66 \ud835\udc4e\u20d7 \u00d7 \ud835\udc4f\u20d7\u20d7 |\ud835\udc4e\u20d7 \u00d7 \ud835\udc4f\u20d7\u20d7| = \ud835\udc4f \ud835\udc65 \ud835\udc4e \ud835\udc65 Vector \ud835\udc4e\u20d7 \u00d7 \ud835\udc4f\u20d7\u20d7 = ( \ud835\udc4e \ud835\udc66 ) \u00d7 ( \ud835\udc4f \ud835\udc66 ) = ( \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc65 \u2212 \ud835\udc4e \ud835\udc65 \ud835\udc4f \ud835\udc67 ) product |\ud835\udc4e\u20d7| |\ud835\udc4f\u20d7\u20d7|sin(\ud835\udf11) \ud835\udc64\ud835\udc56\ud835\udc61\u210e \ud835\udc4e \ud835\udc67 \ud835\udc4e \ud835\udc65 \ud835\udc4f \ud835\udc66 \u2212 \ud835\udc4e \ud835\udc66 \ud835\udc4f \ud835\udc65 \ud835\udc4f \ud835\udc67 0\u2264\ud835\udf11\u2264\ud835\udf0b [\ud835\udc4e\u20d7 \ud835\udc4f\u20d7\u20d7 \ud835\udc50\u20d7] [\ud835\udc4e\u20d7 \ud835\udc4f\u20d7\u20d7 \ud835\udc50\u20d7] = \ud835\udc4e\u20d7 \u22c5 (\ud835\udc4f\u20d7\u20d7 \u00d7 \ud835\udc50\u20d7) Triple product Table 1. Overview of vector calculations for vectors in a three-dimensional Cartesian coordinate system"
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-3",
+      "course": "GENERAL",
+      "topic": "Vectors",
+      "set": "Exercise 1",
+      "correct": [
+        "B"
+      ],
+      "prompt": [
+        [
+          35,
+          0.09,
+          0.6674,
+          0.912,
+          0.9584,
+          "Question 3 The type of result from the three operations presented in the table is not always the same. Which statement is correct? a) Forming a scalar product results in a scalar; forming a vector product results in a vector; forming a triple product results in a vector. b) Forming a scalar product results in a scalar; forming a vector product results in a vector; forming a triple product results in a scalar. c) Forming a scalar product results in a vector; forming a vector product results in a vector; forming a triple product results in a scalar. d) Forming a scalar product results in a scalar; forming a vector product results in a scalar; forming a triple product results in a scalar."
+        ]
+      ],
+      "solution": [
+        [
+          38,
+          0.09,
+          0.4139,
+          0.912,
+          0.531,
+          "Question 3 Solution: B A scalar product results in a scalar, whereas a vector product results in a vector. The triple product combines both operations and finally results in a scalar."
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          34,
+          0.09,
+          0.1555,
+          0.912,
+          0.9584,
+          "Exercise 1 Vector Calculations While so-called scalar values consist of a single number (for example a = 2), vectors are formed from several numbers. Vectors can define a point in an n-dimensional vector space using n numbers (components). This document will focus on vectors in two- and three- dimensional vector spaces, hence consisting of up to three components (see Figure 1 as an example for the two-dimensional case). Figure 1. Example of a two-dimensional vector (including calculation of the vector's length) When adding two vectors, the individual components are added. This also applies to the subtraction of vectors. When a vector is multiplied by a scalar, all its components are multiplied by this scalar. If the scalar is greater than 1, the length of the vector is accordingly extended. If the scalar is greater than 0 but less than 1, the length of the vector is shortened. For vector representations in the Cartesian coordinate system, the length of a vector (magnitude of the vector) can be calculated using the Pythagorean theorem or its generalisation to several components (see Figure 1 as an example for the two-dimensional case). Among the most important operations in vector calculations are the scalar product and the vector product, also known as the cross product. Additionally, a so-called triple product has been defined, which represents a combination of scalar and vector products. The following table provides an overview, where the angle \u03c6 describes the angle between the two vectors. Name Notation Calculation Rule Further Relationships \ud835\udc4e\u20d7 \u22c5 \ud835\udc4f\u20d7\u20d7 \ud835\udc4f \ud835\udc65 \ud835\udc4e \ud835\udc65 Scalar \ud835\udc4e\u20d7 \u22c5 \ud835\udc4f\u20d7\u20d7 = ( \ud835\udc4e \ud835\udc66 ) \u00b7 ( \ud835\udc4f \ud835\udc66 )= \ud835\udc4e \ud835\udc65 \ud835\udc4f \ud835\udc65 + \ud835\udc4e \ud835\udc66 \ud835\udc4f \ud835\udc66 + \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc67 \ud835\udc4e\u20d7 \u22c5 \ud835\udc4f\u20d7\u20d7 = |\ud835\udc4e\u20d7| |\ud835\udc4f\u20d7\u20d7|cos(\ud835\udf11) product \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc67 \ud835\udc4e \ud835\udc66 \ud835\udc4f \ud835\udc67 \u2212 \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc66 \ud835\udc4e\u20d7 \u00d7 \ud835\udc4f\u20d7\u20d7 |\ud835\udc4e\u20d7 \u00d7 \ud835\udc4f\u20d7\u20d7| = \ud835\udc4f \ud835\udc65 \ud835\udc4e \ud835\udc65 Vector \ud835\udc4e\u20d7 \u00d7 \ud835\udc4f\u20d7\u20d7 = ( \ud835\udc4e \ud835\udc66 ) \u00d7 ( \ud835\udc4f \ud835\udc66 ) = ( \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc65 \u2212 \ud835\udc4e \ud835\udc65 \ud835\udc4f \ud835\udc67 ) product |\ud835\udc4e\u20d7| |\ud835\udc4f\u20d7\u20d7|sin(\ud835\udf11) \ud835\udc64\ud835\udc56\ud835\udc61\u210e \ud835\udc4e \ud835\udc67 \ud835\udc4e \ud835\udc65 \ud835\udc4f \ud835\udc66 \u2212 \ud835\udc4e \ud835\udc66 \ud835\udc4f \ud835\udc65 \ud835\udc4f \ud835\udc67 0\u2264\ud835\udf11\u2264\ud835\udf0b [\ud835\udc4e\u20d7 \ud835\udc4f\u20d7\u20d7 \ud835\udc50\u20d7] [\ud835\udc4e\u20d7 \ud835\udc4f\u20d7\u20d7 \ud835\udc50\u20d7] = \ud835\udc4e\u20d7 \u22c5 (\ud835\udc4f\u20d7\u20d7 \u00d7 \ud835\udc50\u20d7) Triple product Table 1. Overview of vector calculations for vectors in a three-dimensional Cartesian coordinate system"
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-4",
+      "course": "GENERAL",
+      "topic": "Vectors",
+      "set": "Exercise 1",
+      "correct": [
+        "B"
+      ],
+      "prompt": [
+        [
+          36,
+          0.09,
+          0.1045,
+          0.912,
+          0.3284,
+          "Question 4 For the following vectors, the scalar product was calculated. Which result of the calculation is correct? 4 1 \u20d7 \u20d7 \ud835\udc4e\u20d7 = ( 2 ) , \ud835\udc4f = ( 5 ) 3 6 a) 21 b) 32 c) \u221a14 + \u221a77 d) 126"
+        ]
+      ],
+      "solution": [
+        [
+          38,
+          0.09,
+          0.533,
+          0.912,
+          0.6504,
+          "Question 4 Solution: B The scalar product is calculated by multiplying corresponding components and adding the products: a \u22c5 b = 1 \u22c5 4 + 2 \u22c5 5 + 3 \u22c5 6 = 32"
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          34,
+          0.09,
+          0.1555,
+          0.912,
+          0.9584,
+          "Exercise 1 Vector Calculations While so-called scalar values consist of a single number (for example a = 2), vectors are formed from several numbers. Vectors can define a point in an n-dimensional vector space using n numbers (components). This document will focus on vectors in two- and three- dimensional vector spaces, hence consisting of up to three components (see Figure 1 as an example for the two-dimensional case). Figure 1. Example of a two-dimensional vector (including calculation of the vector's length) When adding two vectors, the individual components are added. This also applies to the subtraction of vectors. When a vector is multiplied by a scalar, all its components are multiplied by this scalar. If the scalar is greater than 1, the length of the vector is accordingly extended. If the scalar is greater than 0 but less than 1, the length of the vector is shortened. For vector representations in the Cartesian coordinate system, the length of a vector (magnitude of the vector) can be calculated using the Pythagorean theorem or its generalisation to several components (see Figure 1 as an example for the two-dimensional case). Among the most important operations in vector calculations are the scalar product and the vector product, also known as the cross product. Additionally, a so-called triple product has been defined, which represents a combination of scalar and vector products. The following table provides an overview, where the angle \u03c6 describes the angle between the two vectors. Name Notation Calculation Rule Further Relationships \ud835\udc4e\u20d7 \u22c5 \ud835\udc4f\u20d7\u20d7 \ud835\udc4f \ud835\udc65 \ud835\udc4e \ud835\udc65 Scalar \ud835\udc4e\u20d7 \u22c5 \ud835\udc4f\u20d7\u20d7 = ( \ud835\udc4e \ud835\udc66 ) \u00b7 ( \ud835\udc4f \ud835\udc66 )= \ud835\udc4e \ud835\udc65 \ud835\udc4f \ud835\udc65 + \ud835\udc4e \ud835\udc66 \ud835\udc4f \ud835\udc66 + \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc67 \ud835\udc4e\u20d7 \u22c5 \ud835\udc4f\u20d7\u20d7 = |\ud835\udc4e\u20d7| |\ud835\udc4f\u20d7\u20d7|cos(\ud835\udf11) product \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc67 \ud835\udc4e \ud835\udc66 \ud835\udc4f \ud835\udc67 \u2212 \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc66 \ud835\udc4e\u20d7 \u00d7 \ud835\udc4f\u20d7\u20d7 |\ud835\udc4e\u20d7 \u00d7 \ud835\udc4f\u20d7\u20d7| = \ud835\udc4f \ud835\udc65 \ud835\udc4e \ud835\udc65 Vector \ud835\udc4e\u20d7 \u00d7 \ud835\udc4f\u20d7\u20d7 = ( \ud835\udc4e \ud835\udc66 ) \u00d7 ( \ud835\udc4f \ud835\udc66 ) = ( \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc65 \u2212 \ud835\udc4e \ud835\udc65 \ud835\udc4f \ud835\udc67 ) product |\ud835\udc4e\u20d7| |\ud835\udc4f\u20d7\u20d7|sin(\ud835\udf11) \ud835\udc64\ud835\udc56\ud835\udc61\u210e \ud835\udc4e \ud835\udc67 \ud835\udc4e \ud835\udc65 \ud835\udc4f \ud835\udc66 \u2212 \ud835\udc4e \ud835\udc66 \ud835\udc4f \ud835\udc65 \ud835\udc4f \ud835\udc67 0\u2264\ud835\udf11\u2264\ud835\udf0b [\ud835\udc4e\u20d7 \ud835\udc4f\u20d7\u20d7 \ud835\udc50\u20d7] [\ud835\udc4e\u20d7 \ud835\udc4f\u20d7\u20d7 \ud835\udc50\u20d7] = \ud835\udc4e\u20d7 \u22c5 (\ud835\udc4f\u20d7\u20d7 \u00d7 \ud835\udc50\u20d7) Triple product Table 1. Overview of vector calculations for vectors in a three-dimensional Cartesian coordinate system"
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-5",
+      "course": "GENERAL",
+      "topic": "Vectors",
+      "set": "Exercise 1",
+      "correct": [
+        "A"
+      ],
+      "prompt": [
+        [
+          36,
+          0.09,
+          0.3304,
+          0.912,
+          0.584,
+          "Question 5 With the scalar product, it is possible to determine the angle between two vectors. What 1 2 angle \u03c6 is formed between the following two vectors? \ud835\udc4e\u20d7 = ( ) , \ud835\udc4f\u20d7\u20d7 = ( ) (arccosine is the 2 1 inverse function of the cosine) 4 a) \ud835\udf11 = arccos ( ) 5 4 b) \ud835\udf11 = arccos ( ) \u221a5 5 \ud835\udf11 = arccos ( 4 ) c) 4 \ud835\udf11 = arccos ( 3 ) d) \u221a"
+        ]
+      ],
+      "solution": [
+        [
+          38,
+          0.09,
+          0.6524,
+          0.912,
+          0.7713,
+          "Question 5 Solution: A The scalar product is a \u22c5 b = 1 \u22c5 2 + 2 \u22c5 1 = 4. Since both vectors have the magnitude \u221a5, 4 4 4 cos(\ud835\udf11) = = , so \ud835\udf11 = arccos ( ). 5 5 \u221a5\u22c5\u221a5"
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          34,
+          0.09,
+          0.1555,
+          0.912,
+          0.9584,
+          "Exercise 1 Vector Calculations While so-called scalar values consist of a single number (for example a = 2), vectors are formed from several numbers. Vectors can define a point in an n-dimensional vector space using n numbers (components). This document will focus on vectors in two- and three- dimensional vector spaces, hence consisting of up to three components (see Figure 1 as an example for the two-dimensional case). Figure 1. Example of a two-dimensional vector (including calculation of the vector's length) When adding two vectors, the individual components are added. This also applies to the subtraction of vectors. When a vector is multiplied by a scalar, all its components are multiplied by this scalar. If the scalar is greater than 1, the length of the vector is accordingly extended. If the scalar is greater than 0 but less than 1, the length of the vector is shortened. For vector representations in the Cartesian coordinate system, the length of a vector (magnitude of the vector) can be calculated using the Pythagorean theorem or its generalisation to several components (see Figure 1 as an example for the two-dimensional case). Among the most important operations in vector calculations are the scalar product and the vector product, also known as the cross product. Additionally, a so-called triple product has been defined, which represents a combination of scalar and vector products. The following table provides an overview, where the angle \u03c6 describes the angle between the two vectors. Name Notation Calculation Rule Further Relationships \ud835\udc4e\u20d7 \u22c5 \ud835\udc4f\u20d7\u20d7 \ud835\udc4f \ud835\udc65 \ud835\udc4e \ud835\udc65 Scalar \ud835\udc4e\u20d7 \u22c5 \ud835\udc4f\u20d7\u20d7 = ( \ud835\udc4e \ud835\udc66 ) \u00b7 ( \ud835\udc4f \ud835\udc66 )= \ud835\udc4e \ud835\udc65 \ud835\udc4f \ud835\udc65 + \ud835\udc4e \ud835\udc66 \ud835\udc4f \ud835\udc66 + \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc67 \ud835\udc4e\u20d7 \u22c5 \ud835\udc4f\u20d7\u20d7 = |\ud835\udc4e\u20d7| |\ud835\udc4f\u20d7\u20d7|cos(\ud835\udf11) product \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc67 \ud835\udc4e \ud835\udc66 \ud835\udc4f \ud835\udc67 \u2212 \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc66 \ud835\udc4e\u20d7 \u00d7 \ud835\udc4f\u20d7\u20d7 |\ud835\udc4e\u20d7 \u00d7 \ud835\udc4f\u20d7\u20d7| = \ud835\udc4f \ud835\udc65 \ud835\udc4e \ud835\udc65 Vector \ud835\udc4e\u20d7 \u00d7 \ud835\udc4f\u20d7\u20d7 = ( \ud835\udc4e \ud835\udc66 ) \u00d7 ( \ud835\udc4f \ud835\udc66 ) = ( \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc65 \u2212 \ud835\udc4e \ud835\udc65 \ud835\udc4f \ud835\udc67 ) product |\ud835\udc4e\u20d7| |\ud835\udc4f\u20d7\u20d7|sin(\ud835\udf11) \ud835\udc64\ud835\udc56\ud835\udc61\u210e \ud835\udc4e \ud835\udc67 \ud835\udc4e \ud835\udc65 \ud835\udc4f \ud835\udc66 \u2212 \ud835\udc4e \ud835\udc66 \ud835\udc4f \ud835\udc65 \ud835\udc4f \ud835\udc67 0\u2264\ud835\udf11\u2264\ud835\udf0b [\ud835\udc4e\u20d7 \ud835\udc4f\u20d7\u20d7 \ud835\udc50\u20d7] [\ud835\udc4e\u20d7 \ud835\udc4f\u20d7\u20d7 \ud835\udc50\u20d7] = \ud835\udc4e\u20d7 \u22c5 (\ud835\udc4f\u20d7\u20d7 \u00d7 \ud835\udc50\u20d7) Triple product Table 1. Overview of vector calculations for vectors in a three-dimensional Cartesian coordinate system"
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-6",
+      "course": "GENERAL",
+      "topic": "Vectors",
+      "set": "Exercise 1",
+      "correct": [
+        "B"
+      ],
+      "prompt": [
+        [
+          36,
+          0.09,
+          0.586,
+          0.912,
+          0.9584,
+          "Question 6 Which vector results when the vector product of the following vectors is determined? 3 6 \u20d7 \u20d7 \ud835\udc4e\u20d7 = ( 2 ) , \ud835\udc4f = ( 5 ) 1 4 3 a) a\u20d7\u20d7 = ( 6 ) 3 3 b) a\u20d7\u20d7 = ( \u22126 ) 3 9 c) a\u20d7\u20d7 = ( 7 ) 5 18 d) d) a\u20d7\u20d7 = ( 10 ) 4"
+        ]
+      ],
+      "solution": [
+        [
+          39,
+          0.09,
+          0.1301,
+          0.912,
+          0.3,
+          "Question 6 Solution: B 3 6 Using the cross product formula for \ud835\udc4e\u20d7 = ( 2 ) and \ud835\udc4f\u20d7\u20d7 = ( 5 ) gives a \u00d7 b = (2 \u22c5 4 \u2212 1 \u22c5 5, 1 \u22c5 6 \u2212 1 4 3 3 \u22c5 4, 3 \u22c5 5 \u2212 2 \u22c5 6) = ( \u22126 ). 3"
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          34,
+          0.09,
+          0.1555,
+          0.912,
+          0.9584,
+          "Exercise 1 Vector Calculations While so-called scalar values consist of a single number (for example a = 2), vectors are formed from several numbers. Vectors can define a point in an n-dimensional vector space using n numbers (components). This document will focus on vectors in two- and three- dimensional vector spaces, hence consisting of up to three components (see Figure 1 as an example for the two-dimensional case). Figure 1. Example of a two-dimensional vector (including calculation of the vector's length) When adding two vectors, the individual components are added. This also applies to the subtraction of vectors. When a vector is multiplied by a scalar, all its components are multiplied by this scalar. If the scalar is greater than 1, the length of the vector is accordingly extended. If the scalar is greater than 0 but less than 1, the length of the vector is shortened. For vector representations in the Cartesian coordinate system, the length of a vector (magnitude of the vector) can be calculated using the Pythagorean theorem or its generalisation to several components (see Figure 1 as an example for the two-dimensional case). Among the most important operations in vector calculations are the scalar product and the vector product, also known as the cross product. Additionally, a so-called triple product has been defined, which represents a combination of scalar and vector products. The following table provides an overview, where the angle \u03c6 describes the angle between the two vectors. Name Notation Calculation Rule Further Relationships \ud835\udc4e\u20d7 \u22c5 \ud835\udc4f\u20d7\u20d7 \ud835\udc4f \ud835\udc65 \ud835\udc4e \ud835\udc65 Scalar \ud835\udc4e\u20d7 \u22c5 \ud835\udc4f\u20d7\u20d7 = ( \ud835\udc4e \ud835\udc66 ) \u00b7 ( \ud835\udc4f \ud835\udc66 )= \ud835\udc4e \ud835\udc65 \ud835\udc4f \ud835\udc65 + \ud835\udc4e \ud835\udc66 \ud835\udc4f \ud835\udc66 + \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc67 \ud835\udc4e\u20d7 \u22c5 \ud835\udc4f\u20d7\u20d7 = |\ud835\udc4e\u20d7| |\ud835\udc4f\u20d7\u20d7|cos(\ud835\udf11) product \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc67 \ud835\udc4e \ud835\udc66 \ud835\udc4f \ud835\udc67 \u2212 \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc66 \ud835\udc4e\u20d7 \u00d7 \ud835\udc4f\u20d7\u20d7 |\ud835\udc4e\u20d7 \u00d7 \ud835\udc4f\u20d7\u20d7| = \ud835\udc4f \ud835\udc65 \ud835\udc4e \ud835\udc65 Vector \ud835\udc4e\u20d7 \u00d7 \ud835\udc4f\u20d7\u20d7 = ( \ud835\udc4e \ud835\udc66 ) \u00d7 ( \ud835\udc4f \ud835\udc66 ) = ( \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc65 \u2212 \ud835\udc4e \ud835\udc65 \ud835\udc4f \ud835\udc67 ) product |\ud835\udc4e\u20d7| |\ud835\udc4f\u20d7\u20d7|sin(\ud835\udf11) \ud835\udc64\ud835\udc56\ud835\udc61\u210e \ud835\udc4e \ud835\udc67 \ud835\udc4e \ud835\udc65 \ud835\udc4f \ud835\udc66 \u2212 \ud835\udc4e \ud835\udc66 \ud835\udc4f \ud835\udc65 \ud835\udc4f \ud835\udc67 0\u2264\ud835\udf11\u2264\ud835\udf0b [\ud835\udc4e\u20d7 \ud835\udc4f\u20d7\u20d7 \ud835\udc50\u20d7] [\ud835\udc4e\u20d7 \ud835\udc4f\u20d7\u20d7 \ud835\udc50\u20d7] = \ud835\udc4e\u20d7 \u22c5 (\ud835\udc4f\u20d7\u20d7 \u00d7 \ud835\udc50\u20d7) Triple product Table 1. Overview of vector calculations for vectors in a three-dimensional Cartesian coordinate system"
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-7",
+      "course": "GENERAL",
+      "topic": "Vectors",
+      "set": "Exercise 1",
+      "correct": [
+        "D"
+      ],
+      "prompt": [
+        [
+          37,
+          0.09,
+          0.1045,
+          0.912,
+          0.6052,
+          "Question 7 The magnitude of a result vector (vector product) corresponds to the area of the parallelogram spanned. How large is the following area? (Note: The formula for the three- dimensional case can also be used here if the z-coordinates are set to zero.) \u221a5 square units a) b) 5 square units \u221a10 square units c) d) 10 square units"
+        ]
+      ],
+      "solution": [
+        [
+          39,
+          0.09,
+          0.302,
+          0.912,
+          0.4195,
+          "Question 7 Solution: D The area of the parallelogram corresponds to the magnitude of the vector product. For the two-dimensional vectors shown, the determinant has the magnitude |3 \u22c5 (\u22122) \u2212 4 \u22c5 1| = 10."
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          34,
+          0.09,
+          0.1555,
+          0.912,
+          0.9584,
+          "Exercise 1 Vector Calculations While so-called scalar values consist of a single number (for example a = 2), vectors are formed from several numbers. Vectors can define a point in an n-dimensional vector space using n numbers (components). This document will focus on vectors in two- and three- dimensional vector spaces, hence consisting of up to three components (see Figure 1 as an example for the two-dimensional case). Figure 1. Example of a two-dimensional vector (including calculation of the vector's length) When adding two vectors, the individual components are added. This also applies to the subtraction of vectors. When a vector is multiplied by a scalar, all its components are multiplied by this scalar. If the scalar is greater than 1, the length of the vector is accordingly extended. If the scalar is greater than 0 but less than 1, the length of the vector is shortened. For vector representations in the Cartesian coordinate system, the length of a vector (magnitude of the vector) can be calculated using the Pythagorean theorem or its generalisation to several components (see Figure 1 as an example for the two-dimensional case). Among the most important operations in vector calculations are the scalar product and the vector product, also known as the cross product. Additionally, a so-called triple product has been defined, which represents a combination of scalar and vector products. The following table provides an overview, where the angle \u03c6 describes the angle between the two vectors. Name Notation Calculation Rule Further Relationships \ud835\udc4e\u20d7 \u22c5 \ud835\udc4f\u20d7\u20d7 \ud835\udc4f \ud835\udc65 \ud835\udc4e \ud835\udc65 Scalar \ud835\udc4e\u20d7 \u22c5 \ud835\udc4f\u20d7\u20d7 = ( \ud835\udc4e \ud835\udc66 ) \u00b7 ( \ud835\udc4f \ud835\udc66 )= \ud835\udc4e \ud835\udc65 \ud835\udc4f \ud835\udc65 + \ud835\udc4e \ud835\udc66 \ud835\udc4f \ud835\udc66 + \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc67 \ud835\udc4e\u20d7 \u22c5 \ud835\udc4f\u20d7\u20d7 = |\ud835\udc4e\u20d7| |\ud835\udc4f\u20d7\u20d7|cos(\ud835\udf11) product \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc67 \ud835\udc4e \ud835\udc66 \ud835\udc4f \ud835\udc67 \u2212 \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc66 \ud835\udc4e\u20d7 \u00d7 \ud835\udc4f\u20d7\u20d7 |\ud835\udc4e\u20d7 \u00d7 \ud835\udc4f\u20d7\u20d7| = \ud835\udc4f \ud835\udc65 \ud835\udc4e \ud835\udc65 Vector \ud835\udc4e\u20d7 \u00d7 \ud835\udc4f\u20d7\u20d7 = ( \ud835\udc4e \ud835\udc66 ) \u00d7 ( \ud835\udc4f \ud835\udc66 ) = ( \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc65 \u2212 \ud835\udc4e \ud835\udc65 \ud835\udc4f \ud835\udc67 ) product |\ud835\udc4e\u20d7| |\ud835\udc4f\u20d7\u20d7|sin(\ud835\udf11) \ud835\udc64\ud835\udc56\ud835\udc61\u210e \ud835\udc4e \ud835\udc67 \ud835\udc4e \ud835\udc65 \ud835\udc4f \ud835\udc66 \u2212 \ud835\udc4e \ud835\udc66 \ud835\udc4f \ud835\udc65 \ud835\udc4f \ud835\udc67 0\u2264\ud835\udf11\u2264\ud835\udf0b [\ud835\udc4e\u20d7 \ud835\udc4f\u20d7\u20d7 \ud835\udc50\u20d7] [\ud835\udc4e\u20d7 \ud835\udc4f\u20d7\u20d7 \ud835\udc50\u20d7] = \ud835\udc4e\u20d7 \u22c5 (\ud835\udc4f\u20d7\u20d7 \u00d7 \ud835\udc50\u20d7) Triple product Table 1. Overview of vector calculations for vectors in a three-dimensional Cartesian coordinate system"
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-8",
+      "course": "GENERAL",
+      "topic": "Vectors",
+      "set": "Exercise 1",
+      "correct": [
+        "A"
+      ],
+      "prompt": [
+        [
+          37,
+          0.09,
+          0.6072,
+          0.912,
+          0.9584,
+          "Question 8 The triple product can be used to calculate a volume. The volume pertains to the space encompassed by six parallelograms defined by the three vectors. Which statement is correct for all possible cases when the triple product has a value of \"0\"? a) The vectors lie in one plane. b) The vectors are pairwise perpendicular. c) At least two of the vectors are parallel to each other. d) The vectors sum up to the zero vector."
+        ]
+      ],
+      "solution": [
+        [
+          39,
+          0.09,
+          0.4215,
+          0.912,
+          0.5275,
+          "Question 8 Solution: A A triple product of 0 means that the volume of the solid spanned by the three vectors is 0. This is the case when the vectors are coplanar, i.e. when they lie in one plane."
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          34,
+          0.09,
+          0.1555,
+          0.912,
+          0.9584,
+          "Exercise 1 Vector Calculations While so-called scalar values consist of a single number (for example a = 2), vectors are formed from several numbers. Vectors can define a point in an n-dimensional vector space using n numbers (components). This document will focus on vectors in two- and three- dimensional vector spaces, hence consisting of up to three components (see Figure 1 as an example for the two-dimensional case). Figure 1. Example of a two-dimensional vector (including calculation of the vector's length) When adding two vectors, the individual components are added. This also applies to the subtraction of vectors. When a vector is multiplied by a scalar, all its components are multiplied by this scalar. If the scalar is greater than 1, the length of the vector is accordingly extended. If the scalar is greater than 0 but less than 1, the length of the vector is shortened. For vector representations in the Cartesian coordinate system, the length of a vector (magnitude of the vector) can be calculated using the Pythagorean theorem or its generalisation to several components (see Figure 1 as an example for the two-dimensional case). Among the most important operations in vector calculations are the scalar product and the vector product, also known as the cross product. Additionally, a so-called triple product has been defined, which represents a combination of scalar and vector products. The following table provides an overview, where the angle \u03c6 describes the angle between the two vectors. Name Notation Calculation Rule Further Relationships \ud835\udc4e\u20d7 \u22c5 \ud835\udc4f\u20d7\u20d7 \ud835\udc4f \ud835\udc65 \ud835\udc4e \ud835\udc65 Scalar \ud835\udc4e\u20d7 \u22c5 \ud835\udc4f\u20d7\u20d7 = ( \ud835\udc4e \ud835\udc66 ) \u00b7 ( \ud835\udc4f \ud835\udc66 )= \ud835\udc4e \ud835\udc65 \ud835\udc4f \ud835\udc65 + \ud835\udc4e \ud835\udc66 \ud835\udc4f \ud835\udc66 + \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc67 \ud835\udc4e\u20d7 \u22c5 \ud835\udc4f\u20d7\u20d7 = |\ud835\udc4e\u20d7| |\ud835\udc4f\u20d7\u20d7|cos(\ud835\udf11) product \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc67 \ud835\udc4e \ud835\udc66 \ud835\udc4f \ud835\udc67 \u2212 \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc66 \ud835\udc4e\u20d7 \u00d7 \ud835\udc4f\u20d7\u20d7 |\ud835\udc4e\u20d7 \u00d7 \ud835\udc4f\u20d7\u20d7| = \ud835\udc4f \ud835\udc65 \ud835\udc4e \ud835\udc65 Vector \ud835\udc4e\u20d7 \u00d7 \ud835\udc4f\u20d7\u20d7 = ( \ud835\udc4e \ud835\udc66 ) \u00d7 ( \ud835\udc4f \ud835\udc66 ) = ( \ud835\udc4e \ud835\udc67 \ud835\udc4f \ud835\udc65 \u2212 \ud835\udc4e \ud835\udc65 \ud835\udc4f \ud835\udc67 ) product |\ud835\udc4e\u20d7| |\ud835\udc4f\u20d7\u20d7|sin(\ud835\udf11) \ud835\udc64\ud835\udc56\ud835\udc61\u210e \ud835\udc4e \ud835\udc67 \ud835\udc4e \ud835\udc65 \ud835\udc4f \ud835\udc66 \u2212 \ud835\udc4e \ud835\udc66 \ud835\udc4f \ud835\udc65 \ud835\udc4f \ud835\udc67 0\u2264\ud835\udf11\u2264\ud835\udf0b [\ud835\udc4e\u20d7 \ud835\udc4f\u20d7\u20d7 \ud835\udc50\u20d7] [\ud835\udc4e\u20d7 \ud835\udc4f\u20d7\u20d7 \ud835\udc50\u20d7] = \ud835\udc4e\u20d7 \u22c5 (\ud835\udc4f\u20d7\u20d7 \u00d7 \ud835\udc50\u20d7) Triple product Table 1. Overview of vector calculations for vectors in a three-dimensional Cartesian coordinate system"
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-9",
+      "course": "GENERAL",
+      "topic": "Fluid mechanics",
+      "set": "Exercise 2",
+      "correct": [
+        "D"
+      ],
+      "prompt": [
+        [
+          42,
+          0.09,
+          0.1306,
+          0.912,
+          0.2963,
+          "Question 1 A submarine dives to a depth of 10,000 m below sea level. What is the approximate pressure on the hull of the submarine? a) 1 bar b) 10 bar c) 100 bar d) 1000 bar"
+        ]
+      ],
+      "solution": [
+        [
+          46,
+          0.09,
+          0.1816,
+          0.912,
+          0.2987,
+          "Question 1 Solution: D At a depth of 10,000 m, the pressure increases by about 1 bar for every 10 m. This gives approximately 1000 bar, so D is correct."
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          40,
+          0.09,
+          0.1595,
+          0.912,
+          0.9421,
+          "Exercise 2 Hydrostatics In incompressible fluids, pressure increases linearly with depth. A practical example of this is water pressure. To understand this, consider any point in the water. The column of water above this point exerts a weight force dependent on the height of the column. Since the fluid (here: water) is incompressible, there is a force at that point counteracting the weight force of the water column. Since there are infinitely many such hypothetical points in the water, the pressure cannot be redirected into other directions and thus acts equally in every direction. This principle is illustrated in Figure 1. Figure 1. Two arbitrary points in a liquid: The deeper the point is below the surface, the greater the pressure. The pressure at any point thus depends only on its vertical distance from the surface and on the density of the fluid. An externally applied pressure adds to the pressure within the fluid. An example of this is the atmospheric pressure acting on a water surface. The normal atmospheric pressure at sea level is about 102,325 hPa, which is approximately 1 bar."
+        ],
+        [
+          41,
+          0.09,
+          0.075,
+          0.912,
+          0.9421,
+          "The total pressure in a fluid can be calculated as follows: p(h) = \u03c1 \u2219 g \u2219 h + p 0 (\ud835\udf0c = density of the medium, \ud835\udc54 = acceleration due to gravity, \u210e = depth of the point below the liquid surface, p 0 = pressure at the surface, for example atmospheric pressure). Roughly, the water pressure at a given depth can be estimated by the following simplifications: kg \u03c1 water = 1000 m 3 and g \u2248 10 N This results in the water pressure increasing by about 10 5 Pa, which is 1 bar, every 10 m. The experience that bodies swim or float in liquids can be explained by pressure differences within the liquid. For a body swimming on the surface, a balance between weight force and pressure force is established. For a body floating in the fluid, a balance between the downward acting pressure forces and the upward acting pressure forces is established. The mass of the displaced fluid equals the mass of the body. The weight force acts at the body's centre of gravity (G), while the buoyant force acts at the centre of gravity of the part that is submerged. In any case, the sum of the pressure forces acting as buoyant force F B is equal to the weight force F G , so that: \ud835\udc39 \ud835\udc3a \u2212 \ud835\udc39 \ud835\udc35 = 0 Figure 2. Two bodies in a liquid. Body 1 is fully submerged and floats. Body 2 is partially submerged and swims on the surface. In both cases, buoyant force and weight force are in balance."
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-10",
+      "course": "GENERAL",
+      "topic": "Fluid mechanics",
+      "set": "Exercise 2",
+      "correct": [
+        "B"
+      ],
+      "prompt": [
+        [
+          42,
+          0.09,
+          0.2983,
+          0.912,
+          0.4802,
+          "Question 2 A body with a volume of 2 m\u00b3 floats in water. The top edge of the body is 3 m below the water surface, and the bottom edge of the body is 4 m below the water surface. What is the mass of the body? a) 1,000 kg b) 2,000 kg c) 3,000 kg d) 4,000 kg"
+        ]
+      ],
+      "solution": [
+        [
+          46,
+          0.09,
+          0.3007,
+          0.912,
+          0.4178,
+          "Question 2 Solution: B A floating body displaces a mass of water equal to its own mass. With a volume of 2 m\u00b3 in water, the displaced mass is about 2000 kg."
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          40,
+          0.09,
+          0.1595,
+          0.912,
+          0.9421,
+          "Exercise 2 Hydrostatics In incompressible fluids, pressure increases linearly with depth. A practical example of this is water pressure. To understand this, consider any point in the water. The column of water above this point exerts a weight force dependent on the height of the column. Since the fluid (here: water) is incompressible, there is a force at that point counteracting the weight force of the water column. Since there are infinitely many such hypothetical points in the water, the pressure cannot be redirected into other directions and thus acts equally in every direction. This principle is illustrated in Figure 1. Figure 1. Two arbitrary points in a liquid: The deeper the point is below the surface, the greater the pressure. The pressure at any point thus depends only on its vertical distance from the surface and on the density of the fluid. An externally applied pressure adds to the pressure within the fluid. An example of this is the atmospheric pressure acting on a water surface. The normal atmospheric pressure at sea level is about 102,325 hPa, which is approximately 1 bar."
+        ],
+        [
+          41,
+          0.09,
+          0.075,
+          0.912,
+          0.9421,
+          "The total pressure in a fluid can be calculated as follows: p(h) = \u03c1 \u2219 g \u2219 h + p 0 (\ud835\udf0c = density of the medium, \ud835\udc54 = acceleration due to gravity, \u210e = depth of the point below the liquid surface, p 0 = pressure at the surface, for example atmospheric pressure). Roughly, the water pressure at a given depth can be estimated by the following simplifications: kg \u03c1 water = 1000 m 3 and g \u2248 10 N This results in the water pressure increasing by about 10 5 Pa, which is 1 bar, every 10 m. The experience that bodies swim or float in liquids can be explained by pressure differences within the liquid. For a body swimming on the surface, a balance between weight force and pressure force is established. For a body floating in the fluid, a balance between the downward acting pressure forces and the upward acting pressure forces is established. The mass of the displaced fluid equals the mass of the body. The weight force acts at the body's centre of gravity (G), while the buoyant force acts at the centre of gravity of the part that is submerged. In any case, the sum of the pressure forces acting as buoyant force F B is equal to the weight force F G , so that: \ud835\udc39 \ud835\udc3a \u2212 \ud835\udc39 \ud835\udc35 = 0 Figure 2. Two bodies in a liquid. Body 1 is fully submerged and floats. Body 2 is partially submerged and swims on the surface. In both cases, buoyant force and weight force are in balance."
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-11",
+      "course": "GENERAL",
+      "topic": "Fluid mechanics",
+      "set": "Exercise 2",
+      "correct": [
+        "B"
+      ],
+      "prompt": [
+        [
+          42,
+          0.09,
+          0.4822,
+          0.912,
+          0.9421,
+          "Question 3 A ship collides with an iceberg, tearing open the hull 10 m below the waterline. Normally, all spaces in the ship are connected to the outside air through a ventilation system. Just before the collision, the captain had all watertight doors closed, so now neither water nor air can escape from damaged rooms. Only the rectangular space R with a height of 2.4 m is affected. The tear is right above the floor and is 0.2 m high. What will happen?"
+        ],
+        [
+          43,
+          0.09,
+          0.112,
+          0.912,
+          0.2025,
+          "a) Room R will be completely flooded. b) Water will enter room R and rise to about 1.2 m above the floor. c) Water will enter room R and rise to about 0.2 m above the floor. d) Nothing, because no water can enter room R through the leak as the air cannot escape."
+        ]
+      ],
+      "solution": [
+        [
+          46,
+          0.09,
+          0.4198,
+          0.912,
+          0.6504,
+          "Question 3 Solution: B The trapped air is compressed by the water pressure, which increases with depth. In a simplified model, where the pressure doubles at a depth of 10 metres, the volume of air is halved, causing the water level to rise by 1.2 metres \u2013 equivalent to half the height of the room. In a precise calculation, the water pressure of the resulting water column must also be taken into account in addition to the air pressure. Because the pressure at the point where the water entered must ultimately be in equilibrium with the water pressure, the water does not rise quite to 1.2 metres, but only to approximately 1.13 metres. The solution \u201cWater will enter room R and rise to about 1.2 m above the floor\u201d fits both solutions, so it is sufficient to recognise the simplified physical conditions."
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          40,
+          0.09,
+          0.1595,
+          0.912,
+          0.9421,
+          "Exercise 2 Hydrostatics In incompressible fluids, pressure increases linearly with depth. A practical example of this is water pressure. To understand this, consider any point in the water. The column of water above this point exerts a weight force dependent on the height of the column. Since the fluid (here: water) is incompressible, there is a force at that point counteracting the weight force of the water column. Since there are infinitely many such hypothetical points in the water, the pressure cannot be redirected into other directions and thus acts equally in every direction. This principle is illustrated in Figure 1. Figure 1. Two arbitrary points in a liquid: The deeper the point is below the surface, the greater the pressure. The pressure at any point thus depends only on its vertical distance from the surface and on the density of the fluid. An externally applied pressure adds to the pressure within the fluid. An example of this is the atmospheric pressure acting on a water surface. The normal atmospheric pressure at sea level is about 102,325 hPa, which is approximately 1 bar."
+        ],
+        [
+          41,
+          0.09,
+          0.075,
+          0.912,
+          0.9421,
+          "The total pressure in a fluid can be calculated as follows: p(h) = \u03c1 \u2219 g \u2219 h + p 0 (\ud835\udf0c = density of the medium, \ud835\udc54 = acceleration due to gravity, \u210e = depth of the point below the liquid surface, p 0 = pressure at the surface, for example atmospheric pressure). Roughly, the water pressure at a given depth can be estimated by the following simplifications: kg \u03c1 water = 1000 m 3 and g \u2248 10 N This results in the water pressure increasing by about 10 5 Pa, which is 1 bar, every 10 m. The experience that bodies swim or float in liquids can be explained by pressure differences within the liquid. For a body swimming on the surface, a balance between weight force and pressure force is established. For a body floating in the fluid, a balance between the downward acting pressure forces and the upward acting pressure forces is established. The mass of the displaced fluid equals the mass of the body. The weight force acts at the body's centre of gravity (G), while the buoyant force acts at the centre of gravity of the part that is submerged. In any case, the sum of the pressure forces acting as buoyant force F B is equal to the weight force F G , so that: \ud835\udc39 \ud835\udc3a \u2212 \ud835\udc39 \ud835\udc35 = 0 Figure 2. Two bodies in a liquid. Body 1 is fully submerged and floats. Body 2 is partially submerged and swims on the surface. In both cases, buoyant force and weight force are in balance."
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-12",
+      "course": "GENERAL",
+      "topic": "Fluid mechanics",
+      "set": "Exercise 2",
+      "correct": [
+        "A"
+      ],
+      "prompt": [
+        [
+          43,
+          0.09,
+          0.2045,
+          0.912,
+          0.9421,
+          "Question 4 A vessel is completely filled with water. The vessel is sealed on top with a rubber membrane. In the water floats an object that is open at the bottom and contains an air bubble at the top. Pressure is to be applied to the water through the rubber membrane. What will happen? a) The object sinks because the water pressure compresses the air bubble, reducing the buoyant force. b) The object rises because the water pressure increases the density of the water, and accordingly, the buoyant force increases. c) The object does not change its position because water cannot be compressed. d) The object is first accelerated downwards by the pressure wave and then rises again until it is back in the same position as at the start."
+        ]
+      ],
+      "solution": [
+        [
+          46,
+          0.09,
+          0.6524,
+          0.912,
+          0.7857,
+          "Question 4 Solution: A The object contains an air bubble that can be compressed. When pressure is applied to the water, the air bubble becomes smaller, so the object displaces less water. Therefore, the buoyant force decreases and the object sinks."
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          40,
+          0.09,
+          0.1595,
+          0.912,
+          0.9421,
+          "Exercise 2 Hydrostatics In incompressible fluids, pressure increases linearly with depth. A practical example of this is water pressure. To understand this, consider any point in the water. The column of water above this point exerts a weight force dependent on the height of the column. Since the fluid (here: water) is incompressible, there is a force at that point counteracting the weight force of the water column. Since there are infinitely many such hypothetical points in the water, the pressure cannot be redirected into other directions and thus acts equally in every direction. This principle is illustrated in Figure 1. Figure 1. Two arbitrary points in a liquid: The deeper the point is below the surface, the greater the pressure. The pressure at any point thus depends only on its vertical distance from the surface and on the density of the fluid. An externally applied pressure adds to the pressure within the fluid. An example of this is the atmospheric pressure acting on a water surface. The normal atmospheric pressure at sea level is about 102,325 hPa, which is approximately 1 bar."
+        ],
+        [
+          41,
+          0.09,
+          0.075,
+          0.912,
+          0.9421,
+          "The total pressure in a fluid can be calculated as follows: p(h) = \u03c1 \u2219 g \u2219 h + p 0 (\ud835\udf0c = density of the medium, \ud835\udc54 = acceleration due to gravity, \u210e = depth of the point below the liquid surface, p 0 = pressure at the surface, for example atmospheric pressure). Roughly, the water pressure at a given depth can be estimated by the following simplifications: kg \u03c1 water = 1000 m 3 and g \u2248 10 N This results in the water pressure increasing by about 10 5 Pa, which is 1 bar, every 10 m. The experience that bodies swim or float in liquids can be explained by pressure differences within the liquid. For a body swimming on the surface, a balance between weight force and pressure force is established. For a body floating in the fluid, a balance between the downward acting pressure forces and the upward acting pressure forces is established. The mass of the displaced fluid equals the mass of the body. The weight force acts at the body's centre of gravity (G), while the buoyant force acts at the centre of gravity of the part that is submerged. In any case, the sum of the pressure forces acting as buoyant force F B is equal to the weight force F G , so that: \ud835\udc39 \ud835\udc3a \u2212 \ud835\udc39 \ud835\udc35 = 0 Figure 2. Two bodies in a liquid. Body 1 is fully submerged and floats. Body 2 is partially submerged and swims on the surface. In both cases, buoyant force and weight force are in balance."
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-13",
+      "course": "GENERAL",
+      "topic": "Fluid mechanics",
+      "set": "Exercise 2",
+      "correct": [
+        "B"
+      ],
+      "prompt": [
+        [
+          44,
+          0.09,
+          0.1045,
+          0.912,
+          0.9421,
+          "Question 5 A mechanical pump with a delivery pressure of 3 bar at the pressure port is to pump water from the sea into a tank. The pump sucks water through a suction port by creating a vacuum. That means it creates a pressure lower than the ambient pressure. It delivers the water through a pressure port by creating overpressure. That means it creates a pressure higher than the ambient pressure. Ideal conditions are assumed. Friction losses, leaks, and the boiling temperature of the water need not be considered. The sketch shows a first draft of the installation. Which statement is correct? a) The height of the suction port above sea level (h) must not be greater than the depth of the suction port below sea level (t) as the pump would otherwise not be able to suck up any water. b) The height of the suction port above sea level (h) must not exceed 10 m as the pump would otherwise not be able to suck up any water. c) The depth of the suction port below sea level (t) must not exceed 20 m as the pump would otherwise not be able to suck up any water. d) The total vertical length of the suction port (h + t) must not exceed 30 m as the pump would otherwise not be able to suck up any water."
+        ]
+      ],
+      "solution": [
+        [
+          46,
+          0.09,
+          0.7877,
+          0.912,
+          0.9098,
+          "Question 5 Solution: B A suction pump can only lift water by using the pressure difference to the atmosphere. Under ideal conditions, atmospheric pressure can lift water by about 10 m, so h must not exceed 10 m."
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          40,
+          0.09,
+          0.1595,
+          0.912,
+          0.9421,
+          "Exercise 2 Hydrostatics In incompressible fluids, pressure increases linearly with depth. A practical example of this is water pressure. To understand this, consider any point in the water. The column of water above this point exerts a weight force dependent on the height of the column. Since the fluid (here: water) is incompressible, there is a force at that point counteracting the weight force of the water column. Since there are infinitely many such hypothetical points in the water, the pressure cannot be redirected into other directions and thus acts equally in every direction. This principle is illustrated in Figure 1. Figure 1. Two arbitrary points in a liquid: The deeper the point is below the surface, the greater the pressure. The pressure at any point thus depends only on its vertical distance from the surface and on the density of the fluid. An externally applied pressure adds to the pressure within the fluid. An example of this is the atmospheric pressure acting on a water surface. The normal atmospheric pressure at sea level is about 102,325 hPa, which is approximately 1 bar."
+        ],
+        [
+          41,
+          0.09,
+          0.075,
+          0.912,
+          0.9421,
+          "The total pressure in a fluid can be calculated as follows: p(h) = \u03c1 \u2219 g \u2219 h + p 0 (\ud835\udf0c = density of the medium, \ud835\udc54 = acceleration due to gravity, \u210e = depth of the point below the liquid surface, p 0 = pressure at the surface, for example atmospheric pressure). Roughly, the water pressure at a given depth can be estimated by the following simplifications: kg \u03c1 water = 1000 m 3 and g \u2248 10 N This results in the water pressure increasing by about 10 5 Pa, which is 1 bar, every 10 m. The experience that bodies swim or float in liquids can be explained by pressure differences within the liquid. For a body swimming on the surface, a balance between weight force and pressure force is established. For a body floating in the fluid, a balance between the downward acting pressure forces and the upward acting pressure forces is established. The mass of the displaced fluid equals the mass of the body. The weight force acts at the body's centre of gravity (G), while the buoyant force acts at the centre of gravity of the part that is submerged. In any case, the sum of the pressure forces acting as buoyant force F B is equal to the weight force F G , so that: \ud835\udc39 \ud835\udc3a \u2212 \ud835\udc39 \ud835\udc35 = 0 Figure 2. Two bodies in a liquid. Body 1 is fully submerged and floats. Body 2 is partially submerged and swims on the surface. In both cases, buoyant force and weight force are in balance."
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-14",
+      "course": "GENERAL",
+      "topic": "Fluid mechanics",
+      "set": "Exercise 2",
+      "correct": [
+        "A"
+      ],
+      "prompt": [
+        [
+          45,
+          0.09,
+          0.1045,
+          0.912,
+          0.9421,
+          "Question 6 Three ships swim upright. The ships all have the same mass, so they displace the same amount of water and experience the same buoyant force. However, the ships have different cross-sections. The cross-section of the hull does not change over the length of the ship. G S is the centre of gravity of the ship, and B is the centre of buoyancy. All ships have a box with the same mass and dimensions loaded below deck. The centre of gravity of the box is G K . The distances \u0305\u0305\u0305\u0305\u0305 BG S and \u0305\u0305\u0305\u0305\u0305\u0305\u0305 G S G K are the same for all ships. Now, on all ships, the box is moved the same amount d to the right. As an initial pivot point, the centre of buoyancy B can be assumed. Which statement about the effects is correct? a) Ship A tilts the furthest. b) Ship B tilts the furthest. c) Ship C tilts the furthest. d) All ships tilt by the same angle."
+        ]
+      ],
+      "solution": [
+        [
+          47,
+          0.09,
+          0.1045,
+          0.912,
+          0.2103,
+          "Question 6 Solution: A Moving the box creates the same tilting moment in all three ships. The narrowest ship has the smallest restoring effect, so Ship A tilts the furthest."
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          40,
+          0.09,
+          0.1595,
+          0.912,
+          0.9421,
+          "Exercise 2 Hydrostatics In incompressible fluids, pressure increases linearly with depth. A practical example of this is water pressure. To understand this, consider any point in the water. The column of water above this point exerts a weight force dependent on the height of the column. Since the fluid (here: water) is incompressible, there is a force at that point counteracting the weight force of the water column. Since there are infinitely many such hypothetical points in the water, the pressure cannot be redirected into other directions and thus acts equally in every direction. This principle is illustrated in Figure 1. Figure 1. Two arbitrary points in a liquid: The deeper the point is below the surface, the greater the pressure. The pressure at any point thus depends only on its vertical distance from the surface and on the density of the fluid. An externally applied pressure adds to the pressure within the fluid. An example of this is the atmospheric pressure acting on a water surface. The normal atmospheric pressure at sea level is about 102,325 hPa, which is approximately 1 bar."
+        ],
+        [
+          41,
+          0.09,
+          0.075,
+          0.912,
+          0.9421,
+          "The total pressure in a fluid can be calculated as follows: p(h) = \u03c1 \u2219 g \u2219 h + p 0 (\ud835\udf0c = density of the medium, \ud835\udc54 = acceleration due to gravity, \u210e = depth of the point below the liquid surface, p 0 = pressure at the surface, for example atmospheric pressure). Roughly, the water pressure at a given depth can be estimated by the following simplifications: kg \u03c1 water = 1000 m 3 and g \u2248 10 N This results in the water pressure increasing by about 10 5 Pa, which is 1 bar, every 10 m. The experience that bodies swim or float in liquids can be explained by pressure differences within the liquid. For a body swimming on the surface, a balance between weight force and pressure force is established. For a body floating in the fluid, a balance between the downward acting pressure forces and the upward acting pressure forces is established. The mass of the displaced fluid equals the mass of the body. The weight force acts at the body's centre of gravity (G), while the buoyant force acts at the centre of gravity of the part that is submerged. In any case, the sum of the pressure forces acting as buoyant force F B is equal to the weight force F G , so that: \ud835\udc39 \ud835\udc3a \u2212 \ud835\udc39 \ud835\udc35 = 0 Figure 2. Two bodies in a liquid. Body 1 is fully submerged and floats. Body 2 is partially submerged and swims on the surface. In both cases, buoyant force and weight force are in balance."
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-15",
+      "course": "GENERAL",
+      "topic": "Inventory planning",
+      "set": "Exercise 3",
+      "correct": [
+        "A"
+      ],
+      "prompt": [
+        [
+          49,
+          0.09,
+          0.1301,
+          0.912,
+          0.2959,
+          "Question 1 Which statement correctly describes a central assumption of the optimal order quantity model? a) Demand can be reliably forecast and remains stable over the year. b) Demand fluctuates, so safety stocks are particularly important. c) Quantity discounts are taken into account because larger orders may be cheaper. d) The optimal order quantity is chosen so that as little storage space as possible is needed."
+        ]
+      ],
+      "solution": [
+        [
+          51,
+          0.09,
+          0.2074,
+          0.912,
+          0.3244,
+          "Question 1 Solution: A This is a central assumption of the basic optimal-order-quantity-model: annual demand is known and occurs at a constant rate over time (see description of \u201econstant demand\u201c)."
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          48,
+          0.09,
+          0.1535,
+          0.912,
+          0.9421,
+          "Exercise 3 Optimal Order Quantity The optimal order quantity is an inventory management method that aims to minimise the total costs of inventory holding and ordering. These costs typically consist of holding costs (the costs associated with storing inventory) and fixed ordering costs. Fixed ordering costs are costs that arise again with each individual order. They are constant per order because they are independent of the quantity ordered. For instance, the same amount of work is required for placing an order, whether ordering many or few products. The key assumptions of the model are as follows: \uf0b7 Constant Demand: The demand for products is constant and known over time. This means the demand for the product is predictable and evenly distributed throughout the year. Between two orders, inventory therefore decreases steadily: immediately after an order, it is Q; shortly before the next order, it has fallen to 0. \uf0b7 No Quantity Discounts: The unit cost of goods remains the same, regardless of the order quantity. Bulk discounts or other price incentives are not considered in the model. \uf0b7 No Capital or Storage Limits: It is assumed that sufficient capital and storage space are available to purchase and store large quantities. \uf0b7 Minimising Total Costs: The objective of the model is to minimise the total costs, which consist of ordering costs and holding costs. Other business goals, such as maximising customer satisfaction or minimising lead times, are not directly considered. The formula for calculating the optimal order quantity in a year is: 2\ud835\udc37\ud835\udc46 \ud835\udc44 \u2217 = \u221a \ud835\udc3b Here, Q* represents the optimal order quantity, D the annual demand in units, S the fixed ordering costs per order, and H the holding costs per unit per year. The holding costs depend on the costs for storage (e.g., rental costs) and the value of the stored goods (e.g., capital costs)."
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-16",
+      "course": "GENERAL",
+      "topic": "Inventory planning",
+      "set": "Exercise 3",
+      "correct": [
+        "A"
+      ],
+      "prompt": [
+        [
+          49,
+          0.09,
+          0.2979,
+          0.912,
+          0.4474,
+          "Question 2 What could an increase in the optimal order quantity be attributed to? a) A reduction in holding costs per unit per year. b) A reduction in ordering costs per order. c) A reduction in annual demand. d) None of the listed options would explain an increase in the optimal order quantity."
+        ]
+      ],
+      "solution": [
+        [
+          51,
+          0.09,
+          0.3264,
+          0.912,
+          0.5374,
+          "Question 2 Solution: A \ud835\udfd0\ud835\udc6b\ud835\udc7a The optimal order quantity \ud835\udc78 \u2217 = \u221a \ud835\udc6f increases if: \uf0b7 annual demand D increases, \uf0b7 ordering cost per order S increases, \uf0b7 or holding cost per unit per year H decreases. So a reduction in holding costs leads to a larger optimal order quantity, because keeping inventory becomes cheaper."
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          48,
+          0.09,
+          0.1535,
+          0.912,
+          0.9421,
+          "Exercise 3 Optimal Order Quantity The optimal order quantity is an inventory management method that aims to minimise the total costs of inventory holding and ordering. These costs typically consist of holding costs (the costs associated with storing inventory) and fixed ordering costs. Fixed ordering costs are costs that arise again with each individual order. They are constant per order because they are independent of the quantity ordered. For instance, the same amount of work is required for placing an order, whether ordering many or few products. The key assumptions of the model are as follows: \uf0b7 Constant Demand: The demand for products is constant and known over time. This means the demand for the product is predictable and evenly distributed throughout the year. Between two orders, inventory therefore decreases steadily: immediately after an order, it is Q; shortly before the next order, it has fallen to 0. \uf0b7 No Quantity Discounts: The unit cost of goods remains the same, regardless of the order quantity. Bulk discounts or other price incentives are not considered in the model. \uf0b7 No Capital or Storage Limits: It is assumed that sufficient capital and storage space are available to purchase and store large quantities. \uf0b7 Minimising Total Costs: The objective of the model is to minimise the total costs, which consist of ordering costs and holding costs. Other business goals, such as maximising customer satisfaction or minimising lead times, are not directly considered. The formula for calculating the optimal order quantity in a year is: 2\ud835\udc37\ud835\udc46 \ud835\udc44 \u2217 = \u221a \ud835\udc3b Here, Q* represents the optimal order quantity, D the annual demand in units, S the fixed ordering costs per order, and H the holding costs per unit per year. The holding costs depend on the costs for storage (e.g., rental costs) and the value of the stored goods (e.g., capital costs)."
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-17",
+      "course": "GENERAL",
+      "topic": "Inventory planning",
+      "set": "Exercise 3",
+      "correct": [
+        "B"
+      ],
+      "prompt": [
+        [
+          49,
+          0.09,
+          0.4494,
+          0.912,
+          0.6282,
+          "Question 3 \ud835\udc78 Why does the model use the following value: \ud835\udc6f\ud835\udc90\ud835\udc8d\ud835\udc85\ud835\udc8a\ud835\udc8f\ud835\udc88 \ud835\udc6a\ud835\udc90\ud835\udc94\ud835\udc95\ud835\udc94 = \ud835\udc6f ? \ud835\udfd0 \ud835\udc44 a) Because 2 is the highest inventory level after an order. \ud835\udc44 b) Because is the average inventory level between two orders. 2 c) Because only half of the products incur holding costs. \ud835\udc44 d) Because 2 indicates how often orders are placed per year."
+        ]
+      ],
+      "solution": [
+        [
+          51,
+          0.09,
+          0.5394,
+          0.912,
+          0.6799,
+          "Question 3 Solution: B In the model, as explained in the text (see: description of \u201cconstant demand\u201d), inventory is the highest immediately after an order arrives: Q. It then decreases steadily until it reaches 0, just \ud835\udc44 before the next order arrives. So the average inventory level is 2 ."
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          48,
+          0.09,
+          0.1535,
+          0.912,
+          0.9421,
+          "Exercise 3 Optimal Order Quantity The optimal order quantity is an inventory management method that aims to minimise the total costs of inventory holding and ordering. These costs typically consist of holding costs (the costs associated with storing inventory) and fixed ordering costs. Fixed ordering costs are costs that arise again with each individual order. They are constant per order because they are independent of the quantity ordered. For instance, the same amount of work is required for placing an order, whether ordering many or few products. The key assumptions of the model are as follows: \uf0b7 Constant Demand: The demand for products is constant and known over time. This means the demand for the product is predictable and evenly distributed throughout the year. Between two orders, inventory therefore decreases steadily: immediately after an order, it is Q; shortly before the next order, it has fallen to 0. \uf0b7 No Quantity Discounts: The unit cost of goods remains the same, regardless of the order quantity. Bulk discounts or other price incentives are not considered in the model. \uf0b7 No Capital or Storage Limits: It is assumed that sufficient capital and storage space are available to purchase and store large quantities. \uf0b7 Minimising Total Costs: The objective of the model is to minimise the total costs, which consist of ordering costs and holding costs. Other business goals, such as maximising customer satisfaction or minimising lead times, are not directly considered. The formula for calculating the optimal order quantity in a year is: 2\ud835\udc37\ud835\udc46 \ud835\udc44 \u2217 = \u221a \ud835\udc3b Here, Q* represents the optimal order quantity, D the annual demand in units, S the fixed ordering costs per order, and H the holding costs per unit per year. The holding costs depend on the costs for storage (e.g., rental costs) and the value of the stored goods (e.g., capital costs)."
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-18",
+      "course": "GENERAL",
+      "topic": "Inventory planning",
+      "set": "Exercise 3",
+      "correct": [
+        "B"
+      ],
+      "prompt": [
+        [
+          49,
+          0.09,
+          0.6302,
+          0.912,
+          0.9421,
+          "Question 4 A retailer requires 1,800 units of a specific product annually. Each order placed by the retailer incurs costs of 50 euros. The cost of storing one unit of the product amounts to 2 euros per year. Given this information, which of the following options corresponds to the optimal order quantity that minimises total ordering and holding costs? a) 150 units b) 300 units c) 450 units d) 600 units"
+        ]
+      ],
+      "solution": [
+        [
+          51,
+          0.09,
+          0.6819,
+          0.912,
+          0.9257,
+          "Question 4 Solution: B \ud835\udfd0\ud835\udc6b\ud835\udc7a Using the given formula \ud835\udc44 \u2217 = \u221a \ud835\udc6f , where D = 1800, S = 50, H = 2 So: 2 \u00b7 1800 \u00b7 50 \ud835\udc44 \u2217 = \u221a 2 \ud835\udc44 \u2217 = \u221a90000 = 300 . Therefore, the optimal order quantitiy is 300 units."
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          48,
+          0.09,
+          0.1535,
+          0.912,
+          0.9421,
+          "Exercise 3 Optimal Order Quantity The optimal order quantity is an inventory management method that aims to minimise the total costs of inventory holding and ordering. These costs typically consist of holding costs (the costs associated with storing inventory) and fixed ordering costs. Fixed ordering costs are costs that arise again with each individual order. They are constant per order because they are independent of the quantity ordered. For instance, the same amount of work is required for placing an order, whether ordering many or few products. The key assumptions of the model are as follows: \uf0b7 Constant Demand: The demand for products is constant and known over time. This means the demand for the product is predictable and evenly distributed throughout the year. Between two orders, inventory therefore decreases steadily: immediately after an order, it is Q; shortly before the next order, it has fallen to 0. \uf0b7 No Quantity Discounts: The unit cost of goods remains the same, regardless of the order quantity. Bulk discounts or other price incentives are not considered in the model. \uf0b7 No Capital or Storage Limits: It is assumed that sufficient capital and storage space are available to purchase and store large quantities. \uf0b7 Minimising Total Costs: The objective of the model is to minimise the total costs, which consist of ordering costs and holding costs. Other business goals, such as maximising customer satisfaction or minimising lead times, are not directly considered. The formula for calculating the optimal order quantity in a year is: 2\ud835\udc37\ud835\udc46 \ud835\udc44 \u2217 = \u221a \ud835\udc3b Here, Q* represents the optimal order quantity, D the annual demand in units, S the fixed ordering costs per order, and H the holding costs per unit per year. The holding costs depend on the costs for storage (e.g., rental costs) and the value of the stored goods (e.g., capital costs)."
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-19",
+      "course": "GENERAL",
+      "topic": "Inventory planning",
+      "set": "Exercise 3",
+      "correct": [
+        "D"
+      ],
+      "prompt": [
+        [
+          50,
+          0.09,
+          0.1045,
+          0.912,
+          0.2724,
+          "Question 5 If the ordering cost per order S is doubled and all other values stay the same, how does the optimal order quantity change? a) It halves. b) It doubles. c) It quadruples. It increases by a factor of \u221a\ud835\udfd0. d)"
+        ]
+      ],
+      "solution": [
+        [
+          52,
+          0.09,
+          0.1301,
+          0.912,
+          0.3605,
+          "Question 5 Solution: D \ud835\udfd0\ud835\udc6b\ud835\udc7a Using the given formula \ud835\udc78 \u2217 = \u221a \ud835\udc6f 2\ud835\udc37\u00b72\ud835\udc46 \u2217 Doubling S results in \ud835\udc44 \ud835\udc5b\ud835\udc52\ud835\udc64 = \u221a \ud835\udc3b \u2217 = \u221a2 \u00b7 \ud835\udc44 \u2217 This means: \ud835\udc44 \ud835\udc5b\ud835\udc52\ud835\udc64 So the optimal order quantity does not double. It increases by the square root of 2, which is about 1.41."
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          48,
+          0.09,
+          0.1535,
+          0.912,
+          0.9421,
+          "Exercise 3 Optimal Order Quantity The optimal order quantity is an inventory management method that aims to minimise the total costs of inventory holding and ordering. These costs typically consist of holding costs (the costs associated with storing inventory) and fixed ordering costs. Fixed ordering costs are costs that arise again with each individual order. They are constant per order because they are independent of the quantity ordered. For instance, the same amount of work is required for placing an order, whether ordering many or few products. The key assumptions of the model are as follows: \uf0b7 Constant Demand: The demand for products is constant and known over time. This means the demand for the product is predictable and evenly distributed throughout the year. Between two orders, inventory therefore decreases steadily: immediately after an order, it is Q; shortly before the next order, it has fallen to 0. \uf0b7 No Quantity Discounts: The unit cost of goods remains the same, regardless of the order quantity. Bulk discounts or other price incentives are not considered in the model. \uf0b7 No Capital or Storage Limits: It is assumed that sufficient capital and storage space are available to purchase and store large quantities. \uf0b7 Minimising Total Costs: The objective of the model is to minimise the total costs, which consist of ordering costs and holding costs. Other business goals, such as maximising customer satisfaction or minimising lead times, are not directly considered. The formula for calculating the optimal order quantity in a year is: 2\ud835\udc37\ud835\udc46 \ud835\udc44 \u2217 = \u221a \ud835\udc3b Here, Q* represents the optimal order quantity, D the annual demand in units, S the fixed ordering costs per order, and H the holding costs per unit per year. The holding costs depend on the costs for storage (e.g., rental costs) and the value of the stored goods (e.g., capital costs)."
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-20",
+      "course": "GENERAL",
+      "topic": "Inventory planning",
+      "set": "Exercise 3",
+      "correct": [
+        "A"
+      ],
+      "prompt": [
+        [
+          50,
+          0.09,
+          0.2744,
+          0.912,
+          0.4405,
+          "Question 6 If the value per unit of the stored product increases, how might this affect the optimal order quantity? a) It could decrease because the annual holding cost per unit might increase. b) It could increase because the holding cost rate might increase. c) It remains unchanged because the value per unit generally has no influence on Q\u2217. d) It could increase because the fixed ordering costs per order decrease as a result."
+        ]
+      ],
+      "solution": [
+        [
+          52,
+          0.09,
+          0.3625,
+          0.912,
+          0.6112,
+          "Question 6 Solution: A In the optimal-order-quantity model, the optimal order quantity is calculated as: \ud835\udfd0\ud835\udc6b\ud835\udc7a \ud835\udc78 \u2217 = \u221a \ud835\udc6f Here, H represents the annual holding cost per unit. If the value of the stored product increases, the annual holding cost per unit may also increase, for example because more capital is tied up in inventory or because insurance and risk-related costs are higher. Since H is in the denominator of the formula, a higher value of H leads to a lower value of Q\u2217. Therefore, the optimal order quantity could decrease."
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          48,
+          0.09,
+          0.1535,
+          0.912,
+          0.9421,
+          "Exercise 3 Optimal Order Quantity The optimal order quantity is an inventory management method that aims to minimise the total costs of inventory holding and ordering. These costs typically consist of holding costs (the costs associated with storing inventory) and fixed ordering costs. Fixed ordering costs are costs that arise again with each individual order. They are constant per order because they are independent of the quantity ordered. For instance, the same amount of work is required for placing an order, whether ordering many or few products. The key assumptions of the model are as follows: \uf0b7 Constant Demand: The demand for products is constant and known over time. This means the demand for the product is predictable and evenly distributed throughout the year. Between two orders, inventory therefore decreases steadily: immediately after an order, it is Q; shortly before the next order, it has fallen to 0. \uf0b7 No Quantity Discounts: The unit cost of goods remains the same, regardless of the order quantity. Bulk discounts or other price incentives are not considered in the model. \uf0b7 No Capital or Storage Limits: It is assumed that sufficient capital and storage space are available to purchase and store large quantities. \uf0b7 Minimising Total Costs: The objective of the model is to minimise the total costs, which consist of ordering costs and holding costs. Other business goals, such as maximising customer satisfaction or minimising lead times, are not directly considered. The formula for calculating the optimal order quantity in a year is: 2\ud835\udc37\ud835\udc46 \ud835\udc44 \u2217 = \u221a \ud835\udc3b Here, Q* represents the optimal order quantity, D the annual demand in units, S the fixed ordering costs per order, and H the holding costs per unit per year. The holding costs depend on the costs for storage (e.g., rental costs) and the value of the stored goods (e.g., capital costs)."
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-21",
+      "course": "GENERAL",
+      "topic": "Inventory planning",
+      "set": "Exercise 3",
+      "correct": [
+        "B"
+      ],
+      "prompt": [
+        [
+          50,
+          0.09,
+          0.4425,
+          0.912,
+          0.9421,
+          "Question 7 The following figure shows various costs (A to D) as a function of order quantity. D represents the optimal order quantity. Which line shows the total fixed ordering costs incurred by all orders in one year? a) Line A b) Line B c) Line C d) Line D"
+        ]
+      ],
+      "solution": [
+        [
+          52,
+          0.09,
+          0.6132,
+          0.912,
+          0.7868,
+          "Question 7 Solution: B The total fixed ordering costs per year decrease as the order quantity Q increases, because larger orders mean that fewer orders have to be placed per year. Total fixed ordering costs = annual demand Q \u00d7 fixed cost per order So, if Q increases, the number of orders per year decreases. Therefore, the total fixed ordering costs also decrease."
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          48,
+          0.09,
+          0.1535,
+          0.912,
+          0.9421,
+          "Exercise 3 Optimal Order Quantity The optimal order quantity is an inventory management method that aims to minimise the total costs of inventory holding and ordering. These costs typically consist of holding costs (the costs associated with storing inventory) and fixed ordering costs. Fixed ordering costs are costs that arise again with each individual order. They are constant per order because they are independent of the quantity ordered. For instance, the same amount of work is required for placing an order, whether ordering many or few products. The key assumptions of the model are as follows: \uf0b7 Constant Demand: The demand for products is constant and known over time. This means the demand for the product is predictable and evenly distributed throughout the year. Between two orders, inventory therefore decreases steadily: immediately after an order, it is Q; shortly before the next order, it has fallen to 0. \uf0b7 No Quantity Discounts: The unit cost of goods remains the same, regardless of the order quantity. Bulk discounts or other price incentives are not considered in the model. \uf0b7 No Capital or Storage Limits: It is assumed that sufficient capital and storage space are available to purchase and store large quantities. \uf0b7 Minimising Total Costs: The objective of the model is to minimise the total costs, which consist of ordering costs and holding costs. Other business goals, such as maximising customer satisfaction or minimising lead times, are not directly considered. The formula for calculating the optimal order quantity in a year is: 2\ud835\udc37\ud835\udc46 \ud835\udc44 \u2217 = \u221a \ud835\udc3b Here, Q* represents the optimal order quantity, D the annual demand in units, S the fixed ordering costs per order, and H the holding costs per unit per year. The holding costs depend on the costs for storage (e.g., rental costs) and the value of the stored goods (e.g., capital costs)."
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-22",
+      "course": "GENERAL",
+      "topic": "Social science research",
+      "set": "Exercise 4",
+      "correct": [
+        "C"
+      ],
+      "prompt": [
+        [
+          54,
+          0.09,
+          0.1301,
+          0.912,
+          0.2796,
+          "Question 1 How can the following sentence be correctly finished? The deductive research strategy...? a) ... requires a certain, fixed sample size, independent of research design. b) ... focusses on the identification of causal mechanisms. c) ... examines the relation between factors and effects. d) ... shows how and why certain conditions influence causes and effects in single cases."
+        ]
+      ],
+      "solution": [
+        [
+          56,
+          0.09,
+          0.1816,
+          0.912,
+          0.2987,
+          "Question 1 Solution: C The deductive or quantitative strategy aims to identify causal relationships. It therefore examines whether certain factors are related to certain outcomes (see paragraphs 1 and 2)."
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          53,
+          0.09,
+          0.1566,
+          0.912,
+          0.9421,
+          "Exercise 4 Research Strategies in Social Sciences In general, empirical social research distinguishes between qualitative and quantitative social research. Both research strategies can contribute to explaining social action. Two aspects can be differentiated here: Firstly, it can be investigated whether a certain factor relates to a certain outcome (causal relationship). It could be examined, for instance, whether a higher degree of education contributes to a higher income. Secondly, it could be investigated how such an outcome arises (causal mechanism). The focus here is on the process between cause and result. With regard to the given example, this mechanism could be that a higher education opens better professional opportunities. Quantitative and qualitative research strategies give different weights to these two aspects of explanation. The quantitative (or theory testing or deductive) strategy aims at identifying causal relationships. This is done, for example, by conducting standardised data collection and applying statistical tests to this data. A sample of appropriate size (depending on the exact methodological parameters and statistical procedures) is central to the statistical significance. In contrast, the qualitative (or inductive or theory generating) strategy seeks causal mechanisms. Identifying these causal mechanisms is based on the investigation of one case (single-case study) or a few cases. This also allows obtaining information about the individual conditions necessary for the mechanism to function. However, this strategy does not provide information about how widespread these conditions are. The research process for both strategies can be divided into several phases: In the first phase, a research problem is identified, and a research question is formulated. In the second (the empirical) phase, the specification of the research design takes place. Here, for example, the period of the investigation, the investigation units, and the collection methods are determined. In the third phase, data collection and analysis of the collected data take place. In the fourth phase, the processing of the material takes place, for example, as a research report or publication. While the broad division of the phases in the research process is similar for both research strategies, the details and the ideal typical procedure differ. Quantitative research projects have an ideal-typical procedure that runs linearly. The research design determines central decisions for the further processing of the project such as hypotheses, measurement instruments, sample and methods for data collection. Conceptual, theoretical, methodological and empirical steps are more strongly separated from one another than in qualitative projects. Subsequent modifications are not generally excluded. They must, however, be documented clearly and they have to be considered for data analyses. Some subsequent changes for instance regarding measurement instruments, samples or methods for data collection can have the consequence that data and results are only limited in their significance or comparability. In contrast, qualitative research projects can include circular elements, meaning that phases of the investigation do not have to be clearly separated or processed in a specific order. As long as changes are clearly explained and documented, it is possible, for example, to change preconceptions or modify the methodological approach during the process."
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-23",
+      "course": "GENERAL",
+      "topic": "Social science research",
+      "set": "Exercise 4",
+      "correct": [
+        "B"
+      ],
+      "prompt": [
+        [
+          54,
+          0.09,
+          0.2816,
+          0.912,
+          0.4474,
+          "Question 2 Which of the following statements applies to the inductive research strategy? a) It is crucial to make statistically proven statements about how well research results scale and are transferable. b) It is crucial to examine in which way certain factors have certain consequences. c) It is only possible to consider a single case. d) Proof about the spread of functioning mechanisms is provided."
+        ]
+      ],
+      "solution": [
+        [
+          56,
+          0.09,
+          0.3007,
+          0.912,
+          0.4178,
+          "Question 2 Solution: B The inductive or qualitative strategy focuses on causal mechanisms. It examines how and why certain factors lead to certain consequences (see paragraphs 1 and 3)."
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          53,
+          0.09,
+          0.1566,
+          0.912,
+          0.9421,
+          "Exercise 4 Research Strategies in Social Sciences In general, empirical social research distinguishes between qualitative and quantitative social research. Both research strategies can contribute to explaining social action. Two aspects can be differentiated here: Firstly, it can be investigated whether a certain factor relates to a certain outcome (causal relationship). It could be examined, for instance, whether a higher degree of education contributes to a higher income. Secondly, it could be investigated how such an outcome arises (causal mechanism). The focus here is on the process between cause and result. With regard to the given example, this mechanism could be that a higher education opens better professional opportunities. Quantitative and qualitative research strategies give different weights to these two aspects of explanation. The quantitative (or theory testing or deductive) strategy aims at identifying causal relationships. This is done, for example, by conducting standardised data collection and applying statistical tests to this data. A sample of appropriate size (depending on the exact methodological parameters and statistical procedures) is central to the statistical significance. In contrast, the qualitative (or inductive or theory generating) strategy seeks causal mechanisms. Identifying these causal mechanisms is based on the investigation of one case (single-case study) or a few cases. This also allows obtaining information about the individual conditions necessary for the mechanism to function. However, this strategy does not provide information about how widespread these conditions are. The research process for both strategies can be divided into several phases: In the first phase, a research problem is identified, and a research question is formulated. In the second (the empirical) phase, the specification of the research design takes place. Here, for example, the period of the investigation, the investigation units, and the collection methods are determined. In the third phase, data collection and analysis of the collected data take place. In the fourth phase, the processing of the material takes place, for example, as a research report or publication. While the broad division of the phases in the research process is similar for both research strategies, the details and the ideal typical procedure differ. Quantitative research projects have an ideal-typical procedure that runs linearly. The research design determines central decisions for the further processing of the project such as hypotheses, measurement instruments, sample and methods for data collection. Conceptual, theoretical, methodological and empirical steps are more strongly separated from one another than in qualitative projects. Subsequent modifications are not generally excluded. They must, however, be documented clearly and they have to be considered for data analyses. Some subsequent changes for instance regarding measurement instruments, samples or methods for data collection can have the consequence that data and results are only limited in their significance or comparability. In contrast, qualitative research projects can include circular elements, meaning that phases of the investigation do not have to be clearly separated or processed in a specific order. As long as changes are clearly explained and documented, it is possible, for example, to change preconceptions or modify the methodological approach during the process."
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-24",
+      "course": "GENERAL",
+      "topic": "Social science research",
+      "set": "Exercise 4",
+      "correct": [
+        "A"
+      ],
+      "prompt": [
+        [
+          54,
+          0.09,
+          0.4494,
+          0.912,
+          0.6476,
+          "Question 3 Which of the following statements about conducting research projects is true? a) In a qualitative research project, the research question can be reformulated during the process. b) In a quantitative research project, the sample can be modified in any way after the first data analyses, if this seems to help to better examine the hypothesis. c) In a qualitative research project, changes to the research design do not need to be recorded. d) In a quantitative research project, the order of the four phases is not important."
+        ]
+      ],
+      "solution": [
+        [
+          56,
+          0.09,
+          0.4198,
+          0.912,
+          0.5531,
+          "Question 3 Solution: A Qualitative research can include circular elements. This means that the research question or methodological approach may be refined during the process, as long as changes are documented (see paragraphs 4 and 6)."
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          53,
+          0.09,
+          0.1566,
+          0.912,
+          0.9421,
+          "Exercise 4 Research Strategies in Social Sciences In general, empirical social research distinguishes between qualitative and quantitative social research. Both research strategies can contribute to explaining social action. Two aspects can be differentiated here: Firstly, it can be investigated whether a certain factor relates to a certain outcome (causal relationship). It could be examined, for instance, whether a higher degree of education contributes to a higher income. Secondly, it could be investigated how such an outcome arises (causal mechanism). The focus here is on the process between cause and result. With regard to the given example, this mechanism could be that a higher education opens better professional opportunities. Quantitative and qualitative research strategies give different weights to these two aspects of explanation. The quantitative (or theory testing or deductive) strategy aims at identifying causal relationships. This is done, for example, by conducting standardised data collection and applying statistical tests to this data. A sample of appropriate size (depending on the exact methodological parameters and statistical procedures) is central to the statistical significance. In contrast, the qualitative (or inductive or theory generating) strategy seeks causal mechanisms. Identifying these causal mechanisms is based on the investigation of one case (single-case study) or a few cases. This also allows obtaining information about the individual conditions necessary for the mechanism to function. However, this strategy does not provide information about how widespread these conditions are. The research process for both strategies can be divided into several phases: In the first phase, a research problem is identified, and a research question is formulated. In the second (the empirical) phase, the specification of the research design takes place. Here, for example, the period of the investigation, the investigation units, and the collection methods are determined. In the third phase, data collection and analysis of the collected data take place. In the fourth phase, the processing of the material takes place, for example, as a research report or publication. While the broad division of the phases in the research process is similar for both research strategies, the details and the ideal typical procedure differ. Quantitative research projects have an ideal-typical procedure that runs linearly. The research design determines central decisions for the further processing of the project such as hypotheses, measurement instruments, sample and methods for data collection. Conceptual, theoretical, methodological and empirical steps are more strongly separated from one another than in qualitative projects. Subsequent modifications are not generally excluded. They must, however, be documented clearly and they have to be considered for data analyses. Some subsequent changes for instance regarding measurement instruments, samples or methods for data collection can have the consequence that data and results are only limited in their significance or comparability. In contrast, qualitative research projects can include circular elements, meaning that phases of the investigation do not have to be clearly separated or processed in a specific order. As long as changes are clearly explained and documented, it is possible, for example, to change preconceptions or modify the methodological approach during the process."
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-25",
+      "course": "GENERAL",
+      "topic": "Social science research",
+      "set": "Exercise 4",
+      "correct": [
+        "C"
+      ],
+      "prompt": [
+        [
+          54,
+          0.09,
+          0.6496,
+          0.912,
+          0.9421,
+          "Question 4 Which approach most clearly contradicts the ideal-typical process of a quantitative research project? a) In a qualitative study on screen time and friendships, five teenagers are interviewed. During the analysis, it becomes clear that all respondents are very introverted. The research question is then refined in a clearly defined way. b) In a qualitative study on screen time and friendships, five teenagers are interviewed first. Afterwards, further teenagers with different personality traits are deliberately included. c) For a quantitative study with the research hypothesis \u201cThe more time teenagers spend in front of screens, the fewer friends they have\u201d, 500 randomly selected teenagers are surveyed. During the analysis, it becomes clear that many teenagers with high screen time have many friends. The research hypothesis is then retrospectively adapted so that it fits the results."
+        ],
+        [
+          55,
+          0.09,
+          0.112,
+          0.912,
+          0.2283,
+          "teenagers\u2019 friendships?\u201d, two data collections are planned. After the first data collection, it is documented that girls are clearly underrepresented in the sample. Therefore, the second data collection is carried out according to a previously defined supplementary plan so that the sample becomes more balanced overall."
+        ]
+      ],
+      "solution": [
+        [
+          56,
+          0.09,
+          0.5551,
+          0.912,
+          0.6883,
+          "Question 4 Solution: C In a quantitative research project, hypotheses should be defined before data analysis. Changing the hypothesis retrospectively to fit the results contradicts the ideal-typical quantitative process (see paragraphs 4 and 5)."
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          53,
+          0.09,
+          0.1566,
+          0.912,
+          0.9421,
+          "Exercise 4 Research Strategies in Social Sciences In general, empirical social research distinguishes between qualitative and quantitative social research. Both research strategies can contribute to explaining social action. Two aspects can be differentiated here: Firstly, it can be investigated whether a certain factor relates to a certain outcome (causal relationship). It could be examined, for instance, whether a higher degree of education contributes to a higher income. Secondly, it could be investigated how such an outcome arises (causal mechanism). The focus here is on the process between cause and result. With regard to the given example, this mechanism could be that a higher education opens better professional opportunities. Quantitative and qualitative research strategies give different weights to these two aspects of explanation. The quantitative (or theory testing or deductive) strategy aims at identifying causal relationships. This is done, for example, by conducting standardised data collection and applying statistical tests to this data. A sample of appropriate size (depending on the exact methodological parameters and statistical procedures) is central to the statistical significance. In contrast, the qualitative (or inductive or theory generating) strategy seeks causal mechanisms. Identifying these causal mechanisms is based on the investigation of one case (single-case study) or a few cases. This also allows obtaining information about the individual conditions necessary for the mechanism to function. However, this strategy does not provide information about how widespread these conditions are. The research process for both strategies can be divided into several phases: In the first phase, a research problem is identified, and a research question is formulated. In the second (the empirical) phase, the specification of the research design takes place. Here, for example, the period of the investigation, the investigation units, and the collection methods are determined. In the third phase, data collection and analysis of the collected data take place. In the fourth phase, the processing of the material takes place, for example, as a research report or publication. While the broad division of the phases in the research process is similar for both research strategies, the details and the ideal typical procedure differ. Quantitative research projects have an ideal-typical procedure that runs linearly. The research design determines central decisions for the further processing of the project such as hypotheses, measurement instruments, sample and methods for data collection. Conceptual, theoretical, methodological and empirical steps are more strongly separated from one another than in qualitative projects. Subsequent modifications are not generally excluded. They must, however, be documented clearly and they have to be considered for data analyses. Some subsequent changes for instance regarding measurement instruments, samples or methods for data collection can have the consequence that data and results are only limited in their significance or comparability. In contrast, qualitative research projects can include circular elements, meaning that phases of the investigation do not have to be clearly separated or processed in a specific order. As long as changes are clearly explained and documented, it is possible, for example, to change preconceptions or modify the methodological approach during the process."
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-26",
+      "course": "GENERAL",
+      "topic": "Social science research",
+      "set": "Exercise 4",
+      "correct": [
+        "A"
+      ],
+      "prompt": [
+        [
+          55,
+          0.09,
+          0.2303,
+          0.912,
+          0.4704,
+          "Question 5 A doctoral student wants to pursue two questions for her dissertation: why young people use the largest city library and what literature they are interested in. She wants to choose a mixed qualitative-quantitative approach. Which procedure might be suitable for her data collection? a) An analysis of the media titles from 1,000 anonymous borrowing records and semi- structured interviews with 4 young people. b) A group discussion with 3 young people and an interview with the library director. c) A count of all books borrowed (without considering the book titles) by young people over 10 days and an interview with the largest publisher in the city. d) A count of the young people entering the library and the evaluation of the city's population statistics."
+        ]
+      ],
+      "solution": [
+        [
+          56,
+          0.09,
+          0.6903,
+          0.912,
+          0.8238,
+          "Question 5 Solution: A The borrowing records provide quantitative information about the literature young people are interested in. The interviews can provide qualitative insights into why young people use the library (see paragraphs 1 to 3)."
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          53,
+          0.09,
+          0.1566,
+          0.912,
+          0.9421,
+          "Exercise 4 Research Strategies in Social Sciences In general, empirical social research distinguishes between qualitative and quantitative social research. Both research strategies can contribute to explaining social action. Two aspects can be differentiated here: Firstly, it can be investigated whether a certain factor relates to a certain outcome (causal relationship). It could be examined, for instance, whether a higher degree of education contributes to a higher income. Secondly, it could be investigated how such an outcome arises (causal mechanism). The focus here is on the process between cause and result. With regard to the given example, this mechanism could be that a higher education opens better professional opportunities. Quantitative and qualitative research strategies give different weights to these two aspects of explanation. The quantitative (or theory testing or deductive) strategy aims at identifying causal relationships. This is done, for example, by conducting standardised data collection and applying statistical tests to this data. A sample of appropriate size (depending on the exact methodological parameters and statistical procedures) is central to the statistical significance. In contrast, the qualitative (or inductive or theory generating) strategy seeks causal mechanisms. Identifying these causal mechanisms is based on the investigation of one case (single-case study) or a few cases. This also allows obtaining information about the individual conditions necessary for the mechanism to function. However, this strategy does not provide information about how widespread these conditions are. The research process for both strategies can be divided into several phases: In the first phase, a research problem is identified, and a research question is formulated. In the second (the empirical) phase, the specification of the research design takes place. Here, for example, the period of the investigation, the investigation units, and the collection methods are determined. In the third phase, data collection and analysis of the collected data take place. In the fourth phase, the processing of the material takes place, for example, as a research report or publication. While the broad division of the phases in the research process is similar for both research strategies, the details and the ideal typical procedure differ. Quantitative research projects have an ideal-typical procedure that runs linearly. The research design determines central decisions for the further processing of the project such as hypotheses, measurement instruments, sample and methods for data collection. Conceptual, theoretical, methodological and empirical steps are more strongly separated from one another than in qualitative projects. Subsequent modifications are not generally excluded. They must, however, be documented clearly and they have to be considered for data analyses. Some subsequent changes for instance regarding measurement instruments, samples or methods for data collection can have the consequence that data and results are only limited in their significance or comparability. In contrast, qualitative research projects can include circular elements, meaning that phases of the investigation do not have to be clearly separated or processed in a specific order. As long as changes are clearly explained and documented, it is possible, for example, to change preconceptions or modify the methodological approach during the process."
+        ]
+      ]
+    },
+    {
+      "id": "pdf-general-27",
+      "course": "GENERAL",
+      "topic": "Social science research",
+      "set": "Exercise 4",
+      "correct": [
+        "A"
+      ],
+      "prompt": [
+        [
+          55,
+          0.09,
+          0.4724,
+          0.912,
+          0.9421,
+          "Question 6 A master's student wants to investigate in his master\u2019s thesis whether certain student behaviours affect productivity in seminar groups. To do this, he chooses a well-known theoretical approach from psychology. He wants to evaluate with statistical methods how far- reaching and transferable this approach is. Which statement applies to his dissertation? a) The student has chosen a deductive approach. b) The student must consider possible causal mechanisms in his research design. c) The student should conduct targeted individual surveys on campus. d) The student cannot use statistical tests because seminar groups are too different."
+        ]
+      ],
+      "solution": [
+        [
+          56,
+          0.09,
+          0.8258,
+          0.912,
+          0.9421,
+          "Question 6 Solution: A The student starts from an existing theory and wants to test how far the approach applies using statistical methods. This corresponds to a deductive research strategy (see paragraphs 1 and 2)."
+        ]
+      ],
+      "input": "choice",
+      "options": 4,
+      "variables": [],
+      "passage": [
+        [
+          53,
+          0.09,
+          0.1566,
+          0.912,
+          0.9421,
+          "Exercise 4 Research Strategies in Social Sciences In general, empirical social research distinguishes between qualitative and quantitative social research. Both research strategies can contribute to explaining social action. Two aspects can be differentiated here: Firstly, it can be investigated whether a certain factor relates to a certain outcome (causal relationship). It could be examined, for instance, whether a higher degree of education contributes to a higher income. Secondly, it could be investigated how such an outcome arises (causal mechanism). The focus here is on the process between cause and result. With regard to the given example, this mechanism could be that a higher education opens better professional opportunities. Quantitative and qualitative research strategies give different weights to these two aspects of explanation. The quantitative (or theory testing or deductive) strategy aims at identifying causal relationships. This is done, for example, by conducting standardised data collection and applying statistical tests to this data. A sample of appropriate size (depending on the exact methodological parameters and statistical procedures) is central to the statistical significance. In contrast, the qualitative (or inductive or theory generating) strategy seeks causal mechanisms. Identifying these causal mechanisms is based on the investigation of one case (single-case study) or a few cases. This also allows obtaining information about the individual conditions necessary for the mechanism to function. However, this strategy does not provide information about how widespread these conditions are. The research process for both strategies can be divided into several phases: In the first phase, a research problem is identified, and a research question is formulated. In the second (the empirical) phase, the specification of the research design takes place. Here, for example, the period of the investigation, the investigation units, and the collection methods are determined. In the third phase, data collection and analysis of the collected data take place. In the fourth phase, the processing of the material takes place, for example, as a research report or publication. While the broad division of the phases in the research process is similar for both research strategies, the details and the ideal typical procedure differ. Quantitative research projects have an ideal-typical procedure that runs linearly. The research design determines central decisions for the further processing of the project such as hypotheses, measurement instruments, sample and methods for data collection. Conceptual, theoretical, methodological and empirical steps are more strongly separated from one another than in qualitative projects. Subsequent modifications are not generally excluded. They must, however, be documented clearly and they have to be considered for data analyses. Some subsequent changes for instance regarding measurement instruments, samples or methods for data collection can have the consequence that data and results are only limited in their significance or comparability. In contrast, qualitative research projects can include circular elements, meaning that phases of the investigation do not have to be clearly separated or processed in a specific order. As long as changes are clearly explained and documented, it is possible, for example, to change preconceptions or modify the methodological approach during the process."
+        ]
+      ]
+    },
+    {
+      "id": "pdf-figures-28",
+      "course": "FIGURES",
+      "topic": "Figure Sequences",
+      "set": "Example 1",
+      "correct": [
+        "A",
+        "A"
+      ],
+      "prompt": [
+        [
+          7,
+          0.09,
+          0.3452,
+          0.912,
+          0.6127,
+          "Example Task"
+        ]
+      ],
+      "solution": [
+        [
+          7,
+          0.09,
+          0.6147,
+          0.912,
+          0.706,
+          "Solution The blue square always moves one field clockwise within the four middle fields. Therefore, for the fifth matrix the first response option is correct, and for the sixth matrix as well."
+        ]
+      ],
+      "input": "sequence",
+      "options": 3,
+      "variables": [],
+      "passage": []
+    },
+    {
+      "id": "pdf-figures-29",
+      "course": "FIGURES",
+      "topic": "Figure Sequences",
+      "set": "Exercise 1",
+      "correct": [
+        "A",
+        "B"
+      ],
+      "prompt": [
+        [
+          9,
+          0.09,
+          0.3017,
+          0.912,
+          0.9584,
+          "Exercise 1 \u2013 Difficulty: low"
+        ]
+      ],
+      "solution": [
+        [
+          13,
+          0.09,
+          0.5649,
+          0.912,
+          0.8534,
+          "Solution \u2013 Exercise 1 Image 1: Matrix 1 Image 2: Matrix 2 The symbol moves vertically one field at a time in the second column and bounces off the upper or lower boundary."
+        ]
+      ],
+      "input": "sequence",
+      "options": 3,
+      "variables": [],
+      "passage": []
+    },
+    {
+      "id": "pdf-figures-30",
+      "course": "FIGURES",
+      "topic": "Figure Sequences",
+      "set": "Exercise 2",
+      "correct": [
+        "C",
+        "B"
+      ],
+      "prompt": [
+        [
+          10,
+          0.09,
+          0.1277,
+          0.912,
+          0.5247,
+          "Exercise 2 \u2013 Difficulty: low"
+        ]
+      ],
+      "solution": [
+        [
+          14,
+          0.09,
+          0.1277,
+          0.912,
+          0.4572,
+          "Solution \u2013 Exercise 2 Image 1: Matrix 3 Image 2: Matrix 2 The symbol always moves one space diagonally upwards to the right from its starting position until it bounces off the upper boundary and returns to the starting position in the same way (diagonally downwards to the left). Once there, it bounces off the lower boundary and moves diagonally upwards to the right again."
+        ]
+      ],
+      "input": "sequence",
+      "options": 3,
+      "variables": [],
+      "passage": []
+    },
+    {
+      "id": "pdf-figures-31",
+      "course": "FIGURES",
+      "topic": "Figure Sequences",
+      "set": "Exercise 3",
+      "correct": [
+        "B",
+        "B"
+      ],
+      "prompt": [
+        [
+          10,
+          0.09,
+          0.5267,
+          0.912,
+          0.9584,
+          "Exercise 3 \u2013 Difficulty: medium"
+        ]
+      ],
+      "solution": [
+        [
+          14,
+          0.09,
+          0.4592,
+          0.912,
+          0.8174,
+          "Solution \u2013 Exercise 3 Image 1: Matrix 2 Image 2: Matrix 2 The symbol moves along the outer borders clockwise by two squares at a time. It changes its colour alternately from black to pink . The symbol rotates 90 degrees to the right from image to image. The symbol moves along the outer borders counter clockwise one space at a time."
+        ]
+      ],
+      "input": "sequence",
+      "options": 3,
+      "variables": [],
+      "passage": []
+    },
+    {
+      "id": "pdf-figures-32",
+      "course": "FIGURES",
+      "topic": "Figure Sequences",
+      "set": "Exercise 4",
+      "correct": [
+        "A",
+        "C"
+      ],
+      "prompt": [
+        [
+          11,
+          0.09,
+          0.1277,
+          0.912,
+          0.5247,
+          "Exercise 4 \u2013 Difficulty: medium"
+        ]
+      ],
+      "solution": [
+        [
+          15,
+          0.09,
+          0.1277,
+          0.912,
+          0.5249,
+          "Solution \u2013 Exercise 4 Image 1: Matrix 1 Image 2: Matrix 3 The symbol moves horizontally by one field in the fourth row and bounces off the right or left border. It rotates 90 degrees to the right from image to image. The symbol moves from its starting position one field at a time from image to image. The order of the directions in which the symbol moves is: left, up, right, down, and so on. The symbol moves from its starting position diagonally downwards to the left until it bounces off the bottom left corner and returns the same way to the top right corner (diagonally upwards to the right)."
+        ]
+      ],
+      "input": "sequence",
+      "options": 3,
+      "variables": [],
+      "passage": []
+    },
+    {
+      "id": "pdf-figures-33",
+      "course": "FIGURES",
+      "topic": "Figure Sequences",
+      "set": "Exercise 5",
+      "correct": [
+        "C",
+        "C"
+      ],
+      "prompt": [
+        [
+          11,
+          0.09,
+          0.5267,
+          0.912,
+          0.9584,
+          "Exercise 5 \u2013 Difficulty: high"
+        ]
+      ],
+      "solution": [
+        [
+          15,
+          0.09,
+          0.5269,
+          0.912,
+          0.887,
+          "Solution \u2013 Exercise 5 Image 1: Matrix 3 Image 2: Matrix 3 The symbol moves along the outer borders clockwise by x + 1 fields (i.e. from matrix 1 to matrix 2 one field, from matrix 2 to matrix 3 two fields, and so on). The symbol moves horizontally by one field in the third row and bounces off the right or left border. In doing so, it turns 90 degrees to the left from image to image and changes its colour from white to pink to yellow , and so on."
+        ],
+        [
+          16,
+          0.09,
+          0.112,
+          0.912,
+          0.2745,
+          "The symbol moves from its starting position one field at a time from image to image. The sequence of directions in which the symbol moves is: down, right, up, left, and so on. It turns 90 degrees to the left and changes its colour alternately from orange to black . The symbol moves diagonally upwards to the right from its starting position until it bounces off the right boundary and returns to the starting position in the same way (diagonally downwards to the left). Once there, it bounces off the lower boundary and moves diagonally upwards to the right again."
+        ]
+      ],
+      "input": "sequence",
+      "options": 3,
+      "variables": [],
+      "passage": []
+    },
+    {
+      "id": "pdf-figures-34",
+      "course": "FIGURES",
+      "topic": "Figure Sequences",
+      "set": "Exercise 6",
+      "correct": [
+        "B",
+        "A"
+      ],
+      "prompt": [
+        [
+          12,
+          0.09,
+          0.1277,
+          0.912,
+          0.9584,
+          "Exercise 6 \u2013 Difficulty: high"
+        ]
+      ],
+      "solution": [
+        [
+          16,
+          0.09,
+          0.2765,
+          0.912,
+          0.7662,
+          "Solution \u2013 Exercise 6 Image 1: Matrix 2 Image 2: Matrix 1 The symbol moves from its starting position diagonally downwards to the right until it bounces off the lower boundary and returns to the starting position in the same way (diagonally upwards to the left). Once there, it bounces off the left boundary and moves diagonally down to the right again. The symbol always turns x + 1 times to the right by 90 degrees. I.e. from matrix 1 to matrix 2 it rotates once by 90 degrees to the right. From matrix 2 to matrix 3 it rotates twice by 90 degrees to the right, and so on. The symbol moves vertically by one field in the third column and bounces off the upper or lower border. It rotates 90 degrees to the left from image to image. The symbol moves along the outer borders counter clockwise one space at a time. The symbol moves along the outer borders clockwise by two spaces at a time. In the process, it changes colour from yellow to green to orange , etc."
+        ]
+      ],
+      "input": "sequence",
+      "options": 3,
+      "variables": [],
+      "passage": []
+    },
+    {
+      "id": "pdf-math-35",
+      "course": "MATH",
+      "topic": "Math Equations",
+      "set": "Example 1",
+      "correct": [
+        "4"
+      ],
+      "prompt": [
+        [
+          17,
+          0.09,
+          0.3427,
+          0.912,
+          0.4692,
+          "Example 1 A + 2 = B B = 6 What number does A correspond to so that the equations are solved correctly?"
+        ]
+      ],
+      "solution": [
+        [
+          17,
+          0.09,
+          0.4712,
+          0.912,
+          0.5789,
+          "Solution of Example 1 Because of the second equation, you know that B = 6. Replace B with the number 6 in the first equation and you get A + 2 = 6. Solve the first equation and you get A = 6 \u2013 2 = 4. Therefore, the solution of the first example is A = 4. Any other solution is wrong."
+        ]
+      ],
+      "input": "number",
+      "options": 0,
+      "variables": [
+        "A"
+      ],
+      "passage": []
+    },
+    {
+      "id": "pdf-math-36",
+      "course": "MATH",
+      "topic": "Math Equations",
+      "set": "Example 2",
+      "correct": [
+        "4",
+        "8"
+      ],
+      "prompt": [
+        [
+          17,
+          0.09,
+          0.5809,
+          0.912,
+          0.7074,
+          "Example 2 B = 2 \u00d7 A B + A = 12 What numbers do A and B correspond to so that the equations are solved correctly?"
+        ]
+      ],
+      "solution": [
+        [
+          17,
+          0.09,
+          0.7094,
+          0.912,
+          0.8333,
+          "Solution of Example 2 The first equation defines that B = 2 \u00d7 A. Putting this information in the second equation gives 2 \u00d7 A + A = 12 or 3 \u00d7 A = 12. Rearranging this equation gives A = 12 \u00f7 3 = 4. Putting the number 4 into the first or second equation for A gives B = 8. Therefore, the solution of the second example is A = 4 and B = 8. Any other solution is wrong."
+        ]
+      ],
+      "input": "number",
+      "options": 0,
+      "variables": [
+        "A",
+        "B"
+      ],
+      "passage": []
+    },
+    {
+      "id": "pdf-math-37",
+      "course": "MATH",
+      "topic": "Math Equations",
+      "set": "Exercise 1",
+      "correct": [
+        "7",
+        "10"
+      ],
+      "prompt": [
+        [
+          18,
+          0.09,
+          0.305,
+          0.912,
+          0.4058,
+          "Exercise 1 \u2013 Difficulty: low 7 + A = 14 B \u2013 3 = A"
+        ]
+      ],
+      "solution": [
+        [
+          20,
+          0.09,
+          0.2049,
+          0.912,
+          0.4098,
+          "Solution \u2013 Exercise 1 7 + A = 14 B \u2013 3 = A A = 7 B = 10 The first equation makes it clear that A = 7 if you subtract 7 on both sides. If you insert this information into the second equation, you get B - 3 = 7. If you add 3 on both sides, you get the solution B = 10."
+        ]
+      ],
+      "input": "number",
+      "options": 0,
+      "variables": [
+        "A",
+        "B"
+      ],
+      "passage": []
+    },
+    {
+      "id": "pdf-math-38",
+      "course": "MATH",
+      "topic": "Math Equations",
+      "set": "Exercise 2",
+      "correct": [
+        "8",
+        "16"
+      ],
+      "prompt": [
+        [
+          18,
+          0.09,
+          0.4078,
+          0.912,
+          0.5087,
+          "Exercise 2 \u2013 Difficulty: low B \u00f7 2 = A B \u2013 A = 8"
+        ]
+      ],
+      "solution": [
+        [
+          20,
+          0.09,
+          0.4118,
+          0.912,
+          0.6195,
+          "Solution \u2013 Exercise 2 B \u00f7 2 = A B \u2013 A = 8 A = 8 B = 16 Multiplying by 2 on both sides in the first equation gives B = 2A. Replacing the variable B in the second equation with this information gives 2A - A = 8. This means A = 8. Substituting the solution for A in the first equation gives B \u00f7 2 = 8. Multiplying both sides by 2 gives B = 16."
+        ]
+      ],
+      "input": "number",
+      "options": 0,
+      "variables": [
+        "A",
+        "B"
+      ],
+      "passage": []
+    },
+    {
+      "id": "pdf-math-39",
+      "course": "MATH",
+      "topic": "Math Equations",
+      "set": "Exercise 3",
+      "correct": [
+        "6",
+        "16",
+        "2"
+      ],
+      "prompt": [
+        [
+          18,
+          0.09,
+          0.5107,
+          0.912,
+          0.6373,
+          "Exercise 3 \u2013 Difficulty: medium 3 \u00d7 C = A A + C = 8 2 \u00d7 A + 2 \u00d7 C = B"
+        ]
+      ],
+      "solution": [
+        [
+          20,
+          0.09,
+          0.6215,
+          0.912,
+          0.8804,
+          "Solution \u2013 Exercise 3 3 \u00d7 C = A A + C = 8 2 \u00d7 A + 2 \u00d7 C = B A = 6 B = 16 C = 2 With the information from the first equation (3 \u00d7 C = A or A = 3C), A can be replaced in the second equation so that it can be solved for C: 3C + C = 8 or 4C = 8. If you divide by 4 on both sides, you get C = 2. Thus, the solution of A can be calculated by substituting the value of C into the first equation: 3 \u00d7 2 = A. Therefore, A = 6. By substituting the solutions for A and C, the third equation can be solved for B: 2 \u00d7 6 + 2 \u00d7 2 = B. Therefore, B = 16."
+        ]
+      ],
+      "input": "number",
+      "options": 0,
+      "variables": [
+        "A",
+        "B",
+        "C"
+      ],
+      "passage": []
+    },
+    {
+      "id": "pdf-math-40",
+      "course": "MATH",
+      "topic": "Math Equations",
+      "set": "Exercise 4",
+      "correct": [
+        "6",
+        "12",
+        "18"
+      ],
+      "prompt": [
+        [
+          18,
+          0.09,
+          0.6393,
+          0.912,
+          0.7703,
+          "Exercise 4 \u2013 Difficulty: medium 18 \u2013 B = A 3 \u00d7 A = C B \u00f7 2 = A"
+        ]
+      ],
+      "solution": [
+        [
+          21,
+          0.09,
+          0.1277,
+          0.912,
+          0.4165,
+          "Solution \u2013 Exercise 4 18 \u2013 B = A 3 \u00d7 A = C B \u00f7 2 = A A = 6 B = 12 C = 18 If you multiply by 2 on both sides in the third equation, you get B = 2A (alternatively, you can also continue the calculation with 0.5B = A, for example). If you replace B with this information in the first equation, you get 18 - 2A = A. If you add 2A on both sides, you get 18 = 3A. If you now divide by 3, you get A = 6. This information can be inserted into the third equation, so that you get B \u00f7 2 = 6. If you multiply by 2 on both sides, you get B = 12. If you insert the result for A into the second equation, you get 3 \u00d7 6 = C, so C = 18."
+        ]
+      ],
+      "input": "number",
+      "options": 0,
+      "variables": [
+        "A",
+        "B",
+        "C"
+      ],
+      "passage": []
+    },
+    {
+      "id": "pdf-math-41",
+      "course": "MATH",
+      "topic": "Math Equations",
+      "set": "Exercise 5",
+      "correct": [
+        "5",
+        "1",
+        "10",
+        "12"
+      ],
+      "prompt": [
+        [
+          18,
+          0.09,
+          0.7723,
+          0.912,
+          0.9159,
+          "Exercise 5 \u2013 Difficulty: high A \u2013 B + C \u2013 D = 2 10 \u00d7 B = C 5 \u00d7 B = A 11 + B = D"
+        ]
+      ],
+      "solution": [
+        [
+          21,
+          0.09,
+          0.4185,
+          0.912,
+          0.7262,
+          "Solution \u2013 Exercise 5 A \u2013 B + C \u2013 D = 2 10 \u00d7 B = C 5 \u00d7 B = A 11 + B = D A = 5 B = 1 C = 10 D = 12 The information given in equations two, three and four for the variables A, B and C can be inserted into the first equation so that it can be solved for B: 5B - B + 10B - (11 + B) = 2. If you dissolve the bracket, you get 5B - B + 10 B - 11 - B = 2 or 13B - 11 = 2. If you add 11 on both sides, you get 13B = 13. If you divide by 13, you get the solution B = 1. This information can be inserted into the other equations and solved for the respective missing variable: 10 \u00d7 1 = C or C = 10, 5 \u00d7 1 = A or A = 5 and 11 + 1 = D or D = 12."
+        ]
+      ],
+      "input": "number",
+      "options": 0,
+      "variables": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "passage": []
+    },
+    {
+      "id": "pdf-math-42",
+      "course": "MATH",
+      "topic": "Math Equations",
+      "set": "Exercise 6",
+      "correct": [
+        "11",
+        "5",
+        "2",
+        "10"
+      ],
+      "prompt": [
+        [
+          19,
+          0.09,
+          0.102,
+          0.912,
+          0.2457,
+          "Exercise 6 \u2013 Difficulty: high C + D \u2013 A = 1 5 \u00d7 C = D 13 \u2013 C = A 3 \u00d7 C \u2013 1 = B"
+        ]
+      ],
+      "solution": [
+        [
+          22,
+          0.09,
+          0.1277,
+          0.912,
+          0.4374,
+          "Solution \u2013 Exercise 6 C + D \u2013 A = 1 5 \u00d7 C = D 13 \u2013 C = A 3 \u00d7 C \u2013 1 = B A = 11 B = 5 C = 2 D = 10 The information given in equations two and three for the variables A and D can be inserted into the first equation, so that it can be solved for C: C + 5C - (13 - C) = 1. Dissolving the bracket gives C + 5C - 13 + C = 1 or 7C - 13 = 1. Adding 13 on both sides gives 7C = 14. Dividing by 7 gives the solution C = 2. This information can be inserted into the other equations and solved for the respective missing variable: 5 \u00d7 2 = D or D = 10, 13 - 2 = A or A = 11 and 3 \u00d7 2 - 1 = B or B = 5."
+        ]
+      ],
+      "input": "number",
+      "options": 0,
+      "variables": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "passage": []
+    },
+    {
+      "id": "pdf-latin-43",
+      "course": "LATIN",
+      "topic": "Latin Squares",
+      "set": "Example 1",
+      "correct": [
+        "B"
+      ],
+      "prompt": [
+        [
+          24,
+          0.09,
+          0.1301,
+          0.912,
+          0.3596,
+          "Example 1"
+        ]
+      ],
+      "solution": [
+        [
+          24,
+          0.09,
+          0.3616,
+          0.912,
+          0.453,
+          "Solution of Example 1 In the first example, \u201cB\u201d needs to replace the red question mark, because all other letters D, A, C, and E already appear in this column."
+        ]
+      ],
+      "input": "choice",
+      "options": 5,
+      "variables": [],
+      "passage": []
+    },
+    {
+      "id": "pdf-latin-44",
+      "course": "LATIN",
+      "topic": "Latin Squares",
+      "set": "Example 2",
+      "correct": [
+        "D"
+      ],
+      "prompt": [
+        [
+          24,
+          0.09,
+          0.455,
+          0.912,
+          0.6845,
+          "Example 2"
+        ]
+      ],
+      "solution": [
+        [
+          24,
+          0.09,
+          0.6865,
+          0.912,
+          0.7944,
+          "Solution of Example 2 In the second example, you first need to fill in \u201cB\u201c in the first row of the last column. \u201cB\u201d is the only letter, which does not already appear in this row and column. Then you can replace the question mark with \u201cD\u201d, because it is the only letter that does not appear in the last column."
+        ]
+      ],
+      "input": "choice",
+      "options": 5,
+      "variables": [],
+      "passage": []
+    },
+    {
+      "id": "pdf-latin-45",
+      "course": "LATIN",
+      "topic": "Latin Squares",
+      "set": "Exercise 1",
+      "correct": [
+        "C"
+      ],
+      "prompt": [
+        [
+          25,
+          0.09,
+          0.307,
+          0.912,
+          0.5878,
+          "Exercise 1 \u2013 Difficulty: low B ? A D A B E C A C D E B"
+        ]
+      ],
+      "solution": [
+        [
+          28,
+          0.09,
+          0.5392,
+          0.912,
+          0.8953,
+          "Solution \u2013 Exercise 1 Solution = C B ? A D A B E C A C D E B Solution path: In column \u03b2, C and D are missing. \uf0a7 C is already in row 4, so D must be inserted in \u03b24. \uf0a7 \uf0a7 Consequently, C must be inserted in the place of the question mark."
+        ]
+      ],
+      "input": "choice",
+      "options": 5,
+      "variables": [],
+      "passage": []
+    },
+    {
+      "id": "pdf-latin-46",
+      "course": "LATIN",
+      "topic": "Latin Squares",
+      "set": "Exercise 2",
+      "correct": [
+        "D"
+      ],
+      "prompt": [
+        [
+          25,
+          0.09,
+          0.5898,
+          0.912,
+          0.9584,
+          "Exercise 2 \u2013 Difficulty: low ? D A E D A D B D B C"
+        ]
+      ],
+      "solution": [
+        [
+          29,
+          0.09,
+          0.1277,
+          0.912,
+          0.4762,
+          "Solution \u2013 Exercise 2 Solution = D ? D A E D A D B D B C Solution path: \uf0a7 In the place of the question mark, D must be inserted because D is already given in all other columns and rows."
+        ]
+      ],
+      "input": "choice",
+      "options": 5,
+      "variables": [],
+      "passage": []
+    },
+    {
+      "id": "pdf-latin-47",
+      "course": "LATIN",
+      "topic": "Latin Squares",
+      "set": "Exercise 3",
+      "correct": [
+        "D"
+      ],
+      "prompt": [
+        [
+          26,
+          0.09,
+          0.1277,
+          0.912,
+          0.4086,
+          "Exercise 3 \u2013 Difficulty: medium A B B A E D E C A D E ?"
+        ]
+      ],
+      "solution": [
+        [
+          29,
+          0.09,
+          0.4782,
+          0.912,
+          0.9154,
+          "Solution \u2013 Exercise 3 Solution = B A B B A E D E C A D E ? Solution path: In column \u03b3, B and C are missing. At position \u03b34, only B can be inserted, since there is \uf0a7 already a B in row 1. This also applies in \u03b34, or line 4 vice versa for C. Consequently, only a C can be inserted in \u03b31. A and D are missing in column \u03b2. A can only be in position \u03b25, because A is already \uf0a7 present in row 1. Consequently, only a D can be in position \u03b21. From this follows that only one E can be inserted in \u03b51. \uf0a7 In row 3 it is now noticeable that A can only be in position \u03b53, as it is already present in \uf0a7 all columns and rows."
+        ],
+        [
+          30,
+          0.09,
+          0.112,
+          0.912,
+          0.1934,
+          "Since a B still has to be inserted in column \u03b5, and there is already a B in line 2, it can \uf0a7 only be inserted at the position of the question mark."
+        ]
+      ],
+      "input": "choice",
+      "options": 5,
+      "variables": [],
+      "passage": []
+    },
+    {
+      "id": "pdf-latin-48",
+      "course": "LATIN",
+      "topic": "Latin Squares",
+      "set": "Exercise 4",
+      "correct": [
+        "B"
+      ],
+      "prompt": [
+        [
+          26,
+          0.09,
+          0.4106,
+          0.912,
+          0.9584,
+          "Exercise 4 \u2013 Difficulty: medium E C B ? A A E D B A D D C"
+        ]
+      ],
+      "solution": [
+        [
+          30,
+          0.09,
+          0.1954,
+          0.912,
+          0.5677,
+          "Solution \u2013 Exercise 4 Solution = D E C B ? A A E D B A D D C Solution path: A and D are missing in the first row. A can only be inserted at position \u03b11, since it is \uf0a7 already in column \u03b3. Consequently, D must be in position \u03b31. \uf0a7 It is now noticeable that D is already present in four different rows and columns and can thus only be used in the place of the question mark."
+        ]
+      ],
+      "input": "choice",
+      "options": 5,
+      "variables": [],
+      "passage": []
+    },
+    {
+      "id": "pdf-latin-49",
+      "course": "LATIN",
+      "topic": "Latin Squares",
+      "set": "Exercise 5",
+      "correct": [
+        "D"
+      ],
+      "prompt": [
+        [
+          27,
+          0.09,
+          0.1277,
+          0.912,
+          0.4086,
+          "Exercise 5 \u2013 Difficulty: high C C ? E E B C A B D E D E A"
+        ]
+      ],
+      "solution": [
+        [
+          31,
+          0.09,
+          0.1277,
+          0.912,
+          0.6299,
+          "Solution \u2013 Exercise 5 Solution = D C C ? E E B C A B D E D E A Solution path: Only C can be inserted at position \u03b34. \uf0a7 In row 3, A and D are missing. At position \u03b33, only an A can be inserted because it is \uf0a7 already present in column \u03b1. Consequently, only a D can be inserted at position \u03b11. Only A can be inserted at position \u03b21. \uf0a7 Only E can be inserted at position \u03b11, as it is already present in all other rows and \uf0a7 columns. Furthermore, C and B are missing in row 5, whereby only a C is inserted at position \u03b15, \uf0a7 since it is already present in column \u03b5. Consequently, there is a B at position \u03b55. In row 1, D and B are still missing. Since B is already in column \u03b5, B must be inserted \uf0a7 at position \u03b31 and D at position \u03b51. \uf0a7 At the position of the question mark, D must be inserted, since all other letters are already present in column \u03b3."
+        ]
+      ],
+      "input": "choice",
+      "options": 5,
+      "variables": [],
+      "passage": []
+    },
+    {
+      "id": "pdf-latin-50",
+      "course": "LATIN",
+      "topic": "Latin Squares",
+      "set": "Exercise 6",
+      "correct": [
+        "E"
+      ],
+      "prompt": [
+        [
+          27,
+          0.09,
+          0.4106,
+          0.912,
+          0.9584,
+          "Exercise 6 \u2013 Difficulty: high ? C D E B A B D A B C D"
+        ]
+      ],
+      "solution": [
+        [
+          32,
+          0.09,
+          0.1277,
+          0.912,
+          0.6555,
+          "Solution \u2013 Exercise 6 Solution = E ? C D E B A B D A B C D Solution path: At position \u03b13, only a C can be inserted, since all other letters are already in line 3. \uf0a7 In row 5, A and E are missing. A must be in position \u03b15 because it is already in column \uf0a7 \u03b4. Consequently, E is in position \u03b45. In row 4, C and E are missing. Only a C can be inserted at position \u03b24, as it is already \uf0a7 present in column \u03b5. Consequently, there is an E at position \u03b54. At position \u03b52, only a B can be inserted, as all other letters in column \u03b5 are already \uf0a7 present. In column \u03b3, A and B are missing. At position \u03b31, only a B can be inserted, since there \uf0a7 is already a B in the second row. Consequently, A must be inserted in \u03b32. In the first row, A, D and E must be inserted. A must be inserted in \u03b21 because it is \uf0a7 already present in all the other columns. Since E is already present in column \u03b4, it must therefore be inserted in the position of the question mark."
+        ]
+      ],
+      "input": "choice",
+      "options": 5,
+      "variables": [],
+      "passage": []
+    }
+  ]
+}

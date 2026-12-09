@@ -1,0 +1,512 @@
+package org.dmatprep.practice.ui
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.SmallFloatingActionButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.SaveableStateHolder
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.MotionDurationScale
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.hideFromAccessibility
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntRect
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Popup
+import androidx.compose.ui.window.PopupPositionProvider
+import androidx.compose.ui.window.PopupProperties
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import org.dmatprep.practice.PrepViewModel
+import org.dmatprep.practice.Screen
+import org.dmatprep.practice.domain.Course
+import kotlin.coroutines.coroutineContext
+
+internal val SlideEase = CubicBezierEasing(.22f, .75f, .25f, 1f)
+internal val CoursePickerScrim = Color.Black.copy(alpha = .55f)
+
+@Composable
+internal fun ScreenEntry(screen: Screen, still: Boolean, content: @Composable () -> Unit) {
+    val previous = remember { mutableStateOf(screen) }
+    val prior = remember(screen) { previous.value }
+    val tabChange = screen.hasBottomBar() && prior.hasBottomBar()
+    val examChange = screen == Screen.EXAM || screen == Screen.REVIEW || prior == Screen.EXAM || prior == Screen.REVIEW
+    val static = still || examChange || tabChange || prior == screen
+    val back = screen == Screen.NAME || prior == Screen.PRACTICE || prior == Screen.SETTINGS ||
+        (screen == Screen.HOME && prior != Screen.KEY)
+    val direction = if (back) -1 else 1
+    val entry = remember(screen) { Animatable(if (static) 1f else 0f) }
+    LaunchedEffect(screen, static) {
+        previous.value = screen
+        if (static) entry.snapTo(1f) else entry.animateTo(1f, tween(200, easing = SlideEase))
+    }
+    val frame = Modifier.fillMaxSize()
+    Box(if (static) frame else frame.graphicsLayer {
+        translationX = direction * size.width * .06f * (1f - entry.value)
+    }) { content() }
+}
+
+@Composable
+internal fun RaisedControl(
+    onClick: () -> Unit, modifier: Modifier, enabled: Boolean, face: Color, lip: Color,
+    shape: Shape, depth: Dp, role: Role = Role.Button, interaction: MutableInteractionSource? = null,
+    content: @Composable BoxScope.() -> Unit
+) {
+    val source = interaction ?: remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    val still = LocalPrepSettings.current.reducedMotion
+    val travel by animateFloatAsState(if (pressed && enabled) 1f else 0f,
+        if (still) snap() else if (pressed) tween(100, easing = SlideEase) else spring(dampingRatio = .82f, stiffness = 850f), label = "Press depth")
+    Box(modifier.clip(shape).background(lip).clickable(source, indication = null, enabled = enabled, role = role, onClick = onClick)) {
+        Box(Modifier.matchParentSize().padding(bottom = depth).graphicsLayer {
+            translationY = travel * depth.toPx()
+        }.background(face, shape))
+        Box(Modifier.align(Alignment.Center).graphicsLayer { translationY = (travel - .5f) * depth.toPx() },
+            contentAlignment = Alignment.Center, content = content)
+    }
+}
+
+@Composable
+internal fun JourneyHome(model: PrepViewModel, states: SaveableStateHolder, switcher: Boolean, setSwitcher: (Boolean) -> Unit) {
+    val course = model.settings.course
+    val still = model.settings.reducedMotion
+    val palette = MaterialTheme.colorScheme
+    Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+        Row(Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 12.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.weight(1f).clip(RoundedCornerShape(12.dp))
+                .clickable(role = Role.Button, onClickLabel = if (switcher) "Close course switcher" else "Switch course") {
+                    setSwitcher(!switcher)
+                }.heightIn(min = 54.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                CourseMark(course)
+                Text(course.shortTitle, Modifier.weight(1f, fill = false),
+                    style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                DisclosureArrow(switcher, palette.onSurfaceVariant)
+            }
+            TextButton({ model.show(Screen.STATS) }, enabled = !switcher, modifier = Modifier.semantics {
+                contentDescription = "${model.snapshot.streak} day streak"
+            }) {
+                StreakFlame(Modifier.size(20.dp))
+                Text(" ${model.snapshot.streak}")
+            }
+            SettingsButton({ model.show(Screen.SETTINGS) }, enabled = !switcher)
+        }
+        HorizontalDivider()
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+            Box(Modifier.fillMaxSize().clipToBounds()
+                .semantics { if (switcher) hideFromAccessibility() }, contentAlignment = Alignment.TopCenter) {
+                states.SaveableStateProvider(course.name) {
+                    if (course == Course.GENERAL && model.credential == null) {
+                        Panel(Modifier.widthIn(max = 640.dp).padding(12.dp)) {
+                            Text("General is locked", style = MaterialTheme.typography.headlineMedium)
+                            Text("Add an API key in Settings to start General lessons.")
+                            Primary("Add API key", { model.show(Screen.SETTINGS) }, Modifier.fillMaxWidth())
+                            ActionRow("PDF bank") { model.openBank(Course.GENERAL) }
+                        }
+                    } else {
+                        JourneyPath(course, model.snapshot.progress(course).lessons, model.busy, switcher,
+                            openBank = { model.openBank(course) }, start = { model.startLesson(it) })
+                    }
+                }
+            }
+            androidx.compose.animation.AnimatedVisibility(visible = switcher, enter = fadeIn(tween(if (still) 0 else 160)),
+                exit = fadeOut(tween(if (still) 0 else 130))) {
+                Box(Modifier.fillMaxSize().background(CoursePickerScrim)
+                    .clickable(remember { MutableInteractionSource() }, indication = null,
+                        onClickLabel = "Close course switcher") { setSwitcher(false) })
+            }
+            androidx.compose.animation.AnimatedVisibility(visible = switcher,
+                enter = fadeIn(tween(if (still) 0 else 160)) +
+                    slideInVertically(tween(if (still) 0 else 180, easing = SlideEase)) { -it / 6 },
+                exit = fadeOut(tween(if (still) 0 else 130)) +
+                    slideOutVertically(tween(if (still) 0 else 130, easing = SlideEase)) { -it / 6 }) {
+                Surface(Modifier.fillMaxWidth(), shadowElevation = 4.dp) {
+                    BoxWithConstraints(Modifier.fillMaxWidth().padding(12.dp)) {
+                        val tileWidth = maxOf(
+                            ((maxWidth - 24.dp) / 4).coerceIn(68.dp, 120.dp),
+                            68.dp * LocalDensity.current.fontScale
+                        )
+                        Row(Modifier.align(Alignment.Center).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Course.entries.forEach { item ->
+                                val current = item == course
+                                val shape = RoundedCornerShape(14.dp)
+                                Column(Modifier.width(tileWidth).clip(shape)
+                                    .background(if (current) MaterialTheme.colorScheme.surfaceContainer else Color.Transparent)
+                                    .border(2.dp,
+                                    if (current) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant, shape)
+                                    .semantics { selected = current }.clickable(role = Role.Tab) {
+                                        setSwitcher(false)
+                                        model.chooseCourse(item)
+                                    }.padding(horizontal = 2.dp, vertical = 10.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally) {
+                                    CourseMark(item)
+                                    Text(item.title, style = MaterialTheme.typography.labelMedium,
+                                        textAlign = TextAlign.Center, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                    Text(if (item == Course.GENERAL && model.credential == null) "Locked" else "Level ${model.snapshot.progress(item).level}",
+                                        style = MaterialTheme.typography.labelMedium)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    BackHandler(switcher) { setSwitcher(false) }
+}
+
+@Composable
+private fun JourneyPath(
+    course: Course, completed: Int, busy: Boolean, covered: Boolean, openBank: () -> Unit, start: (Int) -> Unit
+) {
+    val still = LocalPrepSettings.current.reducedMotion
+    val scope = rememberCoroutineScope()
+    val state = rememberLazyListState(initialFirstVisibleItemIndex = completed / 3 * 4)
+    var lastCompleted by rememberSaveable { mutableIntStateOf(completed) }
+    var selection by remember { mutableStateOf<Int?>(null) }
+    var sections by remember { mutableStateOf(false) }
+    val visibleSection by remember { derivedStateOf { state.firstVisibleItemIndex / 4 } }
+    val palette = MaterialTheme.colorScheme
+    val sectionCount = completed / 3 + 3
+    val activeItem = completed + completed / 3 + 1
+    val activeOffscreen by remember(activeItem) {
+        derivedStateOf {
+            val layout = state.layoutInfo
+            layout.visibleItemsInfo.isNotEmpty() &&
+                layout.visibleItemsInfo.none { item ->
+                    item.index == activeItem && item.offset >= layout.viewportStartOffset &&
+                        item.offset + item.size <= layout.viewportEndOffset
+                }
+        }
+    }
+    val activeAbove by remember(activeItem) { derivedStateOf { activeItem <= state.firstVisibleItemIndex } }
+    suspend fun scroll(index: Int) {
+        if (still) state.scrollToItem(index) else state.animateScrollToItem(index)
+    }
+    LaunchedEffect(completed) {
+        if (lastCompleted != completed) {
+            scroll(activeItem)
+            lastCompleted = completed
+        }
+    }
+    Column(Modifier.widthIn(max = 640.dp).fillMaxWidth().fillMaxHeight()) {
+        Row(Modifier.fillMaxWidth().padding(12.dp).clip(RoundedCornerShape(14.dp)).background(palette.primary)
+            .clickable(enabled = !covered, role = Role.Button, onClickLabel = if (sections) "Close sections" else "Browse sections") {
+                sections = !sections
+            }.padding(horizontal = 16.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.weight(1f)) {
+                Text("SECTION ${visibleSection + 1}", color = palette.onPrimary.copy(alpha = .85f),
+                    style = MaterialTheme.typography.labelLarge)
+                Text(course.section(visibleSection * 3), color = palette.onPrimary, style = MaterialTheme.typography.titleLarge)
+            }
+            DisclosureArrow(sections, palette.onPrimary)
+        }
+        Box(Modifier.fillMaxSize()) {
+          LazyColumn(state = state, modifier = Modifier.fillMaxSize().semantics { if (sections) hideFromAccessibility() },
+              userScrollEnabled = !sections && !covered, contentPadding = PaddingValues(bottom = 96.dp)) {
+            items(sectionCount * 4, key = { it }) { item ->
+                val section = item / 4
+                if (item == 0) {
+                    Spacer(Modifier.height(5.dp))
+                } else if (item % 4 == 0) {
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        HorizontalDivider(Modifier.weight(1f))
+                        Text(course.section(section * 3), style = MaterialTheme.typography.labelLarge)
+                        HorizontalDivider(Modifier.weight(1f))
+                    }
+                } else {
+                    val index = section * 3 + item % 4 - 1
+                    val current = index == completed
+                    val done = index < completed
+                    val checkpoint = item % 4 == 3
+                    BoxWithConstraints(Modifier.fillMaxWidth().height(88.dp), contentAlignment = Alignment.Center) {
+                        val amplitude = minOf(76.dp, (maxWidth - 90.dp).coerceAtLeast(0.dp) / 2)
+                        val swing = if (section % 2 == 0) -amplitude else amplitude
+                        val step = index % 3
+                        val dx = swing * (step / 2f)
+                        val popupWidth = minOf(300.dp, maxWidth - 24.dp)
+                        JourneyConnector(dx, swing / 2, step > 0, !checkpoint, index, completed)
+                        Box(Modifier.offset(x = dx).size(90.dp, 88.dp), Alignment.Center) {
+                            val interaction = if (current) remember { MutableInteractionSource() } else null
+                            val idle = if (interaction != null) {
+                                val pressed by interaction.collectIsPressedAsState()
+                                val focused = LocalWindowInfo.current.isWindowFocused
+                                rememberLessonIdle(focused && !still && !busy && !covered && !sections && !pressed &&
+                                    selection == null && !activeOffscreen && !state.isScrollInProgress)
+                            } else null
+                            if (idle != null) ActiveLessonRing(idle)
+                            val status = if (current) "Up next" else if (done) "Completed" else "Locked"
+                            val face = when {
+                                current -> palette.primary
+                                done -> palette.tertiaryContainer
+                                else -> palette.surfaceVariant
+                            }
+                            RaisedControl({ selection = index }, Modifier.size(66.dp, 60.dp).semantics {
+                                contentDescription = "${if (checkpoint) "Checkpoint" else "Lesson"} ${index + 1}, $status"
+                            }, !busy && !covered && !sections && (current || done), face, palette.outlineVariant,
+                                RoundedCornerShape(if (checkpoint) 18.dp else 24.dp), 6.dp, interaction = interaction) {
+                                val glyphMotion = if (idle == null) Modifier else Modifier.graphicsLayer {
+                                    translationY = -2.dp.toPx() * idle.value
+                                }
+                                when {
+                                    done -> Text("✓", fontSize = 26.sp, color = palette.onTertiaryContainer)
+                                    checkpoint -> Text("⚑", glyphMotion, fontSize = 26.sp, color = if (current) palette.onPrimary else palette.outline)
+                                    current -> Text("✦", glyphMotion, fontSize = 26.sp, color = palette.onPrimary)
+                                    else -> Canvas(Modifier.size(19.dp)) {
+                                        val stroke = Stroke(2.dp.toPx())
+                                        drawArc(palette.outline, 180f, 180f, false,
+                                            Offset(size.width * .26f, size.height * .09f),
+                                            Size(size.width * .48f, size.height * .55f), style = stroke)
+                                        drawRoundRect(palette.outline, Offset(size.width * .14f, size.height * .41f),
+                                            Size(size.width * .72f, size.height * .49f), CornerRadius(2.dp.toPx()), style = stroke)
+                                    }
+                                }
+                            }
+                            if (selection == index) {
+                                LessonPopup(popupWidth, { selection = null }) {
+                                    Text("${course.section(index)} · ${if (checkpoint) "Checkpoint" else "Lesson ${index % 3 + 1}"}",
+                                        style = MaterialTheme.typography.titleMedium)
+                                    Box(contentAlignment = Alignment.Center) {
+                                        Primary(if (done) "Practice again" else "Start lesson", {
+                                            selection = null
+                                            start(index)
+                                        }, Modifier.fillMaxWidth(), !busy)
+                                        if (current) LightningFlash(index, palette.onPrimary, Modifier.size(212.dp, 39.dp))
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+          }
+          androidx.compose.animation.AnimatedVisibility(activeOffscreen && !sections, Modifier.align(Alignment.BottomEnd).padding(12.dp),
+              enter = fadeIn(tween(if (still) 0 else 140)), exit = fadeOut(tween(if (still) 0 else 110))) {
+              SmallFloatingActionButton(onClick = { scope.launch { scroll(activeItem) } },
+                  modifier = Modifier.semantics { contentDescription = "Jump to current lesson" }) {
+                  Text(if (activeAbove) "↑" else "↓", style = MaterialTheme.typography.titleLarge)
+              }
+          }
+          androidx.compose.animation.AnimatedVisibility(sections,
+              enter = fadeIn(tween(if (still) 0 else 160)) +
+                  slideInVertically(tween(if (still) 0 else 160, easing = SlideEase)) { -it / 32 },
+              exit = fadeOut(tween(if (still) 0 else 120))) {
+              LazyColumn(Modifier.fillMaxSize().background(palette.background), contentPadding = PaddingValues(12.dp),
+                  verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                  item {
+                      Panel { ActionRow("PDF bank", onClick = openBank) }
+                  }
+                  items(sectionCount) { section ->
+                      val done = (completed - section * 3).coerceIn(0, 3)
+                      Panel {
+                          ActionRow("Section ${section + 1} · ${course.section(section * 3)}", "$done/3") {
+                              sections = false
+                              scope.launch { scroll(section * 4) }
+                          }
+                          LinearProgressIndicator(progress = { done / 3f }, Modifier.fillMaxWidth().height(6.dp),
+                              trackColor = palette.surfaceVariant, gapSize = 0.dp, drawStopIndicator = {})
+                      }
+                  }
+              }
+          }
+        }
+    }
+    BackHandler(sections) { sections = false }
+}
+
+@Composable
+internal fun rememberLessonIdle(enabled: Boolean): State<Float> {
+    val pulse = remember { Animatable(0f) }
+    LaunchedEffect(enabled) {
+        pulse.snapTo(0f)
+        if (!enabled || coroutineContext[MotionDurationScale]?.scaleFactor == 0f) return@LaunchedEffect
+        delay(2_400)
+        while (isActive) {
+            pulse.animateTo(1f, tween(180, easing = SlideEase))
+            pulse.animateTo(0f, tween(240, easing = SlideEase))
+            delay(3_800)
+        }
+    }
+    return pulse.asState()
+}
+
+@Composable
+private fun ActiveLessonRing(idle: State<Float>) {
+    val palette = MaterialTheme.colorScheme
+    Canvas(Modifier.size(82.dp, 76.dp).padding(2.dp)) {
+        val radius = CornerRadius(27.dp.toPx())
+        drawRoundRect(palette.background, cornerRadius = radius)
+        drawRoundRect(palette.primary.copy(alpha = .42f), cornerRadius = radius, style = Stroke(3.dp.toPx()))
+    }
+    Canvas(Modifier.size(82.dp, 76.dp).graphicsLayer {
+        val lift = idle.value
+        scaleX = 1f + .055f * lift
+        scaleY = scaleX
+        alpha = .52f * lift
+    }.padding(2.dp)) {
+        drawRoundRect(palette.primary, cornerRadius = CornerRadius(27.dp.toPx()), style = Stroke(2.dp.toPx()))
+    }
+}
+
+@Composable
+private fun DisclosureArrow(expanded: Boolean, color: Color) {
+    val still = LocalPrepSettings.current.reducedMotion
+    val turn by animateFloatAsState(if (expanded) 180f else 0f,
+        if (still) snap() else tween(160, easing = SlideEase), label = "Disclosure")
+    Canvas(Modifier.size(16.dp).graphicsLayer { rotationZ = turn }) {
+        val arrow = Path().apply {
+            moveTo(size.width * .24f, size.height * .4f)
+            lineTo(center.x, size.height * .64f)
+            lineTo(size.width * .76f, size.height * .4f)
+        }
+        drawPath(arrow, color, style = Stroke(1.8.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+    }
+}
+
+@Composable
+private fun JourneyConnector(x: Dp, step: Dp, hasPrevious: Boolean, hasNext: Boolean, index: Int, completed: Int) {
+    val palette = MaterialTheme.colorScheme
+    val pending = palette.outline.copy(alpha = .5f)
+    val reached = palette.primary.copy(alpha = .66f)
+    Spacer(Modifier.fillMaxSize().drawWithCache {
+        val sign = if (layoutDirection == LayoutDirection.Ltr) 1f else -1f
+        val here = size.width / 2 + sign * x.toPx()
+        val half = size.height / 2
+        val travel = sign * step.toPx()
+        val line = Stroke(2.5.dp.toPx())
+        val incoming = if (hasPrevious) Path().apply {
+            moveTo(here - travel / 2, 0f)
+            cubicTo(here - travel / 4, half * .34f, here, half * .68f, here, half)
+        } else null
+        val outgoing = if (hasNext) Path().apply {
+            moveTo(here, half)
+            cubicTo(here, half * 1.32f, here + travel / 4, half * 1.66f, here + travel / 2, size.height)
+        } else null
+        onDrawBehind {
+            incoming?.let { drawPath(it, if (index <= completed) reached else pending, style = line) }
+            outgoing?.let { drawPath(it, if (index < completed) reached else pending, style = line) }
+        }
+    })
+}
+
+@Composable
+private fun LessonPopup(width: Dp, dismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+    val gap = with(LocalDensity.current) { 8.dp.roundToPx() }
+    var pivot by remember { mutableStateOf(TransformOrigin(.5f, 0f)) }
+    val position = remember(gap) {
+        object : PopupPositionProvider {
+            override fun calculatePosition(anchorBounds: IntRect, windowSize: IntSize,
+                layoutDirection: LayoutDirection, popupContentSize: IntSize): IntOffset {
+                val maxX = (windowSize.width - popupContentSize.width - gap).coerceAtLeast(gap)
+                val x = (anchorBounds.center.x - popupContentSize.width / 2).coerceIn(gap, maxX)
+                val below = anchorBounds.bottom + gap
+                val above = anchorBounds.top - popupContentSize.height - gap
+                val showBelow = below + popupContentSize.height + gap <= windowSize.height
+                val y = (if (showBelow) below else above).coerceAtLeast(gap)
+                val anchorX = (anchorBounds.center.x - x).toFloat() / popupContentSize.width.coerceAtLeast(1)
+                pivot = TransformOrigin(anchorX.coerceIn(0f, 1f), if (showBelow) 0f else 1f)
+                return IntOffset(x, y)
+            }
+        }
+    }
+    val still = LocalPrepSettings.current.reducedMotion
+    val enter = remember { Animatable(if (still) 1f else 0f) }
+    LaunchedEffect(still) {
+        if (still) enter.snapTo(1f) else enter.animateTo(1f, tween(160, easing = SlideEase))
+    }
+    Popup(position, dismiss, PopupProperties(focusable = true)) {
+        Surface(Modifier.width(width).graphicsLayer {
+            alpha = enter.value
+            transformOrigin = pivot
+            scaleX = .96f + .04f * enter.value
+            scaleY = scaleX
+        }, color = MaterialTheme.colorScheme.surfaceContainer, shape = RoundedCornerShape(16.dp), shadowElevation = 8.dp) {
+            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
+        }
+    }
+}
