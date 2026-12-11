@@ -9,11 +9,9 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,7 +19,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -52,7 +49,6 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.hideFromAccessibility
@@ -61,12 +57,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import org.dmatprep.practice.PrepViewModel
 import org.dmatprep.practice.Screen
-import org.dmatprep.practice.data.StreakDay
-import org.dmatprep.practice.data.StreakDayStatus
 import org.dmatprep.practice.domain.Course
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import java.time.format.TextStyle as DateTextStyle
 
 @Composable
 fun PrepApp(model: PrepViewModel) {
@@ -289,113 +280,6 @@ private fun BankScreen(model: PrepViewModel) {
         Panel {
             model.bank.sets(model.bankCourse).forEach { set ->
                 ActionRow(set.title, "${set.questions.size}") { model.startLesson(-1, set.questions) }
-            }
-        }
-    }
-}
-
-@Composable
-private fun StatsScreen(model: PrepViewModel) {
-    val total = model.snapshot
-    val selected = model.courseStats
-    Page {
-        PageHeader("Stats", settings = { model.show(Screen.SETTINGS) })
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Metric("${total.today}", "Solved today", Modifier.weight(1f))
-            Metric(total.accuracy?.let { "$it%" } ?: "—", "Overall accuracy", Modifier.weight(1f))
-        }
-        val palette = MaterialTheme.colorScheme
-        Surface(shape = MaterialTheme.shapes.large, color = palette.secondaryContainer,
-            contentColor = palette.onSecondaryContainer) {
-            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text("${total.streak} day streak", style = MaterialTheme.typography.headlineLarge)
-                        val bestUnit = if (total.best == 1) "day" else "days"
-                        Text("Best streak · ${total.best} $bestUnit", style = MaterialTheme.typography.bodyMedium)
-                    }
-                    StreakFlame(Modifier.size(50.dp))
-                }
-                val next = when {
-                    total.streak < 3 -> 3
-                    else -> (total.streak / 7 + 1) * 7
-                }
-                androidx.compose.material3.LinearProgressIndicator(
-                    progress = { total.streak.toFloat() / next }, Modifier.fillMaxWidth().height(8.dp),
-                    color = palette.onSecondaryContainer, trackColor = palette.onSecondaryContainer.copy(alpha = .18f),
-                    gapSize = 0.dp, drawStopIndicator = {}
-                )
-                Text("Next milestone · $next days", style = MaterialTheme.typography.labelLarge)
-                if (total.recentStreak.isNotEmpty()) StreakWeek(total.recentStreak)
-                Text("${total.freezes} streak ${if (total.freezes == 1) "freeze" else "freezes"} available",
-                    style = MaterialTheme.typography.labelMedium)
-            }
-        }
-        Panel {
-            Text("Study time", style = MaterialTheme.typography.titleMedium)
-            Text(studyTime(total.milliseconds), style = MaterialTheme.typography.headlineMedium)
-        }
-        Panel {
-            Text(model.settings.course.title, style = MaterialTheme.typography.titleLarge)
-            val progress = total.progress(model.settings.course)
-            Text("Level ${progress.level} · Section ${progress.section} · ${progress.xp} XP", style = MaterialTheme.typography.bodyMedium)
-            Text("Accuracy by topic", style = MaterialTheme.typography.titleMedium)
-            if (selected.topics.isEmpty()) Text("No answers in this course yet.", style = MaterialTheme.typography.bodyMedium)
-            selected.topics.forEach { topic ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text(topic.title, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                    Text("${topic.correct}/${topic.answered} · ${topic.accuracy}%", style = MaterialTheme.typography.labelLarge)
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun StreakWeek(days: List<StreakDay>) {
-    val colors = MaterialTheme.colorScheme
-    val locale = LocalConfiguration.current.locales[0]
-    val format = remember(locale) { DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale) }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-        days.forEachIndexed { index, day ->
-            val today = index == days.lastIndex
-            val linked = day.status != StreakDayStatus.MISSED
-            val previous = linked && index > 0 && days[index - 1].status != StreakDayStatus.MISSED
-            val next = linked && index < days.lastIndex && days[index + 1].status != StreakDayStatus.MISSED
-            val face = when (day.status) {
-                StreakDayStatus.PRACTICED -> colors.onSecondaryContainer
-                StreakDayStatus.FROZEN -> colors.primaryContainer
-                StreakDayStatus.MISSED -> colors.onSecondaryContainer.copy(alpha = .12f)
-            }
-            val ink = when (day.status) {
-                StreakDayStatus.PRACTICED -> colors.secondaryContainer
-                StreakDayStatus.FROZEN -> colors.onPrimaryContainer
-                StreakDayStatus.MISSED -> colors.onSecondaryContainer
-            }
-            val description = when (day.status) {
-                StreakDayStatus.PRACTICED -> "Practiced"
-                StreakDayStatus.FROZEN -> "Streak freeze used"
-                StreakDayStatus.MISSED -> "No practice"
-            }
-            Column(Modifier.weight(1f).semantics(mergeDescendants = true) {
-                contentDescription = "${if (today) "Today, " else ""}${day.date.format(format)}, $description"
-            }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(day.date.dayOfWeek.getDisplayName(DateTextStyle.NARROW, locale),
-                    style = MaterialTheme.typography.labelMedium)
-                val outline = if (today) colors.onSecondaryContainer else Color.Transparent
-                Box(Modifier.fillMaxWidth(), Alignment.Center) {
-                    if (previous || next) Canvas(Modifier.matchParentSize()) {
-                        val half = size.width / 2
-                        val overhang = 2.dp.toPx()
-                        drawLine(colors.onSecondaryContainer.copy(alpha = .34f),
-                            Offset(if (previous) -overhang else half, center.y),
-                            Offset(if (next) size.width + overhang else half, center.y), 7.dp.toPx())
-                    }
-                    Box(Modifier.widthIn(max = 30.dp).fillMaxWidth().aspectRatio(1f)
-                        .clip(CircleShape).background(face).border(1.dp, outline, CircleShape), Alignment.Center) {
-                        Text(day.date.dayOfMonth.toString(), color = ink, style = MaterialTheme.typography.labelMedium)
-                    }
-                }
             }
         }
     }
