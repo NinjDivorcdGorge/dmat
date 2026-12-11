@@ -8,6 +8,7 @@ import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDisplayed
@@ -30,7 +31,7 @@ import org.dmatprep.practice.data.ExamStore
 import org.dmatprep.practice.data.Settings
 import org.dmatprep.practice.domain.Course
 import org.dmatprep.practice.domain.Exam
-import org.dmatprep.practice.domain.ExamItem
+import org.dmatprep.practice.domain.QuestionRef
 import org.dmatprep.practice.domain.ExamSection
 import org.dmatprep.practice.domain.Generators
 import org.dmatprep.practice.domain.Response
@@ -101,6 +102,16 @@ class PracticeNavigationTest {
         ui.onNodeWithText("Solved today").assertIsDisplayed()
     }
 
+    @Test fun widgetIntentOpensStudyChat() {
+        launch(reducedMotion = true)
+        scenario?.close()
+        val intent = android.content.Intent(context, MainActivity::class.java).setAction(MainActivity.OPEN_CHAT)
+        scenario = ActivityScenario.launch(intent)
+        ui.onNodeWithText("Study chat").assertIsDisplayed()
+        ui.onNodeWithText("Open Settings").performClick()
+        ui.onNodeWithText("AI models").assertIsDisplayed()
+    }
+
     @Test fun lockedGeneralKeepsThePdfBankAvailable() {
         launch(course = Course.GENERAL)
         ui.onNodeWithText("General is locked").assertIsDisplayed()
@@ -135,6 +146,42 @@ class PracticeNavigationTest {
         ui.onNodeWithText("SECTION 8").assertIsDisplayed()
         ui.onNodeWithContentDescription("Jump to current lesson").performClick()
         ui.onNodeWithContentDescription("Lesson 1, Up next").assertIsDisplayed()
+    }
+
+    @Test fun sectionJumpKeepsEarlierLessonsAvailableAndSavesPracticeAcrossActivityLaunches() {
+        launch(course = Course.LATIN, reducedMotion = true)
+        val store = context.getSharedPreferences("practice", android.content.Context.MODE_PRIVATE)
+        val startKey = "start:LATIN"
+        val lessonKey = "lesson:LATIN:3"
+        val previousStart = store.getInt(startKey, 0)
+        val previousLesson = store.getString(lessonKey, null)
+        try {
+            ui.onNodeWithText("SECTION 1").performClick()
+            ui.onNodeWithText("Jump to section 2").performClick()
+            ui.onNodeWithContentDescription("Lesson 4, Up next").assertIsDisplayed().performClick()
+            ui.onNodeWithText("Start lesson").performClick()
+            ui.waitUntil(5_000) { ui.onNodeWithText("1/6").isDisplayed() }
+            ui.onNodeWithText("Check").assertDoesNotExist()
+            ui.onNode(hasText("A") and hasClickAction()).performClick()
+            ui.onNodeWithText("Continue").assertIsDisplayed()
+            ui.onNodeWithContentDescription("Close lesson").performClick()
+            scenario?.close()
+            scenario = ActivityScenario.launch(MainActivity::class.java)
+            ui.waitUntil(5_000) { ui.onNodeWithContentDescription("Lesson 4, In progress").isDisplayed() }
+            ui.onNodeWithContentDescription("Lesson 4, In progress").performClick()
+            ui.onNodeWithText("Resume lesson").performClick()
+            ui.waitUntil(5_000) { ui.onNodeWithText("Continue").isDisplayed() }
+            ui.onNodeWithText("Continue").assertIsEnabled().performClick()
+            ui.onNodeWithText("2/6").assertIsDisplayed()
+            ui.onNodeWithContentDescription("Close lesson").performClick()
+            ui.onNodeWithText("SECTION 2").performClick()
+            ui.onNodeWithText("Section 1 · 3 × 3 grids").performClick()
+            ui.onNodeWithContentDescription("Lesson 1, Available").assertIsDisplayed().assertIsEnabled()
+        } finally {
+            scenario?.close()
+            scenario = null
+            store.edit().putInt(startKey, previousStart).putString(lessonKey, previousLesson).commit()
+        }
     }
 
     @Test fun numericAnswerAndFocusSurviveKeyboardRoundTrip() {
@@ -181,7 +228,7 @@ class PracticeNavigationTest {
     @Test fun expiredSavedDraftSubmitsAndRestoresItsReview() {
         val exams = ExamStore(context)
         val previous = exams.read()
-        val item = ExamItem("generated", seed = 17)
+        val item = QuestionRef("generated", seed = 17)
         val correct = Generators.question(Course.MATH, item.difficulty, item.seed).correct
         val expired = Exam(
             sections = listOf(ExamSection(Course.MATH, listOf(item), 25 * 60_000L)),

@@ -12,9 +12,17 @@ data class TopicStats(val title: String, val answered: Int, val correct: Int) {
     val accuracy get() = if (answered == 0) null else (correct * 100.0 / answered).roundToInt()
 }
 
-data class CourseProgress(val lessons: Int = 0, val xp: Int = 0) {
+data class CourseProgress(
+    val completed: Set<Int> = emptySet(),
+    val xp: Int = 0,
+    val sectionStart: Int = 0
+) {
+    val nextLesson = maxOf(sectionStart, (completed.maxOrNull() ?: -1) + 1)
+    fun completedIn(section: Int) = (0 until JourneyPlan.LESSONS_PER_SECTION).count {
+        section * JourneyPlan.LESSONS_PER_SECTION + it in completed
+    }
     val level get() = xp / 100 + 1
-    val section get() = JourneyPlan.sectionIndex(lessons) + 1
+    val section get() = JourneyPlan.sectionIndex(nextLesson) + 1
 }
 
 enum class StreakDayStatus { MISSED, PRACTICED, FROZEN }
@@ -84,7 +92,8 @@ class Progress(private val db: PrepDatabase) {
             Course.MATH -> 25_000
             Course.GENERAL -> 40_000
         }
-        val mastered = (store.lessons().filter { it.course == course.name }.maxOfOrNull { it.pathIndex } ?: -1) + 1
+        val mastered = (store.lessons().filter { it.course == course.name && it.pathIndex >= 0 }
+            .distinctBy { it.pathIndex }.size)
         val base = (mastered / 2).coerceAtMost(7)
         (base + when {
             accuracy >= 0.85 && median <= fastThreshold -> 2
@@ -121,7 +130,8 @@ class Progress(private val db: PrepDatabase) {
             }.sortedBy { it.title },
             courses = Course.entries.associateWith { key ->
                 val completed = lessons.filter { it.course == key.name }
-                CourseProgress((completed.maxOfOrNull { it.pathIndex } ?: -1) + 1, completed.sumOf { it.points })
+                CourseProgress(completed.mapNotNull { it.pathIndex.takeIf { value -> value >= 0 } }.toSet(),
+                    completed.sumOf { it.points })
             },
             weekAnswers = lastWeek.size,
             weekCorrect = lastWeek.count { it.correct },

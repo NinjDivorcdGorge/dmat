@@ -3,7 +3,7 @@ package org.dmatprep.practice.data
 import android.content.Context
 import org.dmatprep.practice.domain.Course
 import org.dmatprep.practice.domain.Exam
-import org.dmatprep.practice.domain.ExamItem
+import org.dmatprep.practice.domain.QuestionRef
 import org.dmatprep.practice.domain.ExamSection
 import org.dmatprep.practice.domain.Response
 import org.json.JSONArray
@@ -37,7 +37,7 @@ class ExamStore(context: Context) {
         val json = JSONObject(store.getString("exam", null) ?: return null)
         val sections = json.getJSONArray("sections").objects().map { section ->
             ExamSection(Course.valueOf(section.getString("course")), section.getJSONArray("items").objects().map {
-                ExamItem(it.getString("source"), it.getInt("difficulty"), it.getLong("seed"))
+                QuestionRef(it.getString("source"), it.getInt("difficulty"), it.getLong("seed"))
             }, section.getLong("duration"))
         }
         val answers = json.getJSONObject("responses")

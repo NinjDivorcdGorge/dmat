@@ -1,6 +1,7 @@
 package org.dmatprep.practice
 
 import android.app.Application
+import android.net.Uri
 import android.os.SystemClock
 import android.provider.Settings.Global
 import androidx.compose.runtime.getValue
@@ -8,12 +9,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.dmatprep.practice.ai.ChatAttachment
+import org.dmatprep.practice.ai.ChatMessage
 import org.dmatprep.practice.ai.Credentials
 import org.dmatprep.practice.ai.Model
 import org.dmatprep.practice.ai.Provider
@@ -24,7 +28,7 @@ import org.dmatprep.practice.data.Settings
 import org.dmatprep.practice.data.Snapshot
 import org.dmatprep.practice.domain.Course
 import org.dmatprep.practice.domain.Exam
-import org.dmatprep.practice.domain.ExamItem
+import org.dmatprep.practice.domain.QuestionRef
 import org.dmatprep.practice.domain.ExamSection
 import org.dmatprep.practice.domain.Generators
 import org.dmatprep.practice.domain.JourneyPlan
@@ -38,7 +42,7 @@ import java.time.LocalDate
 import kotlin.coroutines.coroutineContext
 import kotlin.random.Random
 
-enum class Screen { NAME, KEY, HOME, STATS, SETTINGS, BANK, PRACTICE, DRAFT, EXAM, REVIEW }
+enum class Screen { NAME, KEY, HOME, STATS, SETTINGS, CHAT, BANK, PRACTICE, DRAFT, EXAM, REVIEW }
 
 class PrepViewModel(application: Application) : AndroidViewModel(application) {
     private val app = application as PrepApplication
@@ -48,7 +52,19 @@ class PrepViewModel(application: Application) : AndroidViewModel(application) {
         private set
     var screen by mutableStateOf(if (settings.onboarded) Screen.HOME else if (settings.name.isBlank()) Screen.NAME else Screen.KEY)
         private set
-    var credential by mutableStateOf<Credentials?>(null)
+    var savedModels by mutableStateOf<List<Credentials>>(emptyList())
+        private set
+    val credential get() = savedModels.firstOrNull()
+    internal var chatMessages by mutableStateOf<List<ChatMessage>>(emptyList())
+        private set
+    var chatBusy by mutableStateOf(false)
+        private set
+    var chatError by mutableStateOf<String?>(null)
+        private set
+    var chatInput by mutableStateOf("")
+    internal var chatAttachments by mutableStateOf<List<ChatAttachment>>(emptyList())
+        private set
+    var readingAttachment by mutableStateOf(false)
         private set
     var searchCredential by mutableStateOf<SearchCredentials?>(null)
         private set
@@ -61,6 +77,8 @@ class PrepViewModel(application: Application) : AndroidViewModel(application) {
     var bankCourse by mutableStateOf(Course.GENERAL)
         private set
     var practice by mutableStateOf<PracticeSession?>(null)
+        private set
+    var savedLessons by mutableStateOf(app.lessons.saved(settings.course))
         private set
     var exam by mutableStateOf(app.exams.read())
         private set
@@ -78,6 +96,8 @@ class PrepViewModel(application: Application) : AndroidViewModel(application) {
     private var elapsed = 0L
     private var practiceOrigin = Screen.HOME
     private var settingsOrigin = Screen.HOME
+    private var chatOrigin = Screen.HOME
+    private var openChatAfterOnboarding = false
     private var navigationVersion = 0L
     private var lastDay = LocalDate.now()
     private var examQuestionCache = emptyList<List<Question>>()
@@ -85,8 +105,11 @@ class PrepViewModel(application: Application) : AndroidViewModel(application) {
 
     init {
         viewModelScope.launch {
-            val (modelKey, searchKey) = withContext(Dispatchers.IO) { app.credentials.read() to app.credentials.readSearch() }
-            credential = modelKey
+            val (models, searchKey, history) = withContext(Dispatchers.IO) {
+                Triple(app.credentials.readModels(), app.credentials.readSearch(), app.chats.read())
+            }
+            chatMessages = history
+            savedModels = models
             searchCredential = searchKey
             refresh()
             if (settings.onboarded) scheduleBackground()
@@ -111,6 +134,7 @@ class PrepViewModel(application: Application) : AndroidViewModel(application) {
         } else {
             if (screen == Screen.EXAM) saveExamTime()
             elapsed = timeSpent()
+            practice?.let { app.lessons.save(it, elapsed) }
             enteredAt = 0
             idleJob?.cancel()
         }
@@ -128,8 +152,92 @@ class PrepViewModel(application: Application) : AndroidViewModel(application) {
 
     fun closeSettings() = show(settingsOrigin)
 
+    fun openChat() {
+        if (!settings.onboarded) {
+            openChatAfterOnboarding = true
+            return
+        }
+        if (screen != Screen.CHAT) {
+            chatOrigin = if (screen == Screen.SETTINGS || screen == Screen.PRACTICE || screen == Screen.EXAM) Screen.HOME else screen
+            show(Screen.CHAT)
+        }
+    }
+
+    fun closeChat() = show(chatOrigin)
+
+    fun attachToChat(uris: List<Uri>) {
+        val available = 3 - chatAttachments.size
+        if (chatBusy || readingAttachment || available == 0 || uris.isEmpty()) return
+        readingAttachment = true
+        chatError = if (uris.size > available) "Up to three attachments per message." else null
+        viewModelScope.launch {
+            try {
+                for (uri in uris.take(available)) {
+                    try {
+                        chatAttachments = chatAttachments + ChatAttachment.read(app, uri)
+                    } catch (failure: CancellationException) {
+                        throw failure
+                    } catch (failure: Exception) {
+                        chatError = if (failure is IllegalArgumentException) failure.message else "Could not read the attachment."
+                    }
+                }
+            } finally {
+                readingAttachment = false
+            }
+        }
+    }
+
+    internal fun removeChatAttachment(attachment: ChatAttachment) {
+        if (!chatBusy) chatAttachments = chatAttachments - attachment
+    }
+
+    fun sendChat() {
+        val config = credential ?: return
+        val text = chatInput.trim().take(4000)
+        val files = chatAttachments
+        if (chatBusy || readingAttachment || (text.isEmpty() && files.isEmpty())) return
+        chatBusy = true
+        chatError = null
+        val question = text.ifEmpty { "Help me understand the attached material." }
+        val sent = chatMessages + ChatMessage(question, files = files.map { it.name })
+        chatMessages = sent
+        chatInput = ""
+        viewModelScope.launch {
+            try {
+                val reply = app.ai.chat(config, sent, files)
+                chatMessages = (sent + ChatMessage(reply, config.model)).takeLast(60)
+                chatAttachments = emptyList()
+                app.chats.save(chatMessages)
+            } catch (failure: CancellationException) {
+                throw failure
+            } catch (failure: Exception) {
+                chatMessages = sent.dropLast(1)
+                chatInput = text
+                chatError = when {
+                    files.any { it.image } && QuestionClient.message(failure) == "The provider could not complete the request." ->
+                        "This model may not accept images. Switch models or remove the image."
+                    failure is org.json.JSONException || failure.message == "Empty chat reply" -> "The model returned no chat reply."
+                    else -> QuestionClient.message(failure)
+                }
+            } finally {
+                chatBusy = false
+                if (credential?.provider == config.provider) usage = app.ai.usage(config.provider)
+            }
+        }
+    }
+
+    fun clearChat() {
+        if (chatBusy || readingAttachment) return
+        chatMessages = emptyList()
+        chatAttachments = emptyList()
+        chatError = null
+        chatInput = ""
+        app.chats.save(chatMessages)
+    }
+
     fun chooseCourse(course: Course) {
         updateSettings { it.copy(course = course) }
+        savedLessons = app.lessons.saved(course)
         show(Screen.HOME)
     }
 
@@ -149,6 +257,10 @@ class PrepViewModel(application: Application) : AndroidViewModel(application) {
         modelJob?.cancel()
         updateSettings { it.copy(onboarded = true) }
         show(Screen.HOME)
+        if (openChatAfterOnboarding) {
+            openChatAfterOnboarding = false
+            openChat()
+        }
     }
 
     fun updateSettings(update: (Settings) -> Settings) {
@@ -167,18 +279,24 @@ class PrepViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun saveKey(config: Credentials?, after: () -> Unit) {
+    fun selectModel(config: Credentials) {
+        if (config != credential) updateModels(config, resetCooldown = false) {}
+    }
+
+    fun saveKey(config: Credentials?, after: () -> Unit) = updateModels(config, resetCooldown = true, after)
+
+    private fun updateModels(config: Credentials?, resetCooldown: Boolean, after: () -> Unit) {
         if (busy) return
         busy = true
         error = null
         viewModelScope.launch {
             try {
-                withContext(Dispatchers.IO) {
-                    app.credentials.save(config)
-                    if (config != null) app.ai.resetCooldown(config.provider)
+                savedModels = withContext(Dispatchers.IO) {
+                    val models = app.credentials.save(config)
+                    if (config != null && resetCooldown) app.ai.resetCooldown(config.provider)
+                    models
                 }
-                credential = config
-                usage = config?.let { app.ai.usage(it.provider) } ?: Usage(0, 0)
+                usage = credential?.let { app.ai.usage(it.provider) } ?: Usage(0, 0)
                 scheduleBackground()
                 after()
                 queueIdle()
@@ -212,57 +330,112 @@ class PrepViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun jumpToSection(course: Course, section: Int) {
+        if (busy || screen != Screen.HOME || settings.course != course) return
+        if (course == Course.GENERAL && credential == null) return
+        val progress = snapshot.progress(course)
+        if (section !in JourneyPlan.sectionIndex(progress.nextLesson) + 1 until JourneyPlan.visibleSections(progress.nextLesson)) return
+        val target = section * JourneyPlan.LESSONS_PER_SECTION
+        app.lessons.jump(course, target)
+        snapshot = snapshot.copy(courses = snapshot.courses + (course to progress.copy(sectionStart = target)))
+    }
+
     fun startLesson(pathIndex: Int, official: List<Question>? = null) {
         if (busy) return
         val course = official?.firstOrNull()?.course ?: settings.course
         if (official == null && course == Course.GENERAL && credential == null) return
+        val courseProgress = snapshot.progress(course)
+        if (official == null && pathIndex !in 0..courseProgress.nextLesson) return
         val origin = navigationVersion
         busy = true
         viewModelScope.launch {
             try {
-                val index = pathIndex.coerceAtLeast(0)
-                val difficulty = app.progress.difficulty(course)
-                var fallback: String? = null
-                val questions = official ?: if (course == Course.GENERAL) {
-                    val aiQuestions = app.ai.takeCached(2)
-                    val pdf = bank.questions(Course.GENERAL)
-                    val unavailable = credential?.provider?.let(app.ai::fallbackMessage)
-                    if (unavailable != null || aiQuestions.isEmpty()) {
-                        val source = if (aiQuestions.isEmpty()) "Using the PDF bank." else "Using cached questions and the PDF bank."
-                        fallback = listOfNotNull(unavailable, source).joinToString(" ")
-                    }
-                    JourneyPlan.generalBookletQuestions(index, pdf, JourneyPlan.QUESTIONS_PER_LESSON - aiQuestions.size) +
-                        aiQuestions
-                } else {
-                    withContext(Dispatchers.Default) {
-                        JourneyPlan.coreQuestions(course, index, difficulty).map { question ->
-                            Generators.question(course, question.difficulty, Random.nextLong(), question.lessonIndex)
-                        }
-                    }
+                val restored = if (official == null) withContext(Dispatchers.Default) {
+                    app.lessons.restore(course, pathIndex) { ref -> practiceQuestion(course, ref) }
+                } else null
+                val (lesson, savedTime) = restored ?: (
+                    createPractice(course, pathIndex, official, pathIndex !in courseProgress.completed) to 0L
+                )
+                if (navigationVersion != origin) return@launch
+                if (lesson.checked) {
+                    recordPractice(lesson)
+                    refresh()
                 }
                 if (navigationVersion != origin) return@launch
                 if (screen != Screen.PRACTICE) practiceOrigin = screen
-                val courseProgress = snapshot.progress(course)
-                practice = PracticeSession(
-                    course, questions, pathIndex, official != null, courseProgress.level, snapshot.streak,
-                    sourceMessage = fallback, previousLessons = courseProgress.lessons
-                )
+                practice = lesson
                 restartClock()
+                elapsed = savedTime
+                app.lessons.save(lesson, elapsed)
+                savedLessons = app.lessons.saved(settings.course)
                 show(Screen.PRACTICE)
+            } catch (failure: CancellationException) {
+                throw failure
+            } catch (failure: Exception) {
+                if (navigationVersion == origin) error = "Could not open this lesson."
             } finally {
                 busy = false
             }
         }
     }
 
+    private suspend fun createPractice(
+        course: Course, pathIndex: Int, official: List<Question>?, firstCompletion: Boolean
+    ): PracticeSession {
+        var fallback: String? = null
+        val refs: List<QuestionRef>
+        val questions = when {
+            official != null -> {
+                refs = emptyList()
+                official
+            }
+            course == Course.GENERAL -> {
+                val cached = app.ai.takeCached(2)
+                val unavailable = credential?.provider?.let(app.ai::fallbackMessage)
+                if (unavailable != null || cached.size < 2) {
+                    val source = if (cached.isEmpty()) "Using the PDF bank." else "Using cached questions and the PDF bank."
+                    fallback = listOfNotNull(unavailable, source).joinToString(" ")
+                }
+                val bankQuestions = JourneyPlan.generalBookletQuestions(
+                    pathIndex, bank.questions(course), JourneyPlan.QUESTIONS_PER_LESSON - cached.size)
+                (bankQuestions + cached).also { refs = it.map { question -> QuestionRef(question.id) } }
+            }
+            else -> {
+                refs = JourneyPlan.coreQuestions(course, pathIndex, app.progress.difficulty(course)).map {
+                    QuestionRef("generated", it.difficulty, Random.nextLong(), it.lessonIndex)
+                }
+                withContext(Dispatchers.Default) { refs.map { practiceQuestion(course, it) } }
+            }
+        }
+        return PracticeSession(course, questions, pathIndex, official != null,
+            snapshot.progress(course).level, snapshot.streak, sourceMessage = fallback,
+            firstCompletion = firstCompletion, questionRefs = refs)
+    }
+
+    private suspend fun practiceQuestion(course: Course, ref: QuestionRef): Question = when {
+        ref.source == "generated" -> Generators.question(course, ref.difficulty, ref.seed, ref.lesson)
+        ref.source.startsWith("ai-") -> app.ai.cachedQuestion(ref.source)
+        else -> bank.get(ref.source)
+    }
+
+    private suspend fun recordPractice(lesson: PracticeSession) {
+        val response = lesson.answers[lesson.index]
+        app.progress.record("${lesson.id}:${lesson.index}", lesson.question,
+            if (lesson.fromBank) "pdf" else "practice", response.time, lesson.question.accepts(response.values))
+    }
+
     fun practiceAnswer(values: List<String>) {
         val lesson = practice ?: return
-        if (!lesson.checked) practice = lesson.copy(current = values)
+        if (busy || lesson.checked || lesson.current == values) return
+        val updated = lesson.copy(current = values)
+        practice = updated
+        if (!updated.question.requiresNumericInput && updated.hasCompleteAnswer) checkPractice()
+        else app.lessons.save(updated, timeSpent())
     }
 
     fun checkPractice() {
         val lesson = practice ?: return
-        if (busy || lesson.checked || lesson.current.count { it.isNotBlank() } != lesson.question.correct.size) return
+        if (busy || lesson.checked || !lesson.hasCompleteAnswer) return
         busy = true
         val response = Response(lesson.current, timeSpent())
         val correct = lesson.question.accepts(response.values)
@@ -282,11 +455,12 @@ class PrepViewModel(application: Application) : AndroidViewModel(application) {
             answers = answers, warning = warning, combo = combo,
             bestCombo = maxOf(lesson.bestCombo, combo), lostCombo = !correct && lesson.combo >= 2
         )
-        practice = result.copy(comboBonus = lesson.comboBonus + (result.multiplier - 1) * 5)
+        val checked = result.copy(comboBonus = lesson.comboBonus + (result.multiplier - 1) * 5)
+        practice = checked
+        app.lessons.save(checked, response.time)
         viewModelScope.launch {
             try {
-                app.progress.record("${lesson.id}:${lesson.index}", lesson.question,
-                    if (lesson.fromBank) "pdf" else "practice", response.time, correct)
+                recordPractice(checked)
                 refresh()
             } finally {
                 busy = false
@@ -298,8 +472,10 @@ class PrepViewModel(application: Application) : AndroidViewModel(application) {
         val lesson = practice ?: return
         if (busy || !lesson.checked || lesson.finished) return
         if (lesson.index < lesson.questions.lastIndex) {
-            practice = lesson.copy(index = lesson.index + 1, current = emptyList(), warning = null, lostCombo = false)
+            val next = lesson.copy(index = lesson.index + 1, current = emptyList(), warning = null, lostCombo = false)
+            practice = next
             restartClock()
+            app.lessons.save(next, 0)
             return
         }
         busy = true
@@ -307,6 +483,8 @@ class PrepViewModel(application: Application) : AndroidViewModel(application) {
             try {
                 if (!lesson.fromBank) app.progress.finishLesson(lesson.id, lesson.course, lesson.xp, lesson.pathIndex)
                 refresh()
+                app.lessons.clear(lesson)
+                savedLessons = app.lessons.saved(settings.course)
                 practice = lesson.copy(finished = true)
             } finally {
                 busy = false
@@ -316,11 +494,12 @@ class PrepViewModel(application: Application) : AndroidViewModel(application) {
 
     fun continuePractice() {
         val lesson = practice ?: return
-        if (!busy && lesson.finished && !lesson.fromBank) startLesson(snapshot.progress(lesson.course).lessons)
+        if (!busy && lesson.finished && !lesson.fromBank) startLesson(snapshot.progress(lesson.course).nextLesson)
     }
 
     fun exitPractice() {
         if (busy) return
+        practice?.let { app.lessons.save(it, timeSpent()) }
         practice = null
         show(practiceOrigin)
     }
@@ -335,13 +514,13 @@ class PrepViewModel(application: Application) : AndroidViewModel(application) {
                     val courses = course?.let(::listOf) ?: listOf(Course.FIGURES, Course.MATH, Course.LATIN, Course.GENERAL)
                     Exam(courses.map { key ->
                         if (key == Course.GENERAL) {
-                            ExamSection(key, bank.questions(key).map { ExamItem(it.id) }, 90 * 60_000L)
+                            ExamSection(key, bank.questions(key).map { QuestionRef(it.id) }, 90 * 60_000L)
                         } else {
                             val minimum = if (key == Course.LATIN) 1 else 0
                             val exercises = bank.sets(key).filterNot { it.title.contains("example", ignoreCase = true) }
-                                .flatMap { it.questions }.map { ExamItem(it.id) }.take(20)
+                                .flatMap { it.questions }.map { QuestionRef(it.id) }.take(20)
                             val additional = List(20 - exercises.size) { index ->
-                                ExamItem("generated", (index / 3).coerceAtLeast(minimum), Random.nextLong())
+                                QuestionRef("generated", (index / 3).coerceAtLeast(minimum), Random.nextLong())
                             }
                             ExamSection(key, exercises + additional, 25 * 60_000L)
                         }
@@ -507,7 +686,11 @@ class PrepViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private suspend fun refresh() {
-        snapshot = app.progress.snapshot()
+        val progress = app.progress.snapshot()
+        val starts = app.lessons.starts()
+        snapshot = progress.copy(courses = progress.courses.mapValues { (course, state) ->
+            state.copy(sectionStart = starts.getValue(course))
+        })
         courseStats = app.progress.snapshot(settings.course)
         credential?.let { usage = app.ai.usage(it.provider) }
         StudyWidget.publish(app, snapshot)

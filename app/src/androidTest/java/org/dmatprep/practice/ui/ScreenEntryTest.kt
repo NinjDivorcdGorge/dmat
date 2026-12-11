@@ -47,14 +47,28 @@ class ScreenEntryTest {
         assertEquals(0f, left(), 0.5f)
     }
 
-    @Test fun bottomTabsAndDraftExamSnapWithMotionEnabled() {
+    @Test fun bottomTabsAndSettingsAnimateWithDraftExamStill() {
         val screen = mutableStateOf(Screen.HOME)
         showScreen(screen, reducedMotion = false)
 
-        for (destination in listOf(Screen.STATS, Screen.DRAFT, Screen.EXAM, Screen.REVIEW, Screen.DRAFT)) {
+        change(screen, Screen.STATS)
+        assertTrue(left() > 0f)
+        ui.mainClock.advanceTimeBy(200)
+        change(screen, Screen.DRAFT)
+        assertTrue(left() < 0f)
+        ui.mainClock.advanceTimeBy(200)
+
+        for (destination in listOf(Screen.EXAM, Screen.REVIEW, Screen.DRAFT)) {
             change(screen, destination)
             assertEquals(0f, left(), 0.5f)
         }
+        change(screen, Screen.SETTINGS)
+        assertTrue(top() > 0f)
+        ui.mainClock.advanceTimeBy(240)
+        change(screen, Screen.DRAFT)
+        assertTrue(top() < 0f)
+        ui.mainClock.advanceTimeBy(240)
+        assertEquals(0f, top(), 0.5f)
     }
 
     @Test fun reducedMotionSkipsPracticeSlideInBothDirections() {
@@ -65,6 +79,10 @@ class ScreenEntryTest {
         assertEquals(0f, left(), 0.5f)
         change(screen, Screen.HOME)
         assertEquals(0f, left(), 0.5f)
+        change(screen, Screen.STATS)
+        assertEquals(0f, left(), 0.5f)
+        change(screen, Screen.SETTINGS)
+        assertEquals(0f, top(), 0.5f)
     }
 
     @Test fun currentLessonPulsesAfterRestAndClearsWhenInterrupted() {
@@ -101,6 +119,8 @@ class ScreenEntryTest {
         ui.runOnUiThread { screen.value = destination }
         ui.mainClock.advanceTimeByFrame()
     }
+
+    private fun top() = ui.onNodeWithTag("screen").fetchSemanticsNode().positionInRoot.y
 
     private fun left() = ui.onNodeWithTag("screen").fetchSemanticsNode().positionInRoot.x
 }

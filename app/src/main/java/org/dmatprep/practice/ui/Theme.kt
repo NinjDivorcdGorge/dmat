@@ -37,10 +37,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.dmatprep.practice.R
 import org.dmatprep.practice.data.ColorMode
 import org.dmatprep.practice.data.Settings
 import org.dmatprep.practice.domain.Course
@@ -91,6 +93,14 @@ private fun mix(face: Color, ink: Color, amount: Float) =
     androidx.compose.ui.graphics.lerp(face, if (ink.red > .5f) Color.Black else ink, amount)
 
 internal val LocalDraft = staticCompositionLocalOf { false }
+private val StudyFont = FontFamily(
+    Font(R.font.nunito_regular, FontWeight.Normal),
+    Font(R.font.nunito_semibold, FontWeight.SemiBold),
+    Font(R.font.nunito_bold, FontWeight.Bold),
+    Font(R.font.nunito_extrabold, FontWeight.ExtraBold)
+)
+private val StudyDefaults = Typography()
+
 
 @Composable
 fun PrepTheme(settings: Settings, draft: Boolean, content: @Composable () -> Unit) {
@@ -100,7 +110,7 @@ fun PrepTheme(settings: Settings, draft: Boolean, content: @Composable () -> Uni
         dark -> if (draft) DarkDraft else Dark
         else -> if (draft) LightDraft else Light
     }
-    val family = FontFamily.SansSerif
+    val family = if (draft) FontFamily.SansSerif else StudyFont
     val fonts = Typography(
         displaySmall = TextStyle(fontFamily = family, fontWeight = FontWeight.ExtraBold, fontSize = 42.sp, lineHeight = 45.sp, letterSpacing = (-1.6).sp),
         headlineLarge = TextStyle(fontFamily = family, fontWeight = FontWeight.Bold, fontSize = 32.sp, lineHeight = 36.sp, letterSpacing = (-0.9).sp),
@@ -110,7 +120,13 @@ fun PrepTheme(settings: Settings, draft: Boolean, content: @Composable () -> Uni
         bodyLarge = TextStyle(fontFamily = family, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 24.sp),
         bodyMedium = TextStyle(fontFamily = family, fontWeight = FontWeight.Normal, fontSize = 14.sp, lineHeight = 20.sp),
         labelLarge = TextStyle(fontFamily = family, fontWeight = FontWeight.Bold, fontSize = 14.sp, lineHeight = 18.sp),
-        labelMedium = TextStyle(fontFamily = family, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, lineHeight = 16.sp)
+        labelMedium = TextStyle(fontFamily = family, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, lineHeight = 16.sp),
+        displayLarge = if (draft) StudyDefaults.displayLarge else StudyDefaults.displayLarge.copy(fontFamily = family),
+        displayMedium = if (draft) StudyDefaults.displayMedium else StudyDefaults.displayMedium.copy(fontFamily = family),
+        headlineSmall = if (draft) StudyDefaults.headlineSmall else StudyDefaults.headlineSmall.copy(fontFamily = family),
+        titleSmall = if (draft) StudyDefaults.titleSmall else StudyDefaults.titleSmall.copy(fontFamily = family),
+        bodySmall = if (draft) StudyDefaults.bodySmall else StudyDefaults.bodySmall.copy(fontFamily = family),
+        labelSmall = if (draft) StudyDefaults.labelSmall else StudyDefaults.labelSmall.copy(fontFamily = family)
     )
     val shapes = if (draft) Shapes(
         small = RoundedCornerShape(5.dp), medium = RoundedCornerShape(8.dp), large = RoundedCornerShape(10.dp)

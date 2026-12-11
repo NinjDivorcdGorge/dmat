@@ -22,17 +22,19 @@ data class PracticeSession(
     val warning: String? = null,
     val sourceMessage: String? = null,
     val finished: Boolean = false,
-    val previousLessons: Int = 0
+    val firstCompletion: Boolean = false,
+    val questionRefs: List<QuestionRef> = emptyList()
 ) {
     val question get() = questions[index]
     val checked get() = answers.size > index
+    val hasCompleteAnswer get() = current.size == question.correct.size && current.all { it.isNotBlank() }
     val correct get() = answers.withIndex().count { (index, answer) -> questions[index].accepts(answer.values) }
     val multiplier get() = (1 + combo / 2).coerceAtMost(4)
     val xp get() = correct * 5 + answers.size * 2 + comboBonus
 }
 
-data class ExamItem(val source: String, val difficulty: Int = 0, val seed: Long = 0)
-data class ExamSection(val course: Course, val items: List<ExamItem>, val duration: Long)
+data class QuestionRef(val source: String, val difficulty: Int = 0, val seed: Long = 0, val lesson: Int = 0)
+data class ExamSection(val course: Course, val items: List<QuestionRef>, val duration: Long)
 
 data class Exam(
     val sections: List<ExamSection>,

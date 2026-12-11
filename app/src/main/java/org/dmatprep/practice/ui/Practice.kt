@@ -189,7 +189,7 @@ internal fun PracticeScreen(model: PrepViewModel) {
                 }
                 if (hasPad && inlinePad) keypad()
             }
-            HorizontalDivider(color = palette.outlineVariant)
+            if (checked || numbers.isNotEmpty()) HorizontalDivider(color = palette.outlineVariant)
             val feedbackColor = if (correct) palette.tertiaryContainer else palette.errorContainer
             val feedbackInk = if (correct) palette.onTertiaryContainer else palette.onErrorContainer
             Column(Modifier.fillMaxWidth().background(if (checked) feedbackColor else palette.surface)) {
@@ -219,28 +219,30 @@ internal fun PracticeScreen(model: PrepViewModel) {
                         session.warning?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = feedbackInk) }
                     }
                 }
-                val label = when {
-                    !checked -> "Check"
-                    session.index == session.questions.lastIndex -> "Finish"
-                    else -> "Continue"
-                }
-                Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    if (numbers.isNotEmpty() && !checked) {
-                        PracticeKeyboardToggle(nativeInput) {
-                            if (nativeInput) {
-                                keyboard?.hide()
-                                focus.clearFocus()
-                            }
-                            nativeInput = !nativeInput
-                        }
+                if (checked || numbers.isNotEmpty()) {
+                    val label = when {
+                        !checked -> "Check"
+                        session.index == session.questions.lastIndex -> "Finish"
+                        else -> "Continue"
                     }
-                    Primary(label, {
-                        focus.clearFocus()
-                        keyboard?.hide()
-                        if (checked) model.nextPractice() else model.checkPractice()
-                    }, Modifier.weight(1f),
-                        enabled = !model.busy && (checked || session.current.count { it.isNotBlank() } == session.question.correct.size))
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        if (numbers.isNotEmpty() && !checked) {
+                            PracticeKeyboardToggle(nativeInput) {
+                                if (nativeInput) {
+                                    keyboard?.hide()
+                                    focus.clearFocus()
+                                }
+                                nativeInput = !nativeInput
+                            }
+                        }
+                        Primary(label, {
+                            focus.clearFocus()
+                            keyboard?.hide()
+                            if (checked) model.nextPractice() else model.checkPractice()
+                        }, Modifier.weight(1f),
+                            enabled = !model.busy && (checked || session.hasCompleteAnswer))
+                    }
                 }
             }
         }
@@ -283,8 +285,7 @@ private fun LessonComplete(model: PrepViewModel, lesson: PracticeSession) {
     }
     val progress = model.snapshot.progress(lesson.course)
     val levelUp = !lesson.fromBank && progress.level > lesson.previousLevel
-    val checkpoint = lesson.pathIndex == lesson.previousLessons &&
-        JourneyPlan.isCheckpoint(lesson.pathIndex) && progress.lessons > lesson.previousLessons
+    val checkpoint = !lesson.fromBank && lesson.firstCompletion && JourneyPlan.isCheckpoint(lesson.pathIndex)
     FeedbackEffect(if (checkpoint) Cue.CHECKPOINT else Cue.COMPLETE, lesson.id)
     val streak = model.snapshot.streak
     val milestone = streak > lesson.previousStreak && (streak == 3 || streak % 7 == 0)

@@ -55,9 +55,12 @@ data class Question(
     val explanation: String,
     val source: QuestionSource? = null
 ) {
+    val requiresNumericInput: Boolean
+        get() = body is Body.Equations || (body is Body.Pdf && body.input is PdfInput.Numbers)
+
     fun accepts(answer: List<String>): Boolean = when {
         answer.size != correct.size -> false
-        body is Body.Equations || (body is Body.Pdf && body.input is PdfInput.Numbers) ->
+        requiresNumericInput ->
             answer.map { it.toIntOrNull() } == correct.map { it.toInt() }
         else -> answer == correct
     }

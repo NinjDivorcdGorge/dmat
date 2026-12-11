@@ -47,6 +47,59 @@ class QuestionClient(context: Context, private val db: PrepDatabase, private val
         state.edit().remove("retry-" + provider.name).remove("message-" + provider.name).apply()
     }
 
+    internal suspend fun chat(
+        config: Credentials, messages: List<ChatMessage>, attachments: List<ChatAttachment>
+    ): String = withContext(Dispatchers.IO) {
+        queue.withLock {
+            val history = messages.takeLast(17)
+            val tutor = "You are a study tutor. Explain reasoning clearly and say when you are unsure."
+            val reply = if (config.provider == Provider.GEMINI) {
+                val contents = JSONArray(history.mapIndexed { index, message ->
+                    val parts = textPart(message.text)
+                    if (index == history.lastIndex) for (attachment in attachments) {
+                        parts.put(if (attachment.image) JSONObject().put("inline_data", JSONObject()
+                            .put("mime_type", attachment.mime).put("data", attachment.content))
+                        else JSONObject().put("text", "${attachment.name}\n${attachment.content}"))
+                    }
+                    JSONObject().put("role", if (message.model == null) "user" else "model").put("parts", parts)
+                })
+                val body = JSONObject().put("contents", contents)
+                    .put("system_instruction", JSONObject().put("parts", textPart(tutor)))
+                    .put("generationConfig", JSONObject().put("maxOutputTokens", 4096))
+                val parts = call(config.provider, config.key, "/" + config.model + ":generateContent", body)
+                    .getJSONArray("candidates").getJSONObject(0).getJSONObject("content").getJSONArray("parts")
+                (0 until parts.length()).map { parts.getJSONObject(it) }
+                    .filterNot { it.optBoolean("thought") }.joinToString("") { it.optString("text") }
+            } else {
+                val turns = JSONArray().put(JSONObject().put("role", "system").put("content", tutor))
+                history.forEachIndexed { index, message ->
+                    val data: Any = if (index != history.lastIndex || attachments.isEmpty()) message.text
+                    else {
+                        val text = listOf(message.text) + attachments.filterNot { it.image }.map { "${it.name}\n${it.content}" }
+                        val images = attachments.filter { it.image }
+                        if (images.isEmpty()) text.joinToString("\n\n") else {
+                            val parts = JSONArray().put(JSONObject().put("type", "text").put("text", text.joinToString("\n\n")))
+                            for (image in images) parts.put(JSONObject().put("type", "image_url").put("image_url", JSONObject()
+                                .put("url", "data:${image.mime};base64,${image.content}")))
+                            parts
+                        }
+                    }
+                    turns.put(JSONObject().put("role", if (message.model == null) "user" else "assistant").put("content", data))
+                }
+                val body = JSONObject().put("model", config.model).put("messages", turns)
+                    .put("max_tokens", 4096).put("stream", false)
+                if (config.provider == Provider.OPENROUTER && config.model.endsWith(":free")) {
+                    body.put("provider", JSONObject().put("max_price", JSONObject().put("prompt", 0).put("completion", 0)))
+                }
+                call(config.provider, config.key, "/chat/completions", body)
+                    .getJSONArray("choices").getJSONObject(0).getJSONObject("message").optString("content")
+            }
+            reply.trim().takeIf { it.isNotEmpty() && it != "null" } ?: throw IOException("Empty chat reply")
+        }
+    }
+
+    private fun textPart(text: String) = JSONArray().put(JSONObject().put("text", text))
+
     suspend fun models(provider: Provider, key: String): List<Model> = withContext(Dispatchers.IO) {
         queue.withLock {
             val list = mutableListOf<Model>()
@@ -118,6 +171,11 @@ class QuestionClient(context: Context, private val db: PrepDatabase, private val
         result
     }
 
+    internal suspend fun cachedQuestion(id: String): Question = withContext(Dispatchers.IO) {
+        val entry = requireNotNull(store.cachedQuestion(id))
+        decode(entry.id, JSONObject(entry.payload))
+    }
+
     suspend fun buffer() = withContext(Dispatchers.IO) {
         queue.withLock {
             val config = credentials.read() ?: return@withLock
@@ -152,9 +210,9 @@ class QuestionClient(context: Context, private val db: PrepDatabase, private val
                 if (credentials.read() != config) return@withLock
                 val raw = generate(config, request, schema, "submit_questions")
                 val items = JSONObject(raw).getJSONArray("questions")
-                require(items.length() in 1..assigned.size)
+                require(items.length() > 0)
                 val usedTopics = mutableSetOf<GeneralTopic>()
-                val entries = (0 until items.length()).mapNotNull { index ->
+                val entries = (0 until minOf(items.length(), assigned.size * 2)).mapNotNull { index ->
                     runCatching {
                         val item = items.getJSONObject(index)
                         val title = item.getString("topic")
@@ -181,9 +239,10 @@ class QuestionClient(context: Context, private val db: PrepDatabase, private val
                     }.getOrNull()
                 }
                 require(entries.isNotEmpty())
-                if (credentials.read() != config) return@withLock
                 store.addQuestions(entries)
-                state.edit().remove("message-" + config.provider.name).apply()
+                if (credentials.read() != config) return@withLock
+                state.edit().putString("message-" + config.provider.name,
+                    if (entries.size < assigned.size) "Only part of the AI question batch was available." else null).apply()
             } catch (failure: Exception) {
                 if (failure is kotlinx.coroutines.CancellationException) throw failure
                 if (credentials.read() != config) return@withLock

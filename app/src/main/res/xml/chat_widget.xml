@@ -1,0 +1,6 @@
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="125dp"
+    android:minHeight="48dp"
+    android:initialLayout="@layout/chat_widget"
+    android:resizeMode="horizontal"
+    android:widgetCategory="home_screen" />

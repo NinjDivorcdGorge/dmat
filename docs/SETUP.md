@@ -6,7 +6,9 @@ Core practice, the bundled PDF bank, and Draft work without a key. Choose one pr
 
 1. Open dMAT Prep and enter your name.
 2. Choose Gemini, OpenRouter, or NVIDIA NIM and paste that provider's key. Tap **Find models**, select a model, then tap **Continue**. Use **Skip** to begin without a key.
-3. To add or change a model key later, open the Settings button in the upper right and choose **API key**. For optional web search, open **Web grounding → Add search key** in the same panel after saving your model key.
+3. To add or change a model key later, open the Settings button in the upper right and choose **AI models**. Use **Add model** to save another model and **Active model** to switch. For optional web search, open **Web grounding → Add search key** in the same panel after saving your model key.
+
+Open **Study chat** from the Practice toolbar or add its widget from the Android launcher. Your conversation stays available when you switch models. Sending a message includes recent chat history in the request to the selected provider.
 
 Open the section list on a lesson path to reach the **PDF bank**. It is also linked from the locked General screen.
 

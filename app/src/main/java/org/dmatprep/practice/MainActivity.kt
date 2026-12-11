@@ -1,5 +1,6 @@
 package org.dmatprep.practice
 
+import android.content.Intent
 import android.os.Bundle
 import android.os.Build
 import androidx.activity.ComponentActivity
@@ -21,6 +22,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge(navigationBarStyle = SystemBarStyle.auto(
             android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT
         ))
+        if (savedInstanceState == null && intent.action == OPEN_CHAT) model.openChat()
         setContent {
             val systemDark = isSystemInDarkTheme()
             val color = model.settings.color
@@ -37,6 +39,12 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.action == OPEN_CHAT) model.openChat()
+    }
+
     override fun onStart() {
         super.onStart()
         model.foreground(true)
@@ -45,5 +53,9 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         model.foreground(false)
         super.onStop()
+    }
+
+    companion object {
+        internal const val OPEN_CHAT = "org.dmatprep.practice.OPEN_CHAT"
     }
 }

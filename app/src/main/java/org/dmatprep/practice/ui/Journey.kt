@@ -17,6 +17,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -42,6 +43,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.SmallFloatingActionButton
@@ -78,6 +80,7 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -97,36 +100,54 @@ import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.dmatprep.practice.PrepViewModel
 import org.dmatprep.practice.Screen
+import org.dmatprep.practice.data.CourseProgress
 import org.dmatprep.practice.domain.Course
 import org.dmatprep.practice.domain.JourneyPlan
 import kotlin.coroutines.coroutineContext
 
 internal val SlideEase = CubicBezierEasing(.22f, .75f, .25f, 1f)
 internal val CoursePickerScrim = Color.Black.copy(alpha = .55f)
+private val examScreens = setOf(Screen.EXAM, Screen.REVIEW)
+internal val homeTabs = listOf(Screen.HOME, Screen.DRAFT, Screen.STATS)
 
 @Composable
 internal fun ScreenEntry(screen: Screen, still: Boolean, content: @Composable () -> Unit) {
     val previous = remember { mutableStateOf(screen) }
     val prior = remember(screen) { previous.value }
-    val tabChange = screen.hasBottomBar() && prior.hasBottomBar()
-    val examChange = screen == Screen.EXAM || screen == Screen.REVIEW || prior == Screen.EXAM || prior == Screen.REVIEW
-    val static = still || examChange || tabChange || prior == screen
+    val tabs = screen.hasBottomBar() && prior.hasBottomBar()
+    val settings = screen == Screen.SETTINGS || prior == Screen.SETTINGS
+    val exam = screen in examScreens || prior in examScreens
+    val static = still || exam || prior == screen
     val back = screen == Screen.NAME || prior == Screen.PRACTICE || prior == Screen.SETTINGS ||
         (screen == Screen.HOME && prior != Screen.KEY)
-    val direction = if (back) -1 else 1
+    val direction = if (tabs) {
+        if (homeTabs.indexOf(screen) > homeTabs.indexOf(prior)) 1 else -1
+    } else if (back) -1 else 1
     val entry = remember(screen) { Animatable(if (static) 1f else 0f) }
     LaunchedEffect(screen, static) {
         previous.value = screen
-        if (static) entry.snapTo(1f) else entry.animateTo(1f, tween(200, easing = SlideEase))
+        if (static) entry.snapTo(1f) else entry.animateTo(1f, tween(
+            if (settings) 220 else if (tabs) 180 else 200, easing = SlideEase
+        ))
     }
-    val frame = Modifier.fillMaxSize()
-    Box(if (static) frame else frame.graphicsLayer {
-        translationX = direction * size.width * .06f * (1f - entry.value)
-    }) { content() }
+    val rtl = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1
+    val frame = Modifier.fillMaxSize().clipToBounds()
+    Box(frame) {
+        Box(if (static) Modifier.fillMaxSize() else Modifier.fillMaxSize().graphicsLayer {
+            val distance = 1f - entry.value
+            if (settings) {
+                translationY = (if (screen == Screen.SETTINGS) 16.dp else (-10).dp).toPx() * distance
+            } else {
+                translationX = rtl * direction * (if (tabs) 18.dp.toPx() else size.width * .06f) * distance
+            }
+            if (tabs || settings) alpha = 1f - .30f * distance
+        }) { content() }
+    }
 }
 
 @Composable
@@ -135,13 +156,25 @@ internal fun RaisedControl(
     shape: Shape, depth: Dp, role: Role = Role.Button, interaction: MutableInteractionSource? = null,
     content: @Composable BoxScope.() -> Unit
 ) {
-    val source = if (enabled) interaction ?: remember { MutableInteractionSource() } else null
+    val source = interaction ?: if (enabled) remember { MutableInteractionSource() } else null
     val still = LocalPrepSettings.current.reducedMotion
     val travel = if (source != null && !still) {
-        val pressed by source.collectIsPressedAsState()
-        animateFloatAsState(if (pressed) 1f else 0f,
-            if (pressed) tween(100, easing = SlideEase) else spring(dampingRatio = .82f, stiffness = 850f),
-            label = "Press depth")
+        val depthFraction = remember(source) { Animatable(0f) }
+        LaunchedEffect(source) {
+            if (coroutineContext[MotionDurationScale]?.scaleFactor == 0f) return@LaunchedEffect
+            source.interactions.collectLatest { event ->
+                when (event) {
+                    is PressInteraction.Press -> depthFraction.animateTo(1f, tween(100, easing = SlideEase))
+                    is PressInteraction.Release -> {
+                        if (depthFraction.value < .45f) depthFraction.snapTo(.45f)
+                        depthFraction.animateTo(0f, spring(dampingRatio = .78f, stiffness = 720f))
+                    }
+                    is PressInteraction.Cancel -> depthFraction.animateTo(0f, tween(100, easing = SlideEase))
+                    else -> Unit
+                }
+            }
+        }
+        depthFraction.asState()
     } else null
     Box(modifier.clip(shape).background(lip).clickable(source, indication = null, enabled = enabled, role = role, onClick = onClick)) {
         val faceMotion = if (travel == null) Modifier else Modifier.graphicsLayer { translationY = travel.value * depth.toPx() }
@@ -177,6 +210,10 @@ internal fun JourneyHome(model: PrepViewModel, states: SaveableStateHolder, swit
                 StreakFlame(Modifier.size(20.dp))
                 Text(" ${model.snapshot.streak}")
             }
+            IconButton(onClick = model::openChat, enabled = !switcher,
+                modifier = Modifier.semantics { contentDescription = "Study chat" }) {
+                NavIcon(Screen.CHAT, palette.onSurfaceVariant)
+            }
             SettingsButton({ model.show(Screen.SETTINGS) }, enabled = !switcher)
         }
         HorizontalDivider()
@@ -192,8 +229,15 @@ internal fun JourneyHome(model: PrepViewModel, states: SaveableStateHolder, swit
                             ActionRow("PDF bank") { model.openBank(Course.GENERAL) }
                         }
                     } else {
-                        JourneyPath(course, model.snapshot.progress(course).lessons, model.busy, switcher,
-                            openBank = { model.openBank(course) }, start = { model.startLesson(it) })
+                        Column(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
+                            model.error?.let {
+                                Text(it, Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                                    color = palette.error, style = MaterialTheme.typography.bodyMedium)
+                            }
+                            JourneyPath(course, model.snapshot.progress(course), model.savedLessons, model.busy, switcher,
+                                openBank = { model.openBank(course) }, start = { model.startLesson(it) },
+                                jump = { model.jumpToSection(course, it) })
+                        }
                     }
                 }
             }
@@ -236,9 +280,9 @@ internal fun JourneyHome(model: PrepViewModel, states: SaveableStateHolder, swit
                                 }
                             }
                             if (course != Course.GENERAL || model.credential != null) {
-                                val completed = model.snapshot.progress(course).lessons
-                                val section = JourneyPlan.sectionIndex(completed)
-                                val count = completed % JourneyPlan.LESSONS_PER_SECTION
+                                val progress = model.snapshot.progress(course)
+                                val section = JourneyPlan.sectionIndex(progress.nextLesson)
+                                val count = progress.completedIn(section)
                                 Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp),
                                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                     Text("Section ${section + 1}", style = MaterialTheme.typography.labelMedium)
@@ -258,21 +302,22 @@ internal fun JourneyHome(model: PrepViewModel, states: SaveableStateHolder, swit
 
 @Composable
 private fun JourneyPath(
-    course: Course, completed: Int, busy: Boolean, covered: Boolean, openBank: () -> Unit, start: (Int) -> Unit
+    course: Course, progress: CourseProgress, saved: Set<Int>, busy: Boolean, covered: Boolean,
+    openBank: () -> Unit, start: (Int) -> Unit, jump: (Int) -> Unit
 ) {
     val still = LocalPrepSettings.current.reducedMotion
     val scope = rememberCoroutineScope()
     val lessonsPerSection = JourneyPlan.LESSONS_PER_SECTION
     val rowsPerSection = lessonsPerSection + 1
-    val completedSections = JourneyPlan.sectionIndex(completed)
-    val state = rememberLazyListState(initialFirstVisibleItemIndex = completedSections * rowsPerSection)
-    var lastCompleted by rememberSaveable { mutableIntStateOf(completed) }
+    val activeSection = JourneyPlan.sectionIndex(progress.nextLesson)
+    val state = rememberLazyListState(initialFirstVisibleItemIndex = activeSection * rowsPerSection)
+    var lastActive by rememberSaveable { mutableIntStateOf(progress.nextLesson) }
     var selection by remember { mutableStateOf<Int?>(null) }
     var sections by remember { mutableStateOf(false) }
     val visibleSection by remember { derivedStateOf { state.firstVisibleItemIndex / rowsPerSection } }
     val palette = MaterialTheme.colorScheme
-    val sectionCount = JourneyPlan.visibleSections(completed)
-    val activeItem = completed + completedSections + 1
+    val sectionCount = JourneyPlan.visibleSections(progress.nextLesson)
+    val activeItem = progress.nextLesson + activeSection + 1
     val activeOffscreen by remember(activeItem) {
         derivedStateOf {
             val layout = state.layoutInfo
@@ -287,10 +332,10 @@ private fun JourneyPath(
     suspend fun scroll(index: Int) {
         if (still) state.scrollToItem(index) else state.animateScrollToItem(index)
     }
-    LaunchedEffect(completed) {
-        if (lastCompleted != completed) {
+    LaunchedEffect(activeItem) {
+        if (lastActive != progress.nextLesson) {
             scroll(activeItem)
-            lastCompleted = completed
+            lastActive = progress.nextLesson
         }
     }
     Column(Modifier.widthIn(max = 640.dp).fillMaxWidth().fillMaxHeight()) {
@@ -305,6 +350,7 @@ private fun JourneyPath(
                 Text(JourneyPlan.sectionTitle(course, visibleSection), color = palette.onPrimary,
                     style = MaterialTheme.typography.titleLarge)
             }
+            LessonCompass(Modifier.padding(end = 2.dp), palette.onPrimary.copy(alpha = .74f))
             DisclosureArrow(sections, palette.onPrimary)
         }
         BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -328,13 +374,16 @@ private fun JourneyPath(
                     }
                 } else {
                     val index = section * lessonsPerSection + step
-                    val current = index == completed
-                    val done = index < completed
+                    val current = index == progress.nextLesson
+                    val done = index in progress.completed
+                    val available = index <= progress.nextLesson
+                    val resumable = index in saved
                     val checkpoint = JourneyPlan.isCheckpoint(index)
                     Box(Modifier.fillMaxWidth().height(lessonHeight), contentAlignment = Alignment.Center) {
 
                         val dx = amplitude * journeyOffset(index.toDouble())
-                        JourneyConnector(amplitude, step > 0, !checkpoint, index, completed)
+                        JourneyConnector(amplitude, step > 0, !checkpoint, index,
+                            index - 1 in progress.completed, done)
                         Box(Modifier.offset(x = dx).size(90.dp, 88.dp), Alignment.Center) {
                             val interaction = if (current) remember { MutableInteractionSource() } else null
                             val idle = if (interaction != null) {
@@ -344,7 +393,13 @@ private fun JourneyPath(
                                     selection == null && !activeOffscreen && !state.isScrollInProgress)
                             } else null
                             if (idle != null) ActiveLessonRing(idle)
-                            val status = if (current) "Up next" else if (done) "Completed" else "Locked"
+                            val status = when {
+                                resumable -> "In progress"
+                                current -> "Up next"
+                                done -> "Completed"
+                                available -> "Available"
+                                else -> "Locked"
+                            }
                             val face = when {
                                 current -> palette.primary
                                 done -> palette.tertiaryContainer
@@ -355,7 +410,7 @@ private fun JourneyPath(
                             } else palette.outlineVariant
                             RaisedControl({ selection = index }, Modifier.size(72.dp, 64.dp).semantics {
                                 contentDescription = "${if (checkpoint) "Revision checkpoint" else "Lesson"} ${index + 1}, $status"
-                            }, !busy && !covered && !sections && (current || done), face, depthColor,
+                            }, !busy && !covered && !sections && available, face, depthColor,
                                 RoundedCornerShape(if (checkpoint) 20.dp else 29.dp), 8.dp, interaction = interaction) {
                                 val glyphMotion = if (idle == null) Modifier else Modifier.graphicsLayer {
                                     translationY = -2.dp.toPx() * idle.value
@@ -363,7 +418,8 @@ private fun JourneyPath(
                                 when {
                                     done -> Text("✓", fontSize = 26.sp, color = palette.onTertiaryContainer)
                                     checkpoint -> Text("⚑", glyphMotion, fontSize = 26.sp, color = if (current) palette.onPrimary else palette.outline)
-                                    current -> Text("✦", glyphMotion, fontSize = 26.sp, color = palette.onPrimary)
+                                    current || available -> LessonCompass(glyphMotion,
+                                        if (current) palette.onPrimary else palette.onSurfaceVariant)
                                     else -> Canvas(Modifier.size(19.dp)) {
                                         val stroke = Stroke(2.dp.toPx())
                                         drawArc(palette.outline, 180f, 180f, false,
@@ -382,6 +438,7 @@ private fun JourneyPath(
                                         style = MaterialTheme.typography.titleMedium, color = palette.onPrimaryContainer)
                                     Box(contentAlignment = Alignment.Center) {
                                         val action = when {
+                                            resumable -> "Resume lesson"
                                             checkpoint && done -> "Revise again"
                                             checkpoint -> "Start revision"
                                             done -> "Practice again"
@@ -417,7 +474,7 @@ private fun JourneyPath(
                       Panel { ActionRow("PDF bank", onClick = openBank) }
                   }
                   items(sectionCount) { section ->
-                          val done = (completed - section * lessonsPerSection).coerceIn(0, lessonsPerSection)
+                          val done = progress.completedIn(section)
                       Panel {
                           ActionRow("Section ${section + 1} · ${JourneyPlan.sectionTitle(course, section)}",
                               "$done/$lessonsPerSection") {
@@ -426,6 +483,14 @@ private fun JourneyPath(
                           }
                           LinearProgressIndicator(progress = { done.toFloat() / lessonsPerSection }, Modifier.fillMaxWidth().height(6.dp),
                               trackColor = palette.surfaceVariant, gapSize = 0.dp, drawStopIndicator = {})
+                          if (section > activeSection) {
+                              TextButton(enabled = !busy, onClick = {
+                                  sections = false
+                                  jump(section)
+                              }, modifier = Modifier.align(Alignment.End)) {
+                                  Text("Jump to section ${section + 1}")
+                              }
+                          }
                       }
                   }
               }
@@ -433,6 +498,23 @@ private fun JourneyPath(
         }
     }
     BackHandler(sections) { sections = false }
+}
+
+@Composable
+internal fun LessonCompass(modifier: Modifier, color: Color) {
+    Canvas(modifier.size(29.dp)) {
+        val unit = size.width / 29f
+        drawCircle(color.copy(alpha = .58f), 8.8f * unit, style = Stroke(1.5f * unit))
+        val needle = Path().apply {
+            moveTo(20f * unit, 8f * unit)
+            lineTo(17f * unit, 17f * unit)
+            lineTo(9f * unit, 21f * unit)
+            lineTo(12f * unit, 12f * unit)
+            close()
+        }
+        drawPath(needle, color)
+        drawCircle(color, 1.6f * unit, Offset(24f * unit, 5f * unit))
+    }
 }
 
 @Composable
@@ -488,7 +570,9 @@ private const val JOURNEY_PHASE = kotlin.math.PI / 4
 private fun journeyOffset(position: Double) = -kotlin.math.sin((position % 8) * JOURNEY_PHASE).toFloat()
 
 @Composable
-private fun JourneyConnector(amplitude: Dp, hasPrevious: Boolean, hasNext: Boolean, index: Int, completed: Int) {
+private fun JourneyConnector(
+    amplitude: Dp, hasPrevious: Boolean, hasNext: Boolean, index: Int, previousDone: Boolean, done: Boolean
+) {
     val palette = MaterialTheme.colorScheme
     val pending = palette.outline.copy(alpha = .5f)
     val reached = palette.primary.copy(alpha = .66f)
@@ -511,8 +595,8 @@ private fun JourneyConnector(amplitude: Dp, hasPrevious: Boolean, hasNext: Boole
         val incoming = if (hasPrevious) segment(index - .5, 0f) else null
         val outgoing = if (hasNext) segment(index.toDouble(), half) else null
         onDrawBehind {
-            incoming?.let { drawPath(it, if (index <= completed) reached else pending, style = line) }
-            outgoing?.let { drawPath(it, if (index < completed) reached else pending, style = line) }
+            incoming?.let { drawPath(it, if (previousDone) reached else pending, style = line) }
+            outgoing?.let { drawPath(it, if (done) reached else pending, style = line) }
         }
     })
 }

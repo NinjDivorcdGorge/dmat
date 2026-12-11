@@ -2,6 +2,9 @@ package org.dmatprep.practice.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Canvas
@@ -48,6 +51,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -84,6 +88,7 @@ fun PrepApp(model: PrepViewModel) {
                             Screen.PRACTICE -> PracticeScreen(model)
                             Screen.STATS -> StatsScreen(model)
                             Screen.SETTINGS -> SettingsScreen(model)
+                            Screen.CHAT -> ChatScreen(model)
                             Screen.DRAFT -> DraftHome(model)
                             Screen.EXAM -> ExamScreen(model)
                             Screen.REVIEW -> ExamReview(model)
@@ -112,6 +117,7 @@ fun PrepApp(model: PrepViewModel) {
             Screen.KEY -> model.show(Screen.NAME)
             Screen.PRACTICE -> model.exitPractice()
             Screen.SETTINGS -> model.closeSettings()
+            Screen.CHAT -> model.closeChat()
             Screen.EXAM, Screen.REVIEW -> model.show(Screen.DRAFT)
             else -> model.show(Screen.HOME)
         }
@@ -125,6 +131,7 @@ internal fun Screen.hasBottomBar() = when (this) {
 
 @Composable
 private fun BottomBar(model: PrepViewModel, covered: Boolean) {
+    val still = LocalPrepSettings.current.reducedMotion
     val destinations = listOf(Screen.HOME to "Practice", Screen.DRAFT to "Draft", Screen.STATS to "Stats")
     Surface(color = MaterialTheme.colorScheme.surface) {
         Column {
@@ -134,16 +141,25 @@ private fun BottomBar(model: PrepViewModel, covered: Boolean) {
                 destinations.forEach { (screen, label) ->
                     val selected = screen == model.screen
                     val ink = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                    val lift by animateFloatAsState(if (selected) 1f else 0f,
+                        if (still) snap() else spring(dampingRatio = .68f, stiffness = 590f), label = "Selected tab")
+                    val chip = MaterialTheme.colorScheme.primaryContainer
                     Column(
                         Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).semantics { this.selected = selected }
                             .clickable(role = Role.Tab) { model.show(screen) }.padding(vertical = 7.dp),
                         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)
                     ) {
-                        Box(
-                            Modifier.size(46.dp, 26.dp).clip(CircleShape)
-                                .background(if (selected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent),
-                            contentAlignment = Alignment.Center
-                        ) { NavIcon(screen, ink) }
+                        Box(Modifier.size(46.dp, 26.dp), contentAlignment = Alignment.Center) {
+                            Box(Modifier.matchParentSize().graphicsLayer {
+                                val depth = lift
+                                alpha = depth.coerceIn(0f, 1f)
+                                scaleX = .76f + .24f * depth
+                                scaleY = .86f + .14f * depth
+                            }.background(chip, CircleShape))
+                            Box(Modifier.graphicsLayer {
+                                translationY = -1.dp.toPx() * lift
+                            }) { NavIcon(screen, ink) }
+                        }
                         Text(label, style = MaterialTheme.typography.labelMedium, color = ink)
                     }
                 }
@@ -153,7 +169,7 @@ private fun BottomBar(model: PrepViewModel, covered: Boolean) {
 }
 
 @Composable
-private fun NavIcon(screen: Screen, color: Color) {
+internal fun NavIcon(screen: Screen, color: Color) {
     Canvas(Modifier.size(20.dp)) {
         val u = size.width / 20
         val stroke = Stroke(1.65f * u, cap = StrokeCap.Round)
@@ -178,6 +194,21 @@ private fun NavIcon(screen: Screen, color: Color) {
             Screen.STATS -> {
                 segment(3f, 17f, 17f, 17f); segment(5f, 13f, 5f, 17f)
                 segment(10f, 10f, 10f, 17f); segment(15f, 5f, 15f, 17f)
+            }
+            Screen.CHAT -> {
+                val bubble = Path().apply {
+                    moveTo(3 * u, 4 * u)
+                    lineTo(17 * u, 4 * u)
+                    lineTo(17 * u, 14 * u)
+                    lineTo(9 * u, 14 * u)
+                    lineTo(5 * u, 17 * u)
+                    lineTo(5 * u, 14 * u)
+                    lineTo(3 * u, 14 * u)
+                    close()
+                }
+                drawPath(bubble, color, style = stroke)
+                segment(7f, 8f, 13f, 8f)
+                segment(7f, 11f, 11f, 11f)
             }
             Screen.SETTINGS -> {
                 segment(4f, 5f, 16f, 5f); segment(4f, 10f, 16f, 10f); segment(4f, 15f, 16f, 15f)

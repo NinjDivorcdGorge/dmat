@@ -4,6 +4,7 @@ import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
+import org.json.JSONArray
 import org.json.JSONObject
 import java.security.KeyStore
 import javax.crypto.Cipher
@@ -27,11 +28,19 @@ class CredentialStore(context: Context) {
     private val alias = "dmat-provider-credentials"
 
     @Synchronized
-    fun read(): Credentials? = readEncrypted("value")?.let { json ->
-        runCatching {
-            Credentials(Provider.valueOf(json.getString("provider")), json.getString("key"), json.getString("model"))
-        }.getOrNull()
+    fun read(): Credentials? = readModels().firstOrNull()
+
+    @Synchronized
+    fun readModels(): List<Credentials> {
+        val json = readEncrypted("value") ?: return emptyList()
+        val saved = json.optJSONArray("models")
+        return if (saved == null) listOfNotNull(decode(json))
+        else (0 until saved.length()).mapNotNull { saved.optJSONObject(it)?.let(::decode) }
     }
+
+    private fun decode(json: JSONObject) = runCatching {
+        Credentials(Provider.valueOf(json.getString("provider")), json.getString("key"), json.getString("model"))
+    }.getOrNull()
 
     @Synchronized
     fun readSearch(): SearchCredentials? = readEncrypted("search")?.let { json ->
@@ -39,9 +48,16 @@ class CredentialStore(context: Context) {
     }
 
     @Synchronized
-    fun save(credentials: Credentials?) = writeEncrypted("value", credentials?.let {
-        JSONObject().put("provider", it.provider.name).put("key", it.key).put("model", it.model)
-    })
+    fun save(credentials: Credentials?): List<Credentials> {
+        val models = readModels()
+        val updated = if (credentials == null) models.drop(1) else listOf(credentials) +
+            models.filterNot { it.provider == credentials.provider && it.model == credentials.model }
+        val entries = JSONArray(updated.map {
+            JSONObject().put("provider", it.provider.name).put("key", it.key).put("model", it.model)
+        })
+        writeEncrypted("value", if (updated.isEmpty()) null else JSONObject().put("models", entries))
+        return updated
+    }
 
     @Synchronized
     fun saveSearch(credentials: SearchCredentials?) = writeEncrypted("search", credentials?.let {

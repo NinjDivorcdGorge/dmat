@@ -103,24 +103,24 @@ internal fun SettingsScreen(model: PrepViewModel) {
     }
 
     if (removeKey) AlertDialog(
-        onDismissRequest = { removeKey = false }, title = { Text("Remove API key?") },
-        text = { Text("General lessons will be locked. The dMAT PDF bank will stay available.") },
+        onDismissRequest = { removeKey = false }, title = { Text("Remove active model?") },
+        text = { Text(if (model.savedModels.size > 1) "The next saved model will become active." else "General lessons and chat will require a key. The PDF bank will stay available.") },
         confirmButton = { TextButton(onClick = { model.saveKey(null) { removeKey = false; editKey = false } }) { Text("Remove") } },
         dismissButton = { TextButton(onClick = { removeKey = false }) { Text("Cancel") } }
     )
     Page {
         PageHeader("Settings", back = model::closeSettings)
         Panel {
-            Text("API key", style = MaterialTheme.typography.titleLarge)
+            Text("AI models", style = MaterialTheme.typography.titleLarge)
             if (current == null || editKey) {
                 if (current == null) Text("A key unlocks General lessons.", style = MaterialTheme.typography.bodyMedium)
-                ApiForm(model, current?.provider, { editKey = false }, button = "Save key")
+                ApiForm(model, current?.provider, { editKey = false }, button = "Save model", useSavedKey = true)
                 if (editKey) TextButton(onClick = { editKey = false }) { Text("Cancel") }
             } else {
-                Text(current.provider.title, style = MaterialTheme.typography.titleMedium)
-                Text(current.model, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                SavedModelPicker(model)
+                model.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = { editKey = true }) { Text("Change key") }
+                    TextButton(onClick = { editKey = true }) { Text("Add model") }
                     TextButton(onClick = { removeKey = true }) { Text("Remove") }
                 }
                 HorizontalDivider()
@@ -204,7 +204,9 @@ private fun Toggle(label: String, value: Boolean, change: (Boolean) -> Unit) {
 }
 
 @Composable
-private fun ApiForm(model: PrepViewModel, existingProvider: Provider?, onSaved: () -> Unit, button: String) {
+private fun ApiForm(
+    model: PrepViewModel, existingProvider: Provider?, onSaved: () -> Unit, button: String, useSavedKey: Boolean = false
+) {
     var provider by remember { mutableStateOf(existingProvider ?: Provider.GEMINI) }
     var key by remember { mutableStateOf("") }
     var choices by remember { mutableStateOf<List<Model>>(emptyList()) }
@@ -214,6 +216,8 @@ private fun ApiForm(model: PrepViewModel, existingProvider: Provider?, onSaved: 
     var providerMenu by remember { mutableStateOf(false) }
     var modelMenu by remember { mutableStateOf(false) }
     val focus = LocalFocusManager.current
+    val savedKey = if (useSavedKey) model.savedModels.firstOrNull { it.provider == provider }?.key else null
+    val effectiveKey = key.trim().ifBlank { savedKey.orEmpty() }
 
     DisposableEffect(Unit) { onDispose { model.cancelModelLookup() } }
 
@@ -226,11 +230,11 @@ private fun ApiForm(model: PrepViewModel, existingProvider: Provider?, onSaved: 
     }
 
     fun lookup() {
-        if (key.isBlank() || loading) return
+        if (effectiveKey.isBlank() || loading) return
         focus.clearFocus()
         loading = true
         lookupError = null
-        model.listModels(provider, key) { list, error ->
+        model.listModels(provider, effectiveKey) { list, error ->
             loading = false
             choices = list.orEmpty()
             selected = choices.firstOrNull()
@@ -252,13 +256,13 @@ private fun ApiForm(model: PrepViewModel, existingProvider: Provider?, onSaved: 
         }
         OutlinedTextField(
             value = key, onValueChange = { key = it.take(512); resetModels() },
-            label = { Text("API key") }, modifier = Modifier.fillMaxWidth(), singleLine = true,
+            label = { Text(if (savedKey != null) "New API key (optional)" else "API key") }, modifier = Modifier.fillMaxWidth(), singleLine = true,
             shape = MaterialTheme.shapes.medium, visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Go),
             keyboardActions = KeyboardActions(onGo = { lookup() })
         )
         if (selected == null) Primary(
-            if (loading) "Loading models…" else "Find models", ::lookup, Modifier.fillMaxWidth(), key.isNotBlank() && !loading
+            if (loading) "Loading models…" else "Find models", ::lookup, Modifier.fillMaxWidth(), effectiveKey.isNotBlank() && !loading
         )
         if (selected != null) {
             ActionRow("Model") { modelMenu = true }
@@ -278,7 +282,7 @@ private fun ApiForm(model: PrepViewModel, existingProvider: Provider?, onSaved: 
             )
             Text(checkNotNull(selected).label, style = MaterialTheme.typography.bodyMedium)
             Primary(button, {
-                selected?.let { model.saveKey(Credentials(provider, key.trim(), it.id), onSaved) }
+                selected?.let { model.saveKey(Credentials(provider, effectiveKey, it.id), onSaved) }
             }, Modifier.fillMaxWidth(), !model.busy)
         }
         (lookupError ?: model.error)?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }

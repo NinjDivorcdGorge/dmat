@@ -5,6 +5,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.gestures.rememberTransformableState
 import androidx.compose.foundation.gestures.transformable
 import androidx.compose.foundation.layout.Arrangement
@@ -276,7 +277,7 @@ private fun AnswerTile(selected: Boolean, enabled: Boolean, modifier: Modifier, 
         }
     } else {
         RaisedControl(action, tile.border(2.dp, edge, shape), enabled, face, edge, shape, 4.dp,
-            role = Role.RadioButton) {
+            role = Role.RadioButton, interaction = remember { MutableInteractionSource() }) {
             CompositionLocalProvider(LocalContentColor provides ink) { content() }
         }
     }
